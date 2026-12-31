@@ -1,6 +1,9 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.androidx.room)
+    alias(libs.plugins.legacy.kapt)
 }
 
 android {
@@ -51,6 +54,12 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
 
@@ -79,7 +88,8 @@ dependencies {
     implementation(libs.apksig)
 
     implementation(libs.androidx.room.runtime)
-    annotationProcessor(libs.androidx.room.compiler)
+    kapt(libs.androidx.room.compiler)
+    kapt(libs.kotlin.metadata.jvm)
 
     // Google services
     "normalImplementation"(libs.firebase.analytics)
@@ -101,4 +111,10 @@ if (gradle.startParameter.taskRequests.toString().contains("Normal")) {
 
 room {
     schemaDirectory("$projectDir/schemas")
+}
+
+kapt {
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
 }

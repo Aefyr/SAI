@@ -1,0 +1,39 @@
+package com.aefyr.sai.legal
+
+import android.content.Context
+
+class DefaultLegalStuffProvider private constructor(context: Context) : LegalStuffProvider {
+
+    private val mContext: Context = context.getApplicationContext()
+
+    init {
+        sInstance = this
+    }
+
+    override fun hasPrivacyPolicy(): Boolean {
+        return false
+    }
+
+    override fun getPrivacyPolicyUrl(): String? {
+        return null
+    }
+
+    override fun hasEula(): Boolean {
+        return true
+    }
+
+    override fun getEulaUrl(): String {
+        return "https://aefyr.github.io/sai/eula_en"
+    }
+
+    companion object {
+        private var sInstance: DefaultLegalStuffProvider? = null
+
+        @JvmStatic
+        fun getInstance(context: Context): DefaultLegalStuffProvider {
+            synchronized(DefaultLegalStuffProvider::class.java) {
+                return sInstance ?: DefaultLegalStuffProvider(context)
+            }
+        }
+    }
+}

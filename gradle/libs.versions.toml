@@ -2,6 +2,9 @@
 
 [versions]
 agp = "9.5.3"
+# AGP 9 内置 Kotlin 的编译器版本取自 classpath 上的 KGP，这里只声明不应用，
+# 用来把内置 Kotlin 对齐到 2.5.0（与 project 依赖解析到的 kotlin-stdlib 兼容）。
+kotlin = "2.5.0"
 room = "2.8.5"
 googleServices = "4.4.4"
 firebaseCrashlyticsGradle = "3.0.6"
@@ -65,8 +68,13 @@ shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizu
 
 leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
 
+# Room 2.8.5 的编译器自带的 kotlin-metadata-jvm 读不了 Kotlin 2.5 的元数据，kapt 时需要对齐版本
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
 androidx-room = { id = "androidx.room", version.ref = "room" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }

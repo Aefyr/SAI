@@ -1,0 +1,58 @@
+package com.aefyr.sai.ui.dialogs
+
+import android.app.Dialog
+import android.net.Uri
+import android.os.Bundle
+
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.DialogFragment
+
+import com.aefyr.sai.R
+import com.aefyr.sai.backup2.impl.DefaultBackupManager
+
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class DeleteBackupConfirmationDialog : DialogFragment() {
+
+    private var mBackupUri: Uri? = null
+    private var mTimestamp: Long = 0
+
+    private val mBackupTimeSdf: SimpleDateFormat = SimpleDateFormat("dd MMM yyyy, HH:mm:ss", Locale.getDefault())
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val args = requireArguments()
+        mBackupUri = args.getParcelable<Uri>(ARG_BACKUP_URI)
+        mTimestamp = args.getLong(ARG_TIMESTAMP)
+    }
+
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        return AlertDialog.Builder(requireContext())
+                .setMessage(getString(R.string.backup_delete_backup_prompt, mBackupTimeSdf.format(Date(mTimestamp))))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.ok) { _, _ ->
+                    DefaultBackupManager.getInstance(requireContext()).deleteBackup(mBackupUri!!, null, null)
+                }.create()
+    }
+
+    companion object {
+        private const val ARG_BACKUP_URI = "backup_uri"
+        private const val ARG_TIMESTAMP = "timestamp"
+
+        @JvmStatic
+        fun newInstance(storageId: String?, backupUri: Uri?, timestamp: Long): DeleteBackupConfirmationDialog {
+
+            val args = Bundle()
+            args.putParcelable(ARG_BACKUP_URI, backupUri)
+            args.putLong(ARG_TIMESTAMP, timestamp)
+
+            val dialog = DeleteBackupConfirmationDialog()
+            dialog.setArguments(args)
+
+            return dialog
+        }
+    }
+}
