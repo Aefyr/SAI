@@ -21,17 +21,14 @@ import java.io.File
 
 class InstallerViewModel(application: Application) : AndroidViewModel(application), SaiPiSessionObserver {
 
-    private lateinit var mInstaller: FlexSaiPackageInstaller
-    private lateinit var mPrefsHelper: PreferencesHelper
+    private var mInstaller: FlexSaiPackageInstaller = FlexSaiPackageInstaller.getInstance(getApplication())
+    private var mPrefsHelper: PreferencesHelper = PreferencesHelper.getInstance(getApplication())
 
     private val mSessions: MutableLiveData<List<SaiPiSessionState>> = MutableLiveData()
 
     private val mEvents: MutableLiveData<Event2> = MutableLiveData()
 
     init {
-        mPrefsHelper = PreferencesHelper.getInstance(getApplication<Application>())
-
-        mInstaller = FlexSaiPackageInstaller.getInstance(getApplication<Application>())
         mInstaller.registerSessionObserver(this)
     }
 
@@ -44,7 +41,7 @@ class InstallerViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun installPackages(apkFiles: List<File>) {
-        val apkSource = ApkSourceBuilder(getApplication<Application>())
+        val apkSource = ApkSourceBuilder(getApplication())
             .fromApkFiles(apkFiles)
             .setSigningEnabled(mPrefsHelper.shouldSignApks())
             .build()
@@ -54,7 +51,7 @@ class InstallerViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun installPackagesFromZip(zipWithApkFiles: List<File>) {
         for (zipFile in zipWithApkFiles) {
-            val apkSource = ApkSourceBuilder(getApplication<Application>())
+            val apkSource = ApkSourceBuilder(getApplication())
                 .fromZipFile(zipFile)
                 .setZipExtractionEnabled(mPrefsHelper.shouldExtractArchives())
                 .setReadZipViaZipFileEnabled(mPrefsHelper.shouldUseZipFileApi())
@@ -66,7 +63,7 @@ class InstallerViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun installPackagesFromContentProviderZip(zipContentUri: Uri) {
-        val apkSource = ApkSourceBuilder(getApplication<Application>())
+        val apkSource = ApkSourceBuilder(getApplication())
             .fromZipContentUri(zipContentUri)
             .setZipExtractionEnabled(mPrefsHelper.shouldExtractArchives())
             .setReadZipViaZipFileEnabled(mPrefsHelper.shouldUseZipFileApi())
@@ -77,7 +74,7 @@ class InstallerViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun installPackagesFromContentProviderUris(apkUris: List<Uri>) {
-        val apkSource = ApkSourceBuilder(getApplication<Application>())
+        val apkSource = ApkSourceBuilder(getApplication())
             .fromApkContentUris(apkUris)
             .setSigningEnabled(mPrefsHelper.shouldSignApks())
             .build()
@@ -96,21 +93,21 @@ class InstallerViewModel(application: Application) : AndroidViewModel(applicatio
     override fun onSessionStateChanged(state: SaiPiSessionState) {
         when (state.status()) {
             SaiPiSessionStatus.INSTALLATION_SUCCEED ->
-                mEvents.setValue(Event2(EVENT_PACKAGE_INSTALLED, state.packageName()))
+                mEvents.value = Event2(EVENT_PACKAGE_INSTALLED, state.packageName())
             SaiPiSessionStatus.INSTALLATION_FAILED ->
-                mEvents.setValue(Event2(EVENT_INSTALLATION_FAILED, arrayOf(state.shortError(), state.fullError())))
+                mEvents.value = Event2(EVENT_INSTALLATION_FAILED, arrayOf(state.shortError(), state.fullError()))
             else -> {
             }
         }
 
-        mSessions.setValue(mInstaller.getSessions())
+        mSessions.value = mInstaller.getSessions()
     }
 
     companion object {
         const val EVENT_PACKAGE_INSTALLED = "package_installed"
 
         /**
-         * Payload is a String[2] with shortError at 0 and fullError or null at 1
+         * Payload is a `String[2]` with shortError at 0 and fullError or null at 1
          */
         const val EVENT_INSTALLATION_FAILED = "installation_failed"
     }

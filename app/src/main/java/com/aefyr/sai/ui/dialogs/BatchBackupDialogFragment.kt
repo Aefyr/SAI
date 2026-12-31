@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 
-import androidx.annotation.NonNull
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
@@ -25,19 +24,18 @@ class BatchBackupDialogFragment : DialogFragment() {
         super.onCreate(savedInstanceState)
         setCancelable(false)
 
-        val args = getArguments()
+        val args = arguments
         var packages: ArrayList<String>? = null
         if (args != null) {
             packages = args.getStringArrayList(ARG_PACKAGES)
         }
 
-        mViewModel = ViewModelProvider(this, BatchBackupDialogViewModelFactory(requireContext().getApplicationContext(), packages)).get(BatchBackupDialogViewModel::class.java)
+        mViewModel = ViewModelProvider(this, BatchBackupDialogViewModelFactory(requireContext().applicationContext, packages))[BatchBackupDialogViewModel::class.java]
         mViewModel.getIsBackupEnqueued().observe(this) { isBackupEnqueued ->
             if (isBackupEnqueued == true) {
 
                 val listener = Utils.getParentAs(this, OnBatchBackupEnqueuedListener::class.java)
-                if (listener != null)
-                    listener.onBatchBackupEnqueued(getTag())
+                listener?.onBatchBackupEnqueued()
 
                 dismiss()
             }
@@ -45,7 +43,7 @@ class BatchBackupDialogFragment : DialogFragment() {
         }
     }
 
-    @NonNull
+    @Suppress("unused", "UNUSED_PARAMETER")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val alertDialog = AlertDialog.Builder(requireContext())
             .setMessage(getExportPromptText())
@@ -67,8 +65,8 @@ class BatchBackupDialogFragment : DialogFragment() {
         }
 
         mViewModel.getIsPreparing().observe(this) { isPreparing ->
-            positiveButton.setVisibility(if (isPreparing == true) View.GONE else View.VISIBLE)
-            negativeButton.setVisibility(if (isPreparing == true) View.GONE else View.VISIBLE)
+            positiveButton.visibility = if (isPreparing == true) View.GONE else View.VISIBLE
+            negativeButton.visibility = if (isPreparing == true) View.GONE else View.VISIBLE
 
             dialog.setMessage(if (isPreparing == true) getString(R.string.backup_preparing) else getExportPromptText())
         }
@@ -84,7 +82,7 @@ class BatchBackupDialogFragment : DialogFragment() {
 
     interface OnBatchBackupEnqueuedListener {
 
-        fun onBatchBackupEnqueued(dialogTag: String?)
+        fun onBatchBackupEnqueued()
 
     }
 

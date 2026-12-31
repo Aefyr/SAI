@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 
 import androidx.annotation.IntDef
-import androidx.annotation.Nullable
 import androidx.lifecycle.ViewModelProvider
 
 import com.aefyr.sai.R
@@ -28,15 +27,15 @@ class DarkLightThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), T
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
+        val args = arguments
         if (args != null) {
             mMode = args.getInt(EXTRA_MODE, MODE_CHOOSE)
         }
 
-        mViewModel = ViewModelProvider(this).get(DarkLightThemeSelectionViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[DarkLightThemeSelectionViewModel::class.java]
     }
 
-    @Nullable
+    @Suppress("unused", "UNUSED_PARAMETER")
     override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_dark_light_theme_selection, container, false)
     }
@@ -50,8 +49,7 @@ class DarkLightThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), T
         getPositiveButton().setOnClickListener { v ->
             if (mMode == MODE_CHOOSE) {
                 val listener = Utils.getParentAs(this, OnDarkLightThemesChosenListener::class.java)
-                if (listener != null)
-                    listener.onThemesChosen(getTag(), mViewModel.getLightTheme().getValue()!!, mViewModel.getDarkTheme().getValue()!!)
+                listener?.onThemesChosen(mViewModel.getLightTheme().getValue()!!, mViewModel.getDarkTheme().getValue()!!)
             } else {
                 val theme = Theme.getInstance(requireContext())
                 theme.setLightTheme(mViewModel.getLightTheme().getValue()!!)
@@ -91,7 +89,7 @@ class DarkLightThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), T
     }
 
     interface OnDarkLightThemesChosenListener {
-        fun onThemesChosen(tag: String?, lightTheme: Theme.ThemeDescriptor, darkTheme: Theme.ThemeDescriptor)
+        fun onThemesChosen(lightTheme: Theme.ThemeDescriptor, darkTheme: Theme.ThemeDescriptor)
     }
 
     companion object {

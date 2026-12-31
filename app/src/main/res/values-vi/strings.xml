@@ -26,7 +26,6 @@
     <string name="installer_app_installed">Ứng dụng đã được cài đặt</string>
     <string name="installer_open">Mở</string>
     <string name="installer_app_installed_full">%s đã được cài đặt</string>
-    <string name="installer_no_root">Không thể yêu cầu quyền root, đang tiến hành với trình cài đặt không root</string>
     <string name="installer_error_generic">Cài đặt đã thất bại</string>
     <string name="installer_error_aborted">Cài đặt bị hủy bỏ bởi người dùng</string>
     <string name="installer_error_blocked">Cài đặt đã bị chặn bởi %s</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Lỗi trình cài đặt không cần root:\n\n %s</string>
     <string name="installer_error_root_no_root">Không thu thập được truy cập root</string>
     <string name="installer_error_shizuku_unavailable">Không thể truy cập Máy chủ Shizuku, vui lòng đảm bảo rằng nó đang chạy và SAI đã được ủy quyền sử dụng nó</string>
-    <string name="installer_error_while_extracting">Lỗi trong khi đang giải nén tệp APK từ ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP không có chứa bất kỳ tệp apk nào</string>
     <string name="installer_error_mixed_extensions">Bạn phải chọn một tệp .zip/.apks hoặc nhiều tệp .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Bạn phải chọn một hoặc nhiều tệp .apk/.apks/.zip, không cho phép các tiện ích mở rộng hỗn hợp</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Bạn phải chọn một tệp .zip/.apks hoặc nhiều tệp .apk</string>
     <string name="installer_error_unknown_apk_size">Không thể lấy kích thước APK từ tệp lưu trữ, vui lòng bật cài đặt \"Giải nén APK từ tệp lưu trữ\" và thử lại</string>
     <string name="installer_select_theme">Chọn giao diện</string>
     <string name="installer_device">Thiết bị</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Sao lưu</string>
     <string name="backup_batch_backup">Sao lưu hàng loạt</string>
     <string name="backup_backup_export_in_progress_2">Đang thực hiện sao lưu, %d tác vụ còn lại</string>
-    <string name="backup_backup_in_progress">Đang sao lưu %s...</string>
+    <string name="backup_backup_in_progress">Đang sao lưu %s…</string>
     <string name="backup_backup_success">Đã sao lưu thành công %s</string>
     <string name="backup_backup_failed">Sao lưu thất bại %s</string>
     <string name="backup_batch_backup_completed">Sao lưu hàng loạt đã hoàn tất</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">Sao lưu thất bại ứng dụng %d</string>
     <string name="backup_batch_backup_result_cancelled">Sao lưu của ứng dụng %d đã bị hủy bỏ</string>
     <string name="backup_search_hint">Tìm kiếm ứng dụng</string>
-    <string name="backup_search_splits_only">Chỉ tách APKs</string>
-    <string name="backup_search_show_system_apps">Hiển thị ứng dụng hệ thống</string>
-    <string name="backup_warning"><b>Các bản sao lưu được quản lý hiện đang trong giai đoạn thử nghiệm, vui lòng báo cáo sự cố trong repo GitHub của SAI (bạn có thể tìm thấy liên kết trên màn hình)</b>\n\n<b>Sao lưu định dạng tệp</b>\nSAI sao lưu các ứng dụng dưới dạng tệp .apks (chỉ là lưu trữ ZIP với tệp .apk) với một số thông tin meta được thêm vào kho lưu trữ (chẳng hạn như tên ứng dụng và biểu tượng). Các tệp .apks được sao lưu vẫn có thể được cài đặt như các tệp .apks bình thường (vì chúng là các tệp .apks bình thường, ngoại trừ một số tệp bổ sung trong kho lưu trữ bị trình cài đặt bỏ qua)\n\n<b>Những gì được sao lưu</b>\nHiện tại SAI chỉ sao lưu các ứng dụng tệp APK (không có dữ liệu/obb/v.v...)\n\n<b>Thay đổi bên ngoài đến thư mục sao lưu</b>\nSAI không tự động theo dõi các thay đổi bên ngoài được thực hiện đối với các tệp trong thư mục sao lưu. Vì vậy, nếu bạn đã thay đổi chúng bên ngoài SAI, hãy sử dụng tùy chọn Tái lập chỉ mục trong menu 3 chấm ở phía trên bên phải màn hình sao lưu để quét lại thư mục sao lưu.\n\n<b>Bạn luôn có thể mở trợ giúp này từ menu 3 chấm ở phía trên bên phải màn hình sao lưu</b></string>
+    <string name="backup_warning"><b>Các bản sao lưu được quản lý hiện đang trong giai đoạn thử nghiệm, vui lòng báo cáo sự cố trong repo GitHub của SAI (bạn có thể tìm thấy liên kết trên màn hình)</b>\n\n<b>Sao lưu định dạng tệp</b>\nSAI sao lưu các ứng dụng dưới dạng tệp .apks (chỉ là lưu trữ ZIP với tệp .apk) với một số thông tin meta được thêm vào kho lưu trữ (chẳng hạn như tên ứng dụng và biểu tượng). Các tệp .apks được sao lưu vẫn có thể được cài đặt như các tệp .apks bình thường (vì chúng là các tệp .apks bình thường, ngoại trừ một số tệp bổ sung trong kho lưu trữ bị trình cài đặt bỏ qua)\n\n<b>Những gì được sao lưu</b>\nHiện tại SAI chỉ sao lưu các ứng dụng tệp APK (không có dữ liệu/obb/v.v…)\n\n<b>Thay đổi bên ngoài đến thư mục sao lưu</b>\nSAI không tự động theo dõi các thay đổi bên ngoài được thực hiện đối với các tệp trong thư mục sao lưu. Vì vậy, nếu bạn đã thay đổi chúng bên ngoài SAI, hãy sử dụng tùy chọn Tái lập chỉ mục trong menu 3 chấm ở phía trên bên phải màn hình sao lưu để quét lại thư mục sao lưu.\n\n<b>Bạn luôn có thể mở trợ giúp này từ menu 3 chấm ở phía trên bên phải màn hình sao lưu</b></string>
     <string name="backup_export_all_splits">Sao lưu tất cả APKs đã tách</string>
     <string name="backup_export_all_splits_prompt">Bạn có muốn sao lưu toàn bộ APKs đã tách?</string>
     <string name="backup_export_selected_apps_prompt">Bạn có muốn sao lưu %d ứng dụng đã chọn không?</string>
-    <string name="backup_preparing">Đang chuẩn bị ứng dụng...</string>
+    <string name="backup_preparing">Đang chuẩn bị ứng dụng…</string>
     <string name="backup_enqueue">Sao lưu</string>
     <string name="backup_dialog_title">Chọn phần tách APK để sao lưu</string>
     <string name="backup_load_splits_error">Không thể nhận các phần tách APK</string>
-    <string name="backup_splits_loading">Đang tải...</string>
     <string name="backup_filter">Bộ lọc</string>
     <string name="backup_filter_common_option_doesnt_matter">Không quan trọng</string>
     <string name="backup_filter_common_option_yes">Có</string>
-    <string name="backup_filter_common_option_no">Không</string>
     <string name="backup_filter_split_apk">Tách APK</string>
     <string name="backup_filter_system_app">Ứng dụng hệ thống</string>
     <string name="backup_filter_sort">Sắp xếp</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">Ứng dụng hệ thống</string>
     <string name="backup_app_feature_install_date">Đã cài đặt: %s</string>
     <string name="backup_app_feature_update_date">Đã cập nhật: %s</string>
-    <string name="backup_selection_cleared_notice">Lựa chọn đã bị xóa do cập nhật danh sách ứng dụng</string>
     <string name="backup_reindex">Tái lập chỉ mục sao lưu</string>
-    <string name="backup_indexing">Lập chỉ mục sao lưu (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Đang tải...</string>
+    <string name="backup_indexing">Lập chỉ mục sao lưu (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Đang tải…</string>
     <string name="backup_app_details_error">Ứng dụng tải hoặc xóa không thành công</string>
     <string name="backup_app_details_backup">Sao lưu</string>
     <string name="backup_app_details_delete">Xóa</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Bộ lưu trữ cục bộ</string>
     <string name="backup_lbs_warning_no_dir">Vui lòng chọn một thư mục để lưu trữ bản sao lưu. Các tệp .apks được xuất với SAI 3.10+ trong thư mục đã chọn sẽ được lập chỉ mục là bản sao lưu. Thư mục mặc định để sao lưu trước SAI 4.0 được sử dụng là Bộ nhớ trong &gt; SAI</string>
     <string name="backup_lbs_select_dir">Chọn thư mục</string>
-    <string name="backup_lbs_current_dir">Thư mục sao lưu hiện tại: %s\n\nGhi chú: SAI sẽ chỉ hiển thị các bản sao lưu từ thư mục hiện được chọn.</string>
     <string name="backup_settings">Cài đặt sao lưu</string>
     <string name="backup_open_app_in_system_settings">Mở trong cài đặt hệ thống</string>
     <string name="backup_open_app_in_system_settings_error">Không thể mở ứng dụng trong cài đặt hệ thống</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">Khi đang chọn APKs\nHiện tại: %s</string>
     <string name="settings_main_pick_dir">Chọn thư mục</string>
     <string name="settings_main_about">Thông tin</string>
-    <string name="settings_main_use_root">Dùng root</string>
-    <string name="settings_main_use_root_summary">Hãy thử sử dụng trình cài đặt đã root. Nếu SAI không thể có quyền truy cập root, nó sẽ chuyển lại trình cài đặt không root</string>
     <string name="settings_main_use_root_error">Không thu thập được truy cập root</string>
     <string name="settings_main_sign_apks">Chứng thực APKs</string>
     <string name="settings_main_sign_apks_summary">Chứng thực APKs trước khi cài đặt</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Sử dụng API Tệp Zip để đọc tệp lưu trữ ZIP (bao gồm các tệp .apks), giải quyết các vấn đề tương thích với một số tệp lưu trữ. Không nên bật trừ khi có thông báo lỗi mà trình cài đặt yêu cầu bạn vì điều này sẽ tốn thêm phí tổn không cần thiết</string>
     <string name="settings_main_use_brute_parser">Rút lại về trình phân tích cú pháp APK</string>
     <string name="settings_main_use_brute_parser_summary">Trong chế độ Chuyên nghiệp, khi SAI không thể tìm thấy thông tin meta (như biểu tượng và tiêu đề) về một ứng dụng trong nguồn (chẳng hạn như tệp .apks hoặc tệp lưu trữ ZIP), nó sẽ sao chép APK cơ sở sang tệp tạm thời và phân tích cú pháp nó trực tiếp để có được thông tin meta về ứng dụng. SAI sẽ không sao chép và phân tích các APK lớn hơn 100 MB</string>
-    <string name="settings_main_reset_one_time_warnings">Đặt lại cảnh báo một lần</string>
     <string name="settings_main_installer">Trình cài đặt</string>
     <string name="settings_main_installer_summary">Trình cài đặt sử dụng để cài đặt APK.\nHiện tại: %s</string>
     <string name="settings_main_installer_error_no_shizuku">Bạn chưa cài đặt Shizuku, vui lòng tải xuống từ Google Play và thiết lập nó</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Giúp đỡ dịch SAI</string>
     <string name="about_privacy">Chính sách bảo mật</string>
     <string name="about_eula">Thỏa thuận cấp phép người dùng cuối</string>
+    <string name="backup_manage_app_back">Quay lại</string>
+    <string name="backup_manage_app_more_options">Tùy chọn khác</string>
 </resources>

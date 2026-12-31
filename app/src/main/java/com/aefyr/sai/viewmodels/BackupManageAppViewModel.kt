@@ -1,5 +1,6 @@
 package com.aefyr.sai.viewmodels
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
@@ -10,6 +11,7 @@ import com.aefyr.sai.backup2.impl.DefaultBackupManager
 
 class BackupManageAppViewModel(appContext: Context, pkg: String) : ViewModel() {
 
+    @SuppressLint("StaticFieldLeak") // factory passes application context
     private val mContext: Context = appContext
     private val mPackage: String = pkg
 
@@ -26,11 +28,9 @@ class BackupManageAppViewModel(appContext: Context, pkg: String) : ViewModel() {
     }
 
     fun getLatestBackup(): Backup? {
-        val details = mDetailsLiveData.getValue()
-        if (details == null)
-            return null
+        val details = mDetailsLiveData.getValue() ?: return null
 
-        if (details.backups().size > 0)
+        if (details.backups().isNotEmpty())
             return details.backups()[0]
 
         return null

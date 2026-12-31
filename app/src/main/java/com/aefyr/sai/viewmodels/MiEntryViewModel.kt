@@ -26,7 +26,7 @@ class MiEntryViewModel(application: Application) : AndroidViewModel(application)
     init {
         if (!MiuiUtils.isFixedMiui()) {
             val scheduler = Executors.newScheduledThreadPool(1)
-            mTimerScheduledFuture = scheduler.scheduleAtFixedRate(Runnable {
+            mTimerScheduledFuture = scheduler.scheduleWithFixedDelay(Runnable {
                 if (mPaused.get())
                     return@Runnable
 
@@ -38,7 +38,7 @@ class MiEntryViewModel(application: Application) : AndroidViewModel(application)
             }, 0, 1, TimeUnit.SECONDS)
         } else {
             mCountdown = 0
-            mCountdownLiveData.setValue(mCountdown)
+            mCountdownLiveData.value = mCountdown
         }
     }
 

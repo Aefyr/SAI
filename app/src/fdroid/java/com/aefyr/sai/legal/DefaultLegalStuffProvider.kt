@@ -2,9 +2,7 @@ package com.aefyr.sai.legal
 
 import android.content.Context
 
-class DefaultLegalStuffProvider private constructor(context: Context) : LegalStuffProvider {
-
-    private val mContext: Context = context.getApplicationContext()
+class DefaultLegalStuffProvider private constructor() : LegalStuffProvider {
 
     init {
         sInstance = this
@@ -30,9 +28,9 @@ class DefaultLegalStuffProvider private constructor(context: Context) : LegalStu
         private var sInstance: DefaultLegalStuffProvider? = null
 
         @JvmStatic
-        fun getInstance(context: Context): DefaultLegalStuffProvider {
+        fun getInstance(@Suppress("unused") context: Context): DefaultLegalStuffProvider {
             synchronized(DefaultLegalStuffProvider::class.java) {
-                return sInstance ?: DefaultLegalStuffProvider(context)
+                return sInstance ?: DefaultLegalStuffProvider()
             }
         }
     }

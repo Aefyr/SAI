@@ -1,5 +1,6 @@
 package com.aefyr.sai.backup2.backuptask.config
 
+import androidx.core.os.ParcelCompat
 import android.os.Parcel
 import android.os.Parcelable
 
@@ -21,7 +22,7 @@ class SingleBackupTaskConfig : Parcelable, BackupTaskConfig {
 
     internal constructor(parcel: Parcel) {
         mBackupStorageId = parcel.readString()!!
-        mPackageMeta = parcel.readParcelable<PackageMeta>(PackageMeta::class.java.getClassLoader())!!
+        mPackageMeta = ParcelCompat.readParcelable(parcel, PackageMeta::class.java.classLoader, PackageMeta::class.java)!!
 
         val apkFilePaths = ArrayList<String>()
         parcel.readStringList(apkFilePaths)
@@ -45,7 +46,7 @@ class SingleBackupTaskConfig : Parcelable, BackupTaskConfig {
 
         val apkFilePaths = ArrayList<String>()
         for (apkFile in mApksToBackup)
-            apkFilePaths.add(apkFile.getAbsolutePath())
+            apkFilePaths.add(apkFile.absolutePath)
         dest.writeStringList(apkFilePaths)
 
         dest.writeByte((if (mExportMode) 1 else 0).toByte())
@@ -55,11 +56,6 @@ class SingleBackupTaskConfig : Parcelable, BackupTaskConfig {
 
     class Builder(backupStorageId: String, packageMeta: PackageMeta) {
         private val mConfig: SingleBackupTaskConfig = SingleBackupTaskConfig(backupStorageId, packageMeta)
-
-        fun addApk(apkFile: File): Builder {
-            mConfig.mApksToBackup.add(apkFile)
-            return this
-        }
 
         fun addAllApks(apkFiles: Collection<File>): Builder {
             mConfig.mApksToBackup.addAll(apkFiles)

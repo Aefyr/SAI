@@ -1,5 +1,6 @@
 package com.aefyr.sai.viewmodels
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.util.Log
@@ -36,11 +37,12 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
         private const val TAG = "InstallerXVM"
     }
 
+    @SuppressLint("StaticFieldLeak") // factory passes application context
     private val mContext: Context = appContext
 
-    private val mUriHost: UriHost
-    private val mInstaller: FlexSaiPackageInstaller
-    private val mPrefsHelper: PreferencesHelper
+    private val mUriHost: UriHost = uriHost ?: AndroidUriHost(mContext)
+    private val mInstaller: FlexSaiPackageInstaller = FlexSaiPackageInstaller.getInstance(mContext)
+    private val mPrefsHelper: PreferencesHelper = PreferencesHelper.getInstance(mContext)
 
     private val mState: MutableLiveData<State> = MutableLiveData(State.NO_DATA)
     private val mMeta: MutableLiveData<SplitApkSourceMeta> = MutableLiveData()
@@ -48,15 +50,8 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
 
     private var mLoadMetaTask: LoadMetaTask? = null
 
-    private val mPartsSelection: Selection<String> = Selection(SimpleKeyStorage<String>())
+    private val mPartsSelection: Selection<String> = Selection(SimpleKeyStorage())
     private var mResolutionResults: List<UriMessResolutionResult>? = null
-
-    init {
-        mUriHost = uriHost ?: AndroidUriHost(mContext)
-
-        mInstaller = FlexSaiPackageInstaller.getInstance(mContext)
-        mPrefsHelper = PreferencesHelper.getInstance(mContext)
-    }
 
     fun getState(): LiveData<State> {
         return mState
@@ -78,7 +73,7 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
         if (mLoadMetaTask != null)
             mLoadMetaTask?.cancel()
 
-        mState.setValue(State.LOADING)
+        mState.value = State.LOADING
         mResolutionResults = null
         mLoadMetaTask = LoadMetaTask(LoadMetaTaskInput(apkSourceFiles, null)).execute()
     }
@@ -87,7 +82,7 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
         if (mLoadMetaTask != null)
             mLoadMetaTask?.cancel()
 
-        mState.setValue(State.LOADING)
+        mState.value = State.LOADING
         mResolutionResults = null
         mLoadMetaTask = LoadMetaTask(LoadMetaTaskInput(null, apkSourceUris)).execute()
     }
@@ -98,13 +93,11 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
             return
 
         loadMetaTask.cancel()
-        mState.setValue(State.NO_DATA)
+        mState.value = State.NO_DATA
     }
 
     fun enqueueInstallation() {
-        val resolutionResults = mResolutionResults
-        if (resolutionResults == null)
-            return
+        val resolutionResults = mResolutionResults ?: return
 
         if (resolutionResults.size == 1) {
             enqueueSingleFiltered(resolutionResults[0])
@@ -179,9 +172,9 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
 
     private inner class LoadMetaTask(input: LoadMetaTaskInput) : SimpleAsyncTask<LoadMetaTaskInput, LoadMetaTaskResult>(input) {
 
-        override fun doWork(input: LoadMetaTaskInput): LoadMetaTaskResult {
-            val apkSourceUris = flattenInputToUris(input)
-            if (apkSourceUris.size == 0)
+        override fun doWork(argument: LoadMetaTaskInput): LoadMetaTaskResult {
+            val apkSourceUris = flattenInputToUris(argument)
+            if (apkSourceUris.isEmpty())
                 throw IllegalArgumentException("Expected at least 1 file in input")
 
             val metaResolver = DefaultSplitApkSourceMetaResolver(mContext, DefaultAppMetaExtractor(mContext))
@@ -230,28 +223,28 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
             mResolutionResults = result.resolutionResults
 
             val resolutionResults = mResolutionResults!!
-            if (resolutionResults.size == 0) {
+            if (resolutionResults.isEmpty()) {
                 mWarning = Warning(mContext.getString(R.string.installerx_dialog_warn_no_files), false)
-                mState.setValue(State.WARNING)
+                mState.value = State.WARNING
             } else if (resolutionResults.size == 1) {
                 val uriMessResolutionResult = resolutionResults[0]
                 if (uriMessResolutionResult.isSuccessful()) {
-                    mState.setValue(State.LOADED)
-                    mMeta.setValue(result.meta!!)
+                    mState.value = State.LOADED
+                    mMeta.value = result.meta!!
                     mPartsSelection.clear()
                     mPartsSelection.batchSetSelected(result.splitsToSelect!!, true)
                 } else {
                     val error = uriMessResolutionResult.error()
-                    if (error.doesTryingToInstallNonethelessMakeSense()) {
-                        mWarning = Warning(mContext.getString(R.string.installerx_dialog_resolution_error_non_critical, error.message()), true)
+                    mWarning = if (error.doesTryingToInstallNonethelessMakeSense()) {
+                        Warning(mContext.getString(R.string.installerx_dialog_resolution_error_non_critical, error.message()), true)
                     } else {
-                        mWarning = Warning(mContext.getString(R.string.installerx_dialog_resolution_error_critical, error.message()), false)
+                        Warning(mContext.getString(R.string.installerx_dialog_resolution_error_critical, error.message()), false)
                     }
-                    mState.setValue(State.WARNING)
+                    mState.value = State.WARNING
                 }
             } else {
                 mWarning = Warning(mContext.getString(R.string.installerx_dialog_warn_multiple_files), true)
-                mState.setValue(State.WARNING)
+                mState.value = State.WARNING
             }
         }
 
@@ -260,7 +253,7 @@ class InstallerXDialogViewModel(appContext: Context, uriHost: UriHost?) : ViewMo
             Logs.logException(exception)
 
             mResolutionResults = null
-            mState.setValue(State.ERROR)
+            mState.value = State.ERROR
         }
     }
 

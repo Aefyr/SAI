@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -19,6 +20,7 @@ import com.aefyr.sai.installerx.resolver.appmeta.AppMeta
 import com.aefyr.sai.installerx.resolver.meta.Notice
 import com.bumptech.glide.Glide
 
+@SuppressLint("NotifyDataSetChanged")
 class SplitApkSourceMetaAdapter(
     partsSelection: Selection<String>,
     lifecycleOwner: LifecycleOwner,
@@ -72,10 +74,10 @@ class SplitApkSourceMetaAdapter(
             VH_TYPE_SPLIT_PART -> return SplitPartViewHolder(mInflater.inflate(R.layout.item_installerx_split_part, parent, false))
         }
 
-        throw IllegalArgumentException("Unknown viewType " + viewType)
+        throw IllegalArgumentException("Unknown viewType $viewType")
     }
 
-    protected override fun getKeyForPosition(position: Int): String {
+    override fun getKeyForPosition(position: Int): String {
         if (position == 0)
             return "SplitApkSourceMetaAdapter.header"
 
@@ -101,17 +103,17 @@ class SplitApkSourceMetaAdapter(
         }
 
         if (holder is NoticeViewHolder) {
-            holder.bindTo(getItemForAdapterPosition<Notice>(position))
+            holder.bindTo(getItemForAdapterPosition(position))
             return
         }
 
         if (holder is SplitCategoryViewHolder) {
-            holder.bindTo(getItemForAdapterPosition<SplitCategory>(position))
+            holder.bindTo(getItemForAdapterPosition(position))
             return
         }
 
         if (holder is SplitPartViewHolder) {
-            holder.bindTo(getItemForAdapterPosition<SplitPart>(position))
+            holder.bindTo(getItemForAdapterPosition(position))
             return
         }
 
@@ -130,32 +132,29 @@ class SplitApkSourceMetaAdapter(
 
     @Suppress("UNCHECKED_CAST")
     private fun <T> getItemForAdapterPosition(adapterPosition: Int): T {
-        return mFlattenedData!!.get(adapterPosition - 1) as T
+        return mFlattenedData!![adapterPosition - 1] as T
     }
 
-    abstract inner class BaseViewHolder<T>(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    abstract class BaseViewHolder<T>(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         internal abstract fun bindTo(t: T)
 
         internal abstract fun recycle()
     }
 
-    protected inner class HeaderViewHolder(itemView: View) : BaseViewHolder<SplitApkSourceMeta>(itemView) {
+    private class HeaderViewHolder(itemView: View) : BaseViewHolder<SplitApkSourceMeta>(itemView) {
 
-        private val mAppIcon: ImageView = itemView.findViewById<ImageView>(R.id.iv_installerx_header_app_icon)
-        private val mAppTitle: TextView = itemView.findViewById<TextView>(R.id.tv_installerx_header_app_title)
-        private val mAppVersion: TextView = itemView.findViewById<TextView>(R.id.tv_installerx_header_app_version)
+        private val mAppIcon: ImageView = itemView.findViewById(R.id.iv_installerx_header_app_icon)
+        private val mAppTitle: TextView = itemView.findViewById(R.id.tv_installerx_header_app_title)
+        private val mAppVersion: TextView = itemView.findViewById(R.id.tv_installerx_header_app_version)
 
         init {
             itemView.requestFocus() //TV fix
         }
 
-        override fun bindTo(meta: SplitApkSourceMeta) {
-            val appMeta: AppMeta? = meta.appMeta()
-            if (appMeta == null) {
-                //TODO fill with some unknown data
-                return
-            }
+        override fun bindTo(t: SplitApkSourceMeta) {
+            //TODO fill with some unknown data
+            val appMeta: AppMeta = t.appMeta() ?: return
 
             Glide.with(mAppIcon)
                 .load(if (appMeta.iconUri != null) appMeta.iconUri else R.drawable.placeholder_app_icon)
@@ -164,7 +163,7 @@ class SplitApkSourceMetaAdapter(
 
             mAppTitle.setText(if (appMeta.appName != null) appMeta.appName else appMeta.packageName)
 
-            mAppVersion.setVisibility(if (appMeta.versionName != null) View.VISIBLE else View.GONE)
+            mAppVersion.visibility = if (appMeta.versionName != null) View.VISIBLE else View.GONE
             mAppVersion.setText(appMeta.versionName)
         }
 
@@ -174,12 +173,12 @@ class SplitApkSourceMetaAdapter(
         }
     }
 
-    protected inner class NoticeViewHolder internal constructor(itemView: View) : BaseViewHolder<Notice>(itemView) {
+    private class NoticeViewHolder(itemView: View) : BaseViewHolder<Notice>(itemView) {
 
-        private val mNoticeText: TextView = itemView.findViewById<TextView>(R.id.tv_installerx_notice)
+        private val mNoticeText: TextView = itemView.findViewById(R.id.tv_installerx_notice)
 
-        override fun bindTo(notice: Notice) {
-            mNoticeText.setText(notice.text())
+        override fun bindTo(t: Notice) {
+            mNoticeText.text = t.text()
         }
 
         override fun recycle() {
@@ -187,16 +186,16 @@ class SplitApkSourceMetaAdapter(
         }
     }
 
-    protected inner class SplitCategoryViewHolder internal constructor(itemView: View) : BaseViewHolder<SplitCategory>(itemView) {
+    private class SplitCategoryViewHolder(itemView: View) : BaseViewHolder<SplitCategory>(itemView) {
 
-        private val mTitle: TextView = itemView.findViewById<TextView>(R.id.tv_installerx_split_category_title)
-        private val mDesc: TextView = itemView.findViewById<TextView>(R.id.tv_installerx_split_category_desc)
+        private val mTitle: TextView = itemView.findViewById(R.id.tv_installerx_split_category_title)
+        private val mDesc: TextView = itemView.findViewById(R.id.tv_installerx_split_category_desc)
 
-        override fun bindTo(category: SplitCategory) {
-            mTitle.setText(category.name())
+        override fun bindTo(t: SplitCategory) {
+            mTitle.text = t.name()
 
-            mDesc.setVisibility(if (category.description() != null) View.VISIBLE else View.GONE)
-            mDesc.setText(category.description())
+            mDesc.visibility = if (t.description() != null) View.VISIBLE else View.GONE
+            mDesc.setText(t.description())
         }
 
         override fun recycle() {
@@ -204,16 +203,16 @@ class SplitApkSourceMetaAdapter(
         }
     }
 
-    protected inner class SplitPartViewHolder internal constructor(itemView: View) : BaseViewHolder<SplitPart>(itemView) {
+    private inner class SplitPartViewHolder(itemView: View) : BaseViewHolder<SplitPart>(itemView) {
 
-        private val mName: TextView = itemView.findViewById<TextView>(R.id.tv_split_part_name)
-        private val mDescription: TextView = itemView.findViewById<TextView>(R.id.tv_split_part_description)
+        private val mName: TextView = itemView.findViewById(R.id.tv_split_part_name)
+        private val mDescription: TextView = itemView.findViewById(R.id.tv_split_part_description)
 
-        private val mCheck: CheckBox = itemView.findViewById<CheckBox>(R.id.check_split_apk_part)
+        private val mCheck: CheckBox = itemView.findViewById(R.id.check_split_apk_part)
 
         init {
             itemView.setOnClickListener {
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
@@ -226,21 +225,21 @@ class SplitApkSourceMetaAdapter(
             }
         }
 
-        override fun bindTo(part: SplitPart) {
-            mName.setText(part.name())
+        override fun bindTo(t: SplitPart) {
+            mName.text = t.name()
 
-            if (part.description() != null) {
-                mDescription.setText(part.description())
+            if (t.description() != null) {
+                mDescription.setText(t.description())
             } else {
                 mDescription.setText(null)
-                mDescription.setVisibility(View.GONE)
+                mDescription.visibility = View.GONE
             }
 
 
-            mCheck.setChecked(part.isRequired() || isSelected(part.localPath()))
+            mCheck.setChecked(t.isRequired() || isSelected(t.localPath()))
 
-            mCheck.setEnabled(!part.isRequired())
-            itemView.setEnabled(!part.isRequired())
+            mCheck.setEnabled(!t.isRequired())
+            itemView.setEnabled(!t.isRequired())
         }
 
         override fun recycle() {

@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>NAZWA_PAKIET_WERSJA.apks</item>
-        <item>NAZWA.apks</item>
-        <item>NAZWA_WERSJA.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Niech system zadecyduje</item>
         <item>Tylko pamięć wewnętrzna</item>

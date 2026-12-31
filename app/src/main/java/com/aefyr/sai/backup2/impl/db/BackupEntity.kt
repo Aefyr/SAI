@@ -2,7 +2,6 @@ package com.aefyr.sai.backup2.impl.db
 
 import android.net.Uri
 
-import androidx.annotation.NonNull
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
@@ -18,7 +17,6 @@ import java.io.File
 class BackupEntity {
 
     @JvmField
-    @field:NonNull
     @field:ColumnInfo(name = "uri")
     var uri: String = ""
 
@@ -47,17 +45,14 @@ class BackupEntity {
     var iconFile: String? = null
 
     @JvmField
-    @field:NonNull
     @field:ColumnInfo(name = "content_hash")
     var contentHash: String = ""
 
     @JvmField
-    @field:NonNull
     @field:ColumnInfo(name = "storage_id")
     var storageId: String = ""
 
     @JvmField
-    @field:NonNull
     @field:ColumnInfo(name = "flags")
     var flags: Long = 0
 
@@ -66,15 +61,7 @@ class BackupEntity {
     }
 
     fun isSplitApk(): Boolean {
-        return hasFlag(FLAG_SPLIT_APK)
-    }
-
-    private fun hasFlag(flag: Long): Boolean {
-        return (flags and flag) == flag
-    }
-
-    private fun addFlag(flag: Long) {
-        flags = flags or flag
+        return (flags and FLAG_SPLIT_APK) == FLAG_SPLIT_APK
     }
 
     companion object {
@@ -90,12 +77,12 @@ class BackupEntity {
             backupEntity.versionName = backup.versionName()
             backupEntity.versionCode = backup.versionCode()
             backupEntity.exportTimestamp = backup.creationTime()
-            backupEntity.iconFile = iconFile.getAbsolutePath()
+            backupEntity.iconFile = iconFile.absolutePath
             backupEntity.contentHash = backup.contentHash()
             backupEntity.storageId = backup.storageId()
 
             if (backup.isSplitApk())
-                backupEntity.addFlag(FLAG_SPLIT_APK)
+                backupEntity.flags = backupEntity.flags or FLAG_SPLIT_APK
 
             return backupEntity
         }

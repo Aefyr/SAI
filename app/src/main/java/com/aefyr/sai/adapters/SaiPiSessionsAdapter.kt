@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -14,18 +15,17 @@ import com.aefyr.sai.model.common.PackageMeta
 import com.bumptech.glide.Glide
 import com.facebook.shimmer.ShimmerFrameLayout
 
+@SuppressLint("NotifyDataSetChanged")
 class SaiPiSessionsAdapter(c: Context) : RecyclerView.Adapter<SaiPiSessionsAdapter.ViewHolder>() {
 
-    private var mContext: Context
-    private var mInflater: LayoutInflater
+    private var mContext: Context = c
+    private var mInflater: LayoutInflater = LayoutInflater.from(c)
 
     private var mSessions: List<SaiPiSessionState>? = null
 
     private var mActionDelegate: ActionDelegate? = null
 
     init {
-        mContext = c
-        mInflater = LayoutInflater.from(c)
         setHasStableIds(true)
     }
 
@@ -43,11 +43,11 @@ class SaiPiSessionsAdapter(c: Context) : RecyclerView.Adapter<SaiPiSessionsAdapt
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bindTo(mSessions!!.get(position))
+        holder.bindTo(mSessions!![position])
     }
 
     override fun getItemId(position: Int): Long {
-        return mSessions!!.get(position).sessionId().hashCode().toLong()
+        return mSessions!![position].sessionId().hashCode().toLong()
     }
 
     override fun getItemCount(): Int {
@@ -68,27 +68,21 @@ class SaiPiSessionsAdapter(c: Context) : RecyclerView.Adapter<SaiPiSessionsAdapt
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        private lateinit var mContainer: ViewGroup
-        private lateinit var mShimmer: ShimmerFrameLayout
-        private lateinit var mName: TextView
-        private lateinit var mStatus: TextView
-        private lateinit var mAppIcon: ImageView
-        private lateinit var mActionIcon: ImageView
+        private var mContainer: ViewGroup = itemView.findViewById(R.id.container_item_installer_session)
+        private var mShimmer: ShimmerFrameLayout = itemView.findViewById(R.id.shimmer_item_installer_session)
+        private var mName: TextView = itemView.findViewById(R.id.tv_session_name)
+        private var mStatus: TextView = itemView.findViewById(R.id.tv_session_status)
+        private var mAppIcon: ImageView = itemView.findViewById(R.id.iv_app_icon)
+        private var mActionIcon: ImageView = itemView.findViewById(R.id.iv_installed_app_action)
 
         init {
-            mContainer = itemView.findViewById(R.id.container_item_installer_session)
-            mShimmer = itemView.findViewById(R.id.shimmer_item_installer_session)
-            mName = itemView.findViewById(R.id.tv_session_name)
-            mStatus = itemView.findViewById(R.id.tv_session_status)
-            mAppIcon = itemView.findViewById(R.id.iv_app_icon)
-            mActionIcon = itemView.findViewById(R.id.iv_installed_app_action)
 
             mContainer.setOnClickListener { v ->
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
-                val state = mSessions!!.get(adapterPosition)
+                val state = mSessions!![adapterPosition]
                 when (state.status()) {
                     SaiPiSessionStatus.INSTALLATION_SUCCEED -> launchApp(state.packageName()!!)
                     SaiPiSessionStatus.INSTALLATION_FAILED -> showException(state.shortError()!!, state.fullError()!!)
@@ -105,7 +99,7 @@ class SaiPiSessionsAdapter(c: Context) : RecyclerView.Adapter<SaiPiSessionsAdapt
             } else if (state.appTempName() != null) {
                 mName.setText(state.appTempName())
             } else {
-                mName.setText(mContext.getString(R.string.installer_unknown_app))
+                mName.text = mContext.getString(R.string.installer_unknown_app)
             }
 
             if (packageMeta != null) {
@@ -120,7 +114,7 @@ class SaiPiSessionsAdapter(c: Context) : RecyclerView.Adapter<SaiPiSessionsAdapt
                     .into(mAppIcon)
             }
 
-            mStatus.setText(state.status().getReadableName(mContext))
+            mStatus.text = state.status().getReadableName(mContext)
 
             when (state.status()) {
                 SaiPiSessionStatus.INSTALLATION_SUCCEED -> {

@@ -37,10 +37,6 @@ class SealedSplitPart(
         return mLocalPath
     }
 
-    fun setName(name: String) {
-        mName = name
-    }
-
     override fun name(): String {
         return mName
     }
@@ -53,16 +49,8 @@ class SealedSplitPart(
         return mDescription
     }
 
-    fun setRequired(required: Boolean) {
-        mRequired = required
-    }
-
     override fun isRequired(): Boolean {
         return mRequired
-    }
-
-    fun setRecommended(recommended: Boolean) {
-        mRecommended = recommended
     }
 
     override fun isRecommended(): Boolean {

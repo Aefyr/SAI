@@ -34,25 +34,21 @@ class FileUtils {
                 return "(invalid)"
             }
             val res = StringBuilder(name.length)
-            for (i in 0 until name.length) {
-                val c = name[i]
-                if (isValidFatFilenameChar(c)) {
-                    res.append(c)
+            for (element in name) {
+                if (isValidFatFilenameChar(element)) {
+                    res.append(element)
                 } else {
                     res.append('_')
                 }
             }
             // Even though vfat allows 255 UCS-2 chars, we might eventually write to
             // ext4 through a FUSE layer, so use that limit.
-            trimFilename(res, 255)
+            trimFilename(res)
             return res.toString()
         }
 
         private fun isValidFatFilenameChar(c: Char): Boolean {
-            if (c.code in 0x00..0x1f) {
-                return false
-            }
-            return when (c) {
+            return c.code !in 0x00..0x1f && when (c) {
                 '"',
                 '*',
                 '/',
@@ -63,12 +59,13 @@ class FileUtils {
                 '\\',
                 '|',
                 '\u007F' -> false
+
                 else -> true
             }
         }
 
-        private fun trimFilename(res: StringBuilder, maxBytes: Int) {
-            var limit = maxBytes
+        private fun trimFilename(res: StringBuilder) {
+            var limit = 255
             var raw = res.toString().toByteArray(StandardCharsets.UTF_8)
             if (raw.size > limit) {
                 limit -= 3

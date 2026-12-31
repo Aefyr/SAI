@@ -25,24 +25,12 @@ class MutableSplitPart(
     private var mRequired: Boolean = required
     private var mRecommended: Boolean = recommended
 
-    fun setMeta(meta: SplitMeta) {
-        mMeta = meta
-    }
-
     override fun meta(): SplitMeta {
         return mMeta
     }
 
-    fun setId(id: String) {
-        mId = id
-    }
-
     override fun id(): String {
         return mId
-    }
-
-    fun setLocalPath(localPath: String) {
-        mLocalPath = localPath
     }
 
     /**
@@ -62,10 +50,6 @@ class MutableSplitPart(
 
     override fun size(): Long {
         return mSize
-    }
-
-    fun setDescription(description: String?) {
-        mDescription = description
     }
 
     override fun description(): String? {

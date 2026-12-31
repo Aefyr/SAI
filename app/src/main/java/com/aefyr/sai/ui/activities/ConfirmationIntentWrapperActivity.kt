@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.activities
 
+import androidx.core.content.IntentCompat
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -8,6 +9,7 @@ import com.aefyr.sai.R
 import com.aefyr.sai.installer.rootless.RootlessSAIPIService
 import com.aefyr.sai.utils.Logs
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class ConfirmationIntentWrapperActivity : AppCompatActivity() {
 
     /**
@@ -21,7 +23,7 @@ class ConfirmationIntentWrapperActivity : AppCompatActivity() {
 
         val intent = getIntent()
 
-        val confirmationIntent = intent.getParcelableExtra<Intent>(EXTRA_CONFIRMATION_INTENT)
+        val confirmationIntent = IntentCompat.getParcelableExtra(intent, EXTRA_CONFIRMATION_INTENT, Intent::class.java)
         try {
             startActivityForResult(confirmationIntent!!, REQUEST_CODE_CONFIRM_INSTALLATION)
         } catch (e: Exception) {
@@ -51,7 +53,7 @@ class ConfirmationIntentWrapperActivity : AppCompatActivity() {
 
     private fun sendErrorBroadcast(sessionID: Int, error: String) {
         val statusIntent = Intent(RootlessSAIPIService.ACTION_INSTALLATION_STATUS_NOTIFICATION)
-        statusIntent.setPackage(getPackageName())
+        statusIntent.setPackage(packageName)
         statusIntent.putExtra(RootlessSAIPIService.EXTRA_INSTALLATION_STATUS, RootlessSAIPIService.STATUS_FAILURE)
         statusIntent.putExtra(RootlessSAIPIService.EXTRA_SESSION_ID, sessionID)
         statusIntent.putExtra(RootlessSAIPIService.EXTRA_ERROR_DESCRIPTION, error)

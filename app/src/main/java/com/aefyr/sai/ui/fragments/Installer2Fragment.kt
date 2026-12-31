@@ -12,8 +12,6 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.Toast
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -46,6 +44,7 @@ import java.io.File
 import java.util.ArrayList
 import java.util.Collections
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFilesSelectedListener, InstallationConfirmationDialogFragment.ConfirmationListener, SaiPiSessionsAdapter.ActionDelegate {
 
     private lateinit var mViewModel: InstallerViewModel
@@ -68,18 +67,18 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        mPlaceholderContainer = findViewById<ViewGroup>(R.id.container_installer_placeholder)
+        mPlaceholderContainer = findViewById(R.id.container_installer_placeholder)
 
-        mSessionsRecycler = findViewById<RecyclerView>(R.id.rv_installer_sessions)
+        mSessionsRecycler = findViewById(R.id.rv_installer_sessions)
         mSessionsRecycler.setLayoutManager(LinearLayoutManager(requireContext()))
 
         val sessionsAdapter = SaiPiSessionsAdapter(requireContext())
         sessionsAdapter.setActionsDelegate(this)
 
         mSessionsRecycler.setAdapter(sessionsAdapter)
-        mSessionsRecycler.addItemDecoration(RecyclerPaddingDecoration(0, requireContext().getResources().getDimensionPixelSize(R.dimen.installer_sessions_recycler_top_padding), 0, requireContext().getResources().getDimensionPixelSize(R.dimen.installer_sessions_recycler_bottom_padding)))
+        mSessionsRecycler.addItemDecoration(RecyclerPaddingDecoration(0, requireContext().resources.getDimensionPixelSize(R.dimen.installer_sessions_recycler_top_padding), 0, requireContext().resources.getDimensionPixelSize(R.dimen.installer_sessions_recycler_bottom_padding)))
 
-        mViewModel = ViewModelProvider(this).get(InstallerViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[InstallerViewModel::class.java]
         mViewModel.getEvents().observe(getViewLifecycleOwner()) { event ->
             if (event.isConsumed())
                 return@observe
@@ -97,15 +96,15 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
             }
 
             when (event.type()) {
-                InstallerViewModel.EVENT_PACKAGE_INSTALLED -> showPackageInstalledAlert(event.consume<String>()!!)
+                InstallerViewModel.EVENT_PACKAGE_INSTALLED -> showPackageInstalledAlert(event.consume())
                 InstallerViewModel.EVENT_INSTALLATION_FAILED -> {
-                    val errors = event.consume<Array<String>>()!!
+                    val errors = event.consume<Array<String>>()
                     ErrorLogDialogFragment2.newInstance(getString(R.string.installer_installation_failed), errors[0], errors[1], false).show(getChildFragmentManager(), "installation_error_dialog")
                 }
             }
         }
         mViewModel.getSessions().observe(getViewLifecycleOwner()) { sessions ->
-            setPlaceholderShown(sessions.size == 0)
+            setPlaceholderShown(sessions.isEmpty())
             sessionsAdapter.setData(sessions)
         }
 
@@ -113,7 +112,7 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
             if (Theme.getInstance(requireContext()).getThemeMode() == Theme.Mode.AUTO_LIGHT_DARK) {
                 DarkLightThemeSelectionDialogFragment.newInstance(DarkLightThemeSelectionDialogFragment.MODE_APPLY).show(getChildFragmentManager(), null)
             } else {
-                ThemeSelectionDialogFragment.newInstance(requireContext()).show(getChildFragmentManager(), "theme_selection_dialog")
+                ThemeSelectionDialogFragment.newInstance().show(getChildFragmentManager(), "theme_selection_dialog")
             }
         }
         findViewById<View>(R.id.ib_help).setOnClickListener { v -> AlertsUtils.showAlert(this, R.string.help, R.string.installer_help) }
@@ -161,13 +160,12 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
         super.onDestroyView()
 
         val toolTipsManager = mToolTipsManager
-        if (toolTipsManager != null)
-            toolTipsManager.dismissAll()
+        toolTipsManager?.dismissAll()
 
     }
 
     override fun handleActionView(uri: Uri) {
-        if (!isAdded()) {
+        if (!isAdded) {
             mPendingActionViewUri = uri
             return
         }
@@ -176,8 +174,7 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
             openInstallerXDialog(uri)
         } else {
             val existingDialog = getChildFragmentManager().findFragmentByTag("installation_confirmation_dialog") as DialogFragment?
-            if (existingDialog != null)
-                existingDialog.dismiss()
+            existingDialog?.dismiss()
 
             InstallationConfirmationDialogFragment.newInstance(uri).show(getChildFragmentManager(), "installation_confirmation_dialog")
         }
@@ -186,18 +183,17 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
 
     private fun setPlaceholderShown(shown: Boolean) {
         if (shown) {
-            mPlaceholderContainer.setVisibility(View.VISIBLE)
-            mSessionsRecycler.setVisibility(View.GONE)
+            mPlaceholderContainer.visibility = View.VISIBLE
+            mSessionsRecycler.visibility = View.GONE
         } else {
-            mPlaceholderContainer.setVisibility(View.GONE)
-            mSessionsRecycler.setVisibility(View.VISIBLE)
+            mPlaceholderContainer.visibility = View.GONE
+            mSessionsRecycler.visibility = View.VISIBLE
         }
     }
 
     private fun openInstallerXDialog(apkSourceUri: Uri?) {
         val existingDialog = getChildFragmentManager().findFragmentByTag("installerx_dialog") as DialogFragment?
-        if (existingDialog != null)
-            existingDialog.dismiss()
+        existingDialog?.dismiss()
 
         InstallerXDialogFragment.newInstance(apkSourceUri, null).show(getChildFragmentManager(), "installerx_dialog")
     }
@@ -218,20 +214,18 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
         FilePickerDialogFragment.newInstance(null, getString(R.string.installer_pick_apks), properties).show(getChildFragmentManager(), "dialog_files_picker")
     }
 
-    private fun pickFilesWithSaf(): Boolean {
+    private fun pickFilesWithSaf() {
         val getContentIntent = Intent(Intent.ACTION_GET_CONTENT)
         getContentIntent.setType("*/*")
         getContentIntent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         startActivityForResult(Intent.createChooser(getContentIntent, getString(R.string.installer_pick_apks)), REQUEST_CODE_GET_FILES)
-
-        return true
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         if (requestCode == PermissionsUtils.REQUEST_CODE_STORAGE_PERMISSIONS) {
-            if (grantResults.size == 0 || grantResults[0] == PackageManager.PERMISSION_DENIED)
+            if (grantResults.isEmpty() || grantResults[0] == PackageManager.PERMISSION_DENIED)
                 AlertsUtils.showAlert(this, R.string.error, R.string.permissions_required_storage)
             else
                 checkPermissionsAndPickFiles()
@@ -247,18 +241,18 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
                 return
 
             //TODO support multiple .apks files here
-            val dataUri = data.getData()
+            val dataUri = data.data
             if (dataUri != null) {
                 mViewModel.installPackagesFromContentProviderZip(dataUri)
                 return
             }
 
-            val clipData = data.getClipData()
+            val clipData = data.clipData
             if (clipData != null) {
-                val apkUris = ArrayList<Uri>(clipData.getItemCount())
+                val apkUris = ArrayList<Uri>(clipData.itemCount)
 
-                for (i in 0 until clipData.getItemCount())
-                    apkUris.add(clipData.getItemAt(i).getUri())
+                for (i in 0 until clipData.itemCount)
+                    apkUris.add(clipData.getItemAt(i).uri)
 
                 mViewModel.installPackagesFromContentProviderUris(apkUris)
             }
@@ -270,26 +264,32 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
     }
 
     override fun onFilesSelected(tag: String?, files: List<File>) {
-        if (files.size == 0 || !ensureExtensionsConsistency(files)) {
+        if (files.isEmpty() || !ensureExtensionsConsistency(files)) {
             AlertsUtils.showAlert(this, R.string.error, R.string.installer_error_installer2_mixed_extensions_internal)
             return
         }
 
         val extension = Utils.getExtension(files[0].getName())
 
-        if ("apks" == extension || "zip" == extension || "xapk" == extension || "apkm" == extension) {
-            mViewModel.installPackagesFromZip(files)
-        } else if ("apk" == extension) {
-            mViewModel.installPackages(files)
-        } else {
-            AlertsUtils.showAlert(this, R.string.error, R.string.installer_error_installer2_mixed_extensions_internal)
+        when (extension) {
+            "apks", "zip", "xapk", "apkm" -> {
+                mViewModel.installPackagesFromZip(files)
+            }
+            "apk" -> {
+                mViewModel.installPackages(files)
+            }
+            else -> {
+                AlertsUtils.showAlert(
+                    this,
+                    R.string.error,
+                    R.string.installer_error_installer2_mixed_extensions_internal
+                )
+            }
         }
     }
 
     private fun ensureExtensionsConsistency(files: List<File>): Boolean {
-        val firstFileExtension = Utils.getExtension(files[0].getName())
-        if (firstFileExtension == null)
-            return false
+        val firstFileExtension = Utils.getExtension(files[0].getName()) ?: return false
 
         for (i in 1 until files.size) {
             if (!files[i].getName().endsWith(firstFileExtension))
@@ -299,38 +299,38 @@ class Installer2Fragment : InstallerFragment(), FilePickerDialogFragment.OnFiles
         return true
     }
 
-    override fun onConfirmed(apksFileUri: Uri) {
-        val fileName = SafUtils.getFileNameFromContentUri(requireContext(), apksFileUri)
+    override fun onConfirmed(uri: Uri) {
+        val fileName = SafUtils.getFileNameFromContentUri(requireContext(), uri)
         if (fileName == null) {
-            Log.w(TAG, String.format("Unable to get file name from uri %s, assuming it's a .apks file", apksFileUri.toString()))
-            mViewModel.installPackagesFromContentProviderZip(apksFileUri)
+            Log.w(TAG, String.format("Unable to get file name from uri %s, assuming it's a .apks file", uri.toString()))
+            mViewModel.installPackagesFromContentProviderZip(uri)
             return
         }
 
         val fileExtension = Utils.getExtension(fileName)
         if (fileExtension == null) {
-            Log.w(TAG, String.format("Unable to get extension from uri %s, assuming it's a .apks file", apksFileUri.toString()))
-            mViewModel.installPackagesFromContentProviderZip(apksFileUri)
+            Log.w(TAG, String.format("Unable to get extension from uri %s, assuming it's a .apks file", uri.toString()))
+            mViewModel.installPackagesFromContentProviderZip(uri)
             return
         }
 
         when (fileExtension.lowercase()) {
-            "apks" -> mViewModel.installPackagesFromContentProviderZip(apksFileUri)
-            "apk" -> mViewModel.installPackagesFromContentProviderUris(Collections.singletonList(apksFileUri))
+            "apks" -> mViewModel.installPackagesFromContentProviderZip(uri)
+            "apk" -> mViewModel.installPackagesFromContentProviderUris(Collections.singletonList(uri))
             else -> {
-                Log.w(TAG, String.format("Uri %s has unexpected extension - %s, assuming it's a .apks file", apksFileUri.toString(), fileExtension))
-                mViewModel.installPackagesFromContentProviderZip(apksFileUri)
+                Log.w(TAG, String.format("Uri %s has unexpected extension - %s, assuming it's a .apks file", uri.toString(), fileExtension))
+                mViewModel.installPackagesFromContentProviderZip(uri)
             }
         }
     }
 
-    protected override fun layoutId(): Int {
+    override fun layoutId(): Int {
         return R.layout.fragment_installer2
     }
 
     override fun launchApp(packageName: String) {
         try {
-            val pm = requireContext().getPackageManager()
+            val pm = requireContext().packageManager
             val appLaunchIntent = requireNotNull(pm.getLaunchIntentForPackage(packageName))
             appLaunchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             startActivity(appLaunchIntent)

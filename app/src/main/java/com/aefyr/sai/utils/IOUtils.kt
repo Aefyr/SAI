@@ -1,6 +1,5 @@
 package com.aefyr.sai.utils
 
-import android.content.Context
 import android.util.Log
 
 import java.io.BufferedReader
@@ -9,13 +8,11 @@ import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
 import java.io.OutputStream
 import java.nio.charset.Charset
-import java.nio.charset.StandardCharsets
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.zip.CRC32
@@ -31,26 +28,6 @@ class IOUtils {
             var len = 0
             while (from.read(buf).also { len = it } > 0) {
                 to.write(buf, 0, len)
-            }
-        }
-
-        @JvmStatic
-        @Throws(IOException::class)
-        fun copyFile(original: File, destination: File) {
-            FileInputStream(original).use { inputStream ->
-                FileOutputStream(destination).use { outputStream ->
-                    copyStream(inputStream, outputStream)
-                }
-            }
-        }
-
-        @JvmStatic
-        @Throws(IOException::class)
-        fun copyFileFromAssets(context: Context, assetFileName: String, destination: File) {
-            context.getAssets().open(assetFileName).use { inputStream ->
-                FileOutputStream(destination).use { outputStream ->
-                    copyStream(inputStream, outputStream)
-                }
             }
         }
 
@@ -89,7 +66,7 @@ class IOUtils {
                 while (inStream.read(buffer).also { read = it } > 0)
                     crc32.update(buffer, 0, read)
 
-                return crc32.getValue()
+                return crc32.value
             }
         }
 
@@ -101,7 +78,7 @@ class IOUtils {
                     var len = 0
                     val reader = BufferedReader(InputStreamReader(inputStream))
                     while (reader.read(buf).also { len = it } > 0)
-                        builder.append(buf, 0, len)
+                        builder.appendRange(buf, 0, len)
 
                     reader.close()
                 } catch (e: Exception) {
@@ -179,12 +156,6 @@ class IOUtils {
 
                 return messageDigest.digest()
             }
-        }
-
-        @JvmStatic
-        @Throws(IOException::class)
-        fun hashString(s: String, messageDigest: MessageDigest): ByteArray {
-            return hashStream(ByteArrayInputStream(s.toByteArray(StandardCharsets.UTF_8)), messageDigest)
         }
 
         @JvmStatic

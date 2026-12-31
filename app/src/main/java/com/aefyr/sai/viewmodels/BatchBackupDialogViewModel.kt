@@ -1,10 +1,9 @@
 package com.aefyr.sai.viewmodels
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -18,10 +17,11 @@ import com.aefyr.sai.model.common.PackageMeta
 import java.util.ArrayList
 
 class BatchBackupDialogViewModel(
-    @NonNull applicationContext: Context,
-    @Nullable selectedPackages: ArrayList<String>?
+    applicationContext: Context,
+    selectedPackages: ArrayList<String>?
 ) : ViewModel() {
 
+    @SuppressLint("StaticFieldLeak") // factory passes application context
     private val mContext: Context = applicationContext
 
     private val mBackupManager: BackupManager = DefaultBackupManager.getInstance(mContext)
@@ -32,8 +32,8 @@ class BatchBackupDialogViewModel(
     private val mSelectedPackages: ArrayList<String>? = selectedPackages
 
     init {
-        mIsPreparing.setValue(false)
-        mIsBackupEnqueued.setValue(false)
+        mIsPreparing.value = false
+        mIsBackupEnqueued.value = false
     }
 
     fun getIsPreparing(): LiveData<Boolean> {
@@ -48,7 +48,7 @@ class BatchBackupDialogViewModel(
         if (mIsPreparing.getValue() == true)
             return
 
-        mIsPreparing.setValue(true)
+        mIsPreparing.value = true
         Thread {
             if (mSelectedPackages != null) {
                 backupSelectedApps()
@@ -62,9 +62,8 @@ class BatchBackupDialogViewModel(
     }
 
     private fun backupLiterallyAllSplits() {
-        val packages = DefaultBackupManager.getInstance(mContext).getInstalledPackages().getValue()
-        if (packages == null)
-            return
+        val packages =
+            DefaultBackupManager.getInstance(mContext).getInstalledPackages().getValue() ?: return
 
         val storageId = mBackupManager.getDefaultBackupStorageProvider().getId()
         val configs = ArrayList<SingleBackupTaskConfig>()
@@ -92,7 +91,7 @@ class BatchBackupDialogViewModel(
         }
 
         if (configs.size == 1) {
-            mBackupManager.enqueueBackup(configs.get(0))
+            mBackupManager.enqueueBackup(configs[0])
         } else {
             mBackupManager.enqueueBackup(BatchBackupTaskConfig(storageId, configs))
         }

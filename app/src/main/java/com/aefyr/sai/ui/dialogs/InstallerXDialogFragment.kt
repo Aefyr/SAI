@@ -1,8 +1,8 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.Manifest
 import android.app.Activity
-import android.content.ClipData
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -13,8 +13,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -34,6 +32,7 @@ import com.github.angads25.filepicker.model.DialogProperties
 import java.io.File
 import java.util.Collections
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDialogFragment.OnFilesSelectedListener, SimpleAlertDialogFragment.OnDismissListener {
 
     private lateinit var mViewModel: InstallerXDialogViewModel
@@ -44,7 +43,7 @@ class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDial
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val args = getArguments()
+        val args = arguments
 
         var uriHostFactory: UriHostFactory? = null
         if (args != null) {
@@ -59,17 +58,16 @@ class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDial
         }
 
         mHelper = PreferencesHelper.getInstance(requireContext())
-        mViewModel = ViewModelProvider(this, InstallerXDialogViewModelFactory(requireContext(), uriHostFactory)).get(InstallerXDialogViewModel::class.java)
+        mViewModel = ViewModelProvider(this, InstallerXDialogViewModelFactory(requireContext(), uriHostFactory))[InstallerXDialogViewModel::class.java]
 
         if (args == null)
             return
 
-        val apkSourceUri = args.getParcelable<Uri>(ARG_APK_SOURCE_URI)
+        val apkSourceUri = BundleCompat.getParcelable(args, ARG_APK_SOURCE_URI, Uri::class.java)
         if (apkSourceUri != null)
             mViewModel.setApkSourceUris(Collections.singletonList(apkSourceUri))
     }
 
-    @Nullable
     override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_installerx, container, false)
     }
@@ -83,8 +81,8 @@ class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDial
         val viewSwitcher = view.findViewById<ViewSwitcherLayout>(R.id.container_dialog_installerx)
 
         val recycler = view.findViewById<RecyclerView>(R.id.rv_dialog_installerx_content)
-        recycler.setLayoutManager(LinearLayoutManager(getContext()))
-        recycler.getRecycledViewPool().setMaxRecycledViews(SplitApkSourceMetaAdapter.VH_TYPE_SPLIT_PART, 16)
+        recycler.setLayoutManager(LinearLayoutManager(context))
+        recycler.recycledViewPool.setMaxRecycledViews(SplitApkSourceMetaAdapter.VH_TYPE_SPLIT_PART, 16)
 
         val adapter = SplitApkSourceMetaAdapter(mViewModel.getPartsSelection(), this, requireContext())
         recycler.setAdapter(adapter)
@@ -103,25 +101,26 @@ class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDial
             when (state) {
                 InstallerXDialogViewModel.State.NO_DATA -> {
                     viewSwitcher.setShownView(R.id.container_installerx_no_data)
-                    getPositiveButton().setVisibility(View.GONE)
+                    getPositiveButton().visibility = View.GONE
                 }
                 InstallerXDialogViewModel.State.LOADING -> {
                     viewSwitcher.setShownView(R.id.container_installerx_loading)
-                    getPositiveButton().setVisibility(View.GONE)
+                    getPositiveButton().visibility = View.GONE
                 }
                 InstallerXDialogViewModel.State.LOADED -> {
                     viewSwitcher.setShownView(R.id.rv_dialog_installerx_content)
-                    getPositiveButton().setVisibility(View.VISIBLE)
+                    getPositiveButton().visibility = View.VISIBLE
                 }
                 InstallerXDialogViewModel.State.WARNING -> {
                     viewSwitcher.setShownView(R.id.container_installerx_warning)
-                    warningTv.setText(mViewModel.getWarning()!!.message())
-                    getPositiveButton().setVisibility(if (mViewModel.getWarning()!!.canInstallAnyway()) View.VISIBLE else View.GONE)
+                    warningTv.text = mViewModel.getWarning()!!.message()
+                    getPositiveButton().visibility = if (mViewModel.getWarning()!!.canInstallAnyway()) View.VISIBLE else View.GONE
                 }
                 InstallerXDialogViewModel.State.ERROR -> {
                     viewSwitcher.setShownView(R.id.container_installerx_error)
-                    getPositiveButton().setVisibility(View.VISIBLE)
+                    getPositiveButton().visibility = View.VISIBLE
                 }
+                null -> {}
             }
             revealBottomSheet()
         }
@@ -205,18 +204,18 @@ class InstallerXDialogFragment : BaseBottomSheetDialogFragment(), FilePickerDial
             if (resultCode != Activity.RESULT_OK || data == null)
                 return
 
-            val dataUri = data.getData()
+            val dataUri = data.data
             if (dataUri != null) {
                 mViewModel.setApkSourceUris(Collections.singletonList(dataUri))
                 return
             }
 
-            val clipData = data.getClipData()
+            val clipData = data.clipData
             if (clipData != null) {
-                val apkUris: MutableList<Uri> = ArrayList(clipData.getItemCount())
+                val apkUris: MutableList<Uri> = ArrayList(clipData.itemCount)
 
-                for (i in 0 until clipData.getItemCount())
-                    apkUris.add(clipData.getItemAt(i).getUri())
+                for (i in 0 until clipData.itemCount)
+                    apkUris.add(clipData.getItemAt(i).uri)
 
                 mViewModel.setApkSourceUris(apkUris)
             }

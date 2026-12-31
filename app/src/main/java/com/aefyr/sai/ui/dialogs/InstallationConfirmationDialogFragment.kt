@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.app.Dialog
 import android.content.Context
 import android.database.Cursor
@@ -27,10 +28,8 @@ class InstallationConfirmationDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
-        mApksFileUri = args.getParcelable<Uri>(ARG_APKS_FILE)
+        val args = arguments ?: return
+        mApksFileUri = BundleCompat.getParcelable(args, ARG_APKS_FILE, Uri::class.java)
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -46,34 +45,31 @@ class InstallationConfirmationDialogFragment : DialogFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        try {
-            if (getParentFragment() != null)
-                mListener = getParentFragment() as ConfirmationListener
+        mListener = try {
+            if (parentFragment != null)
+                parentFragment as ConfirmationListener
             else
-                mListener = getActivity() as ConfirmationListener
+                activity as ConfirmationListener
         } catch (e: Exception) {
             throw IllegalStateException("Activity/Fragment that uses InstallationConfirmationDialogFragment must implement InstallationConfirmationDialogFragment.ConfirmationListener")
         }
     }
 
     private fun getFileNameFromUri(uri: Uri): String {
-        if (uri.getPath() == null)
+        if (uri.path == null)
             return "???"
 
-        val pathParts = uri.getPath()!!.split("/")
+        val pathParts = uri.path!!.split("/")
         val fallbackName = pathParts[pathParts.size - 1]
 
         var cursor: Cursor? = null
         try {
-            cursor = requireContext().getContentResolver().query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)
+            cursor = requireContext().contentResolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)
             if (cursor == null)
                 return fallbackName
 
             cursor.moveToFirst()
-            val name = cursor.getString(0)
-
-            if (name == null)
-                return fallbackName
+            val name = cursor.getString(0) ?: return fallbackName
 
             return name
         } catch (e: Exception) {

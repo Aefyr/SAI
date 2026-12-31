@@ -18,11 +18,11 @@ import com.aefyr.sai.ui.dialogs.base.BaseBottomSheetDialogFragment
 
 class DonationSuggestionDialogFragment : BaseBottomSheetDialogFragment() {
 
-    protected override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_donation_suggestion, container, false)
     }
 
-    protected override fun onContentViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onContentViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onContentViewCreated(view, savedInstanceState)
 
         setCancelable(false)

@@ -13,7 +13,6 @@ import com.aefyr.sai.model.common.PackageMeta
 import com.aefyr.sai.ui.dialogs.NameFormatBuilderDialogFragment
 import com.aefyr.sai.ui.dialogs.UriDirectoryPickerDialogFragment
 import com.aefyr.sai.utils.BackupNameFormat
-import java.util.Objects
 
 class LocalBackupStorageSettingsFragment : PreferenceFragmentCompat(),
     UriDirectoryPickerDialogFragment.OnDirectoryPickedListener,
@@ -34,21 +33,21 @@ class LocalBackupStorageSettingsFragment : PreferenceFragmentCompat(),
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         mProvider = LocalBackupStorageProvider.getInstance(requireContext())
-        mDemoMeta = Objects.requireNonNull(PackageMeta.forPackage(requireContext(), requireContext().getPackageName()))!!
+        mDemoMeta = PackageMeta.forPackage(requireContext(), requireContext().packageName)!!
 
-        val prefManager: PreferenceManager = getPreferenceManager()
+        val prefManager: PreferenceManager = preferenceManager
         prefManager.setSharedPreferencesName(LocalBackupStoragePrefConstants.PREFS_NAME)
 
         addPreferencesFromResource(R.xml.preferences_lbs)
 
-        mBackupNameFormatPref = findPreference<Preference>("backup_file_name_format")!!
+        mBackupNameFormatPref = findPreference("backup_file_name_format")!!
         updateBackupNameFormatSummary()
         mBackupNameFormatPref.setOnPreferenceClickListener { _ ->
             NameFormatBuilderDialogFragment.newInstance(mProvider.getBackupNameFormat()).show(getChildFragmentManager(), "backup_name_format_builder")
             true
         }
 
-        mBackupDirPref = findPreference<Preference>(LocalBackupStoragePrefConstants.KEY_BACKUP_DIR_URI)!!
+        mBackupDirPref = findPreference(LocalBackupStoragePrefConstants.KEY_BACKUP_DIR_URI)!!
         updateBackupDirSummary()
         mBackupDirPref.setOnPreferenceClickListener { _ ->
             UriDirectoryPickerDialogFragment.newInstance(requireContext()).show(getChildFragmentManager(), "backup_dir")

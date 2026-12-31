@@ -52,6 +52,23 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    lint {
+        disable += setOf(
+            // Shizuku 13.1.4+ 将 Shizuku.newProcess 改为 private；在迁移到 UserService 前保持在 13.1.0
+            "NewerVersionAvailable",
+            "GradleDependency",
+            // 遗留代码保留平台 API 风格，暂不强制迁移到 core-ktx 扩展
+            "UseKtx",
+            // Room 仍使用 kapt + kotlin-metadata-jvm，KSP 迁移另行处理
+            "KaptUsageInsteadOfKsp",
+            // targetSdk 35 是当前验证基线，升级到 36/37 另行评估
+            "OldTargetApi",
+            // fdroid/normal 自适应图标只提供高密度前景与 tv_banner 资源，密度变体由系统缩放
+            "IconMissingDensityFolder",
+            "IconDensities"
+        )
+    }
 }
 
 kotlin {
@@ -105,8 +122,8 @@ dependencies {
 
 if (gradle.startParameter.taskRequests.toString().contains("Normal")) {
     println("Google Play build detected, applying Google Services and Crashlytics plugins")
-    apply(plugin = "com.google.gms.google-services")
-    apply(plugin = "com.google.firebase.crashlytics")
+    pluginManager.apply("com.google.gms.google-services")
+    pluginManager.apply("com.google.firebase.crashlytics")
 }
 
 room {

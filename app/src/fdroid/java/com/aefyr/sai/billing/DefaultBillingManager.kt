@@ -3,9 +3,11 @@ package com.aefyr.sai.billing
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
+import androidx.core.content.res.ResourcesCompat
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.util.Log
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -20,10 +22,10 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
     private var mDonationStatus: MutableLiveData<DonationStatus> = MutableLiveData<DonationStatus>(DonationStatus.DONATED)
 
     private var mProducts: MutableLiveData<List<BillingProduct>> = MutableLiveData<List<BillingProduct>>()
-    private var mPurchasedProducts: MutableLiveData<List<BillingProduct>> = MutableLiveData<List<BillingProduct>>(Collections.emptyList<BillingProduct>())
+    private var mPurchasedProducts: MutableLiveData<List<BillingProduct>> = MutableLiveData<List<BillingProduct>>(Collections.emptyList())
 
     init {
-        createProducts(context.getApplicationContext())
+        createProducts(context.applicationContext)
 
         sInstance = this
     }
@@ -31,7 +33,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
     private fun createProducts(c: Context) {
         val products = ArrayList<BillingProduct>()
         products.add(ExternalDonationServiceBillingProduct("yandex", c.getString(R.string.donate_non_iap_yandex_title), c.getString(R.string.donate_non_iap_yandex_desc), null, c.getString(R.string.donate_non_iap_yandex_target)))
-        mProducts.setValue(products)
+        mProducts.value = products
     }
 
     override fun getStatus(): LiveData<BillingManagerStatus> {
@@ -70,7 +72,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
     }
 
     override fun refresh() {
-
+        Log.d(TAG, "Billing refresh is not available in F-Droid build")
     }
 
     private class FDroidDonationStatusRenderer : DonationStatusRenderer {
@@ -80,11 +82,13 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
         }
 
         override fun getIcon(context: Context, donationStatus: DonationStatus): Drawable {
-            return context.getResources().getDrawable(R.drawable.ic_donation_status_floss)
+            return ResourcesCompat.getDrawable(context.resources, R.drawable.ic_donation_status_floss, context.theme)!!
         }
     }
 
     companion object {
+        private const val TAG = "DefaultBillingManager"
+
         private var sInstance: DefaultBillingManager? = null
 
         @JvmStatic

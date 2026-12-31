@@ -18,9 +18,7 @@ class SimpleAlertDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
         mTitle = args.getCharSequence(ARG_TITLE, "title")
         mMessage = args.getCharSequence(ARG_MESSAGE, "message")
@@ -33,7 +31,7 @@ class SimpleAlertDialogFragment : DialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
 
-        var parent: Any? = getParentFragment()
+        var parent: Any? = parentFragment
         if (parent == null)
             parent = requireActivity()
 

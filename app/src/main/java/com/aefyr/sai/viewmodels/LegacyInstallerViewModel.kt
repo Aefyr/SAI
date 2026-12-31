@@ -3,18 +3,14 @@ package com.aefyr.sai.viewmodels
 import android.app.Application
 import android.content.Context
 import android.net.Uri
-
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-
 import com.aefyr.sai.installer.ApkSourceBuilder
 import com.aefyr.sai.installer.PackageInstallerProvider
 import com.aefyr.sai.installer.SAIPackageInstaller
-import com.aefyr.sai.model.apksource.ApkSource
 import com.aefyr.sai.utils.Event
 import com.aefyr.sai.utils.PreferencesHelper
-
 import java.io.File
 
 class LegacyInstallerViewModel(application: Application) : AndroidViewModel(application), SAIPackageInstaller.InstallationStatusListener {
@@ -25,8 +21,8 @@ class LegacyInstallerViewModel(application: Application) : AndroidViewModel(appl
     }
 
     private var mInstaller: SAIPackageInstaller? = null
-    private val mContext: Context
-    private val mPrefsHelper: PreferencesHelper
+    private val mContext: Context get() = getApplication()
+    private val mPrefsHelper: PreferencesHelper = PreferencesHelper.getInstance(mContext)
     private var mOngoingSessionId: Long = 0
 
     enum class InstallerState {
@@ -37,8 +33,6 @@ class LegacyInstallerViewModel(application: Application) : AndroidViewModel(appl
     private val mEvents: MutableLiveData<Event<Array<String>>> = MutableLiveData()
 
     init {
-        mContext = application
-        mPrefsHelper = PreferencesHelper.getInstance(mContext)
         ensureInstallerActuality()
     }
 
@@ -111,12 +105,11 @@ class LegacyInstallerViewModel(application: Application) : AndroidViewModel(appl
 
             mInstaller = actualInstaller
             actualInstaller.addStatusListener(this)
-            mState.setValue(if (actualInstaller.isInstallationInProgress()) InstallerState.INSTALLING else InstallerState.IDLE)
+            mState.value = if (actualInstaller.isInstallationInProgress()) InstallerState.INSTALLING else InstallerState.IDLE
         }
     }
 
     override fun onCleared() {
-        super.onCleared()
         mInstaller!!.removeStatusListener(this)
     }
 
@@ -127,14 +120,16 @@ class LegacyInstallerViewModel(application: Application) : AndroidViewModel(appl
         when (status) {
             SAIPackageInstaller.InstallationStatus.QUEUED,
             SAIPackageInstaller.InstallationStatus.INSTALLING ->
-                mState.setValue(InstallerState.INSTALLING)
+                mState.value = InstallerState.INSTALLING
             SAIPackageInstaller.InstallationStatus.INSTALLATION_SUCCEED -> {
-                mState.setValue(InstallerState.IDLE)
-                mEvents.setValue(Event<Array<String>>(eventPayload(EVENT_PACKAGE_INSTALLED, packageNameOrErrorDescription)))
+                mState.value = InstallerState.IDLE
+                mEvents.value =
+                    Event(eventPayload(EVENT_PACKAGE_INSTALLED, packageNameOrErrorDescription))
             }
             SAIPackageInstaller.InstallationStatus.INSTALLATION_FAILED -> {
-                mState.setValue(InstallerState.IDLE)
-                mEvents.setValue(Event<Array<String>>(eventPayload(EVENT_INSTALLATION_FAILED, packageNameOrErrorDescription)))
+                mState.value = InstallerState.IDLE
+                mEvents.value =
+                    Event(eventPayload(EVENT_INSTALLATION_FAILED, packageNameOrErrorDescription))
             }
         }
     }

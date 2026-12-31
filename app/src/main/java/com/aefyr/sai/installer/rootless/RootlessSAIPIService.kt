@@ -1,12 +1,12 @@
 package com.aefyr.sai.installer.rootless
 
+import androidx.core.content.IntentCompat
 import android.app.Service
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.IBinder
 import android.util.Log
 
-import androidx.annotation.Nullable
 
 import com.aefyr.sai.R
 import com.aefyr.sai.ui.activities.ConfirmationIntentWrapperActivity
@@ -18,12 +18,11 @@ import com.aefyr.sai.utils.Utils
 class RootlessSAIPIService : Service() {
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -999)
-        when (status) {
+        when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -999)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 Log.d(TAG, "Requesting user confirmation for installation")
                 sendStatusChangeBroadcast(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), STATUS_CONFIRMATION_PENDING, intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME))
-                val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                val confirmationIntent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java)
 
                 ConfirmationIntentWrapperActivity.start(this, intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), confirmationIntent)
             }
@@ -54,7 +53,7 @@ class RootlessSAIPIService : Service() {
 
     private fun sendErrorBroadcast(sessionID: Int, error: String) {
         val statusIntent = Intent(ACTION_INSTALLATION_STATUS_NOTIFICATION)
-        statusIntent.setPackage(getPackageName())
+        statusIntent.setPackage(packageName)
         statusIntent.putExtra(EXTRA_INSTALLATION_STATUS, STATUS_FAILURE)
         statusIntent.putExtra(EXTRA_SESSION_ID, sessionID)
         statusIntent.putExtra(EXTRA_ERROR_DESCRIPTION, error)
@@ -69,7 +68,7 @@ class RootlessSAIPIService : Service() {
             PackageInstaller.STATUS_FAILURE_BLOCKED -> {
                 var blocker = getString(R.string.installer_error_blocked_device)
                 if (blockingPackage != null) {
-                    val appLabel = Utils.getAppLabel(getApplicationContext(), blockingPackage)
+                    val appLabel = Utils.getAppLabel(applicationContext, blockingPackage)
                     if (appLabel != null)
                         blocker = appLabel
                 }
@@ -87,7 +86,6 @@ class RootlessSAIPIService : Service() {
         return getString(R.string.installer_error_generic)
     }
 
-    @Nullable
     override fun onBind(intent: Intent?): IBinder? {
         return null
     }

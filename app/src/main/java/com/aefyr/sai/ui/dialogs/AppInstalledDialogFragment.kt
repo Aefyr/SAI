@@ -18,9 +18,7 @@ class AppInstalledDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
         mPackage = args.getString(ARG_PACKAGE, "")
     }
@@ -30,7 +28,7 @@ class AppInstalledDialogFragment : DialogFragment() {
         var appLaunchIntent: Intent? = null
 
         try {
-            val pm = requireContext().getPackageManager()
+            val pm = requireContext().packageManager
             val appInfo: ApplicationInfo = pm.getApplicationInfo(mPackage!!, 0)
             appLabel = pm.getApplicationLabel(appInfo).toString()
             appLaunchIntent = pm.getLaunchIntentForPackage(mPackage!!)

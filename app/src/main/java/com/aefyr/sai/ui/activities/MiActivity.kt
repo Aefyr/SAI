@@ -14,7 +14,7 @@ class MiActivity : ThemedActivity(), MiEntryFragment.OnContinueListener {
         setContentView(R.layout.activity_mi)
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager()
+            supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.mi_fragment_container, MiEntryFragment())
                 .commitNow()

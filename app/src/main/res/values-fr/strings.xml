@@ -26,7 +26,6 @@
     <string name="installer_app_installed">Application installée</string>
     <string name="installer_open">Ouvrir</string>
     <string name="installer_app_installed_full">%s a été installé</string>
-    <string name="installer_no_root">Impossible d\'acquérir les droits root, poursuivre avec l\'installateur sans root</string>
     <string name="installer_error_generic">Échec de l\'installation</string>
     <string name="installer_error_aborted">L’installation a été annulée par l’utilisateur</string>
     <string name="installer_error_blocked">L\'installation a été bloquée par %s</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Erreur de l\'installateur sans Root :\n\n %s</string>
     <string name="installer_error_root_no_root">Impossible d\'obtenir l\'accès root</string>
     <string name="installer_error_shizuku_unavailable">Impossible d\'accéder au serveur Shizuku, veuillez vous assurer qu\'il fonctionne et que SAI est autorisé à l\'utiliser</string>
-    <string name="installer_error_while_extracting">Erreur lors de l\'extraction des fichiers APK à partir du ZIP : %s</string>
     <string name="installer_error_zip_contains_no_apks">Le ZIP ne contient aucun fichier apk</string>
     <string name="installer_error_mixed_extensions">Vous devez sélectionner un seul fichier .zip/.apks ou plusieurs fichiers .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Vous devez sélectionner un ou plusieurs fichiers .apk/.apks/.zip sans extensions mixtes autorisées</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Vous devez sélectionner soit un seul fichier .zip/.apks ou plusieurs fichiers .apk</string>
     <string name="installer_error_unknown_apk_size">Impossible d\'obtenir la taille de l\'APK depuis l\'archive, veuillez activer le paramètre \"Extraire les APKs des archives\" et réessayer</string>
     <string name="installer_select_theme">Sélectionner un thème</string>
     <string name="installer_device">Appareil</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Sauvegarde</string>
     <string name="backup_batch_backup">Sauvegarde par lots</string>
     <string name="backup_backup_export_in_progress_2">Sauvegarde en cours, %d tâches restantes</string>
-    <string name="backup_backup_in_progress">Sauvegarde de %s...</string>
+    <string name="backup_backup_in_progress">Sauvegarde de %s…</string>
     <string name="backup_backup_success">Sauvegarde réussie de %s</string>
     <string name="backup_backup_failed">Échec de la sauvegarde de %s</string>
     <string name="backup_batch_backup_completed">Sauvegarde par lots terminée</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">Impossible de sauvegarder %d applications</string>
     <string name="backup_batch_backup_result_cancelled">La sauvegarde de %d applications a été annulée</string>
     <string name="backup_search_hint">Rechercher des applications</string>
-    <string name="backup_search_splits_only">Diviser uniquement les APKs</string>
-    <string name="backup_search_show_system_apps">Afficher les applications système</string>
     <string name="backup_warning"><b>Les sauvegardes gérées sont actuellement en béta, veuillez rapporter des problèmes dans le dépôt GitHub de SAI (vous pouvez trouver le lien sur l\'écran)</b>\n\n<b>Format de fichiers de sauvegarde</b>\napplications de sauvegarde SAI comme . les fichiers pks (qui ne sont que des archives ZIP avec des fichiers .apk) avec quelques métadonnées ajoutées à l\'archive (telles que le nom de l\'application et l\'icone). Les fichiers .apks sauvegardés peuvent toujours être installés comme des fichiers .apks normaux (parce qu\'ils sont normaux . fichiers pks à l\'exception de certains fichiers supplémentaires dans l\'archive qui sont ignorés par l\'installateur)\n\n<b>Ce qui est sauvegardé</b>\nActuellement les sauvegardes SAI seulement les fichiers APK des applications (pas de données/obb/etc)\n\n<b>Changements externes pour sauvegarder le répertoire</b>\nSAI ne garde pas automatiquement la trace des modifications externes effectuées sur les fichiers dans le répertoire de sauvegarde. Donc, si vous les avez modifiés en dehors de SAI, utilisez l\'option de réindexation dans le menu de 3 points en haut à droite de l\'écran de sauvegarde pour réanalyser le répertoire des sauvegardes.\n\n<b>Vous pouvez toujours ouvrir cette aide à partir du menu 3 points en haut à droite de l\'écran de sauvegarde</b></string>
     <string name="backup_export_all_splits">Sauvegarder tous les APK divisés</string>
     <string name="backup_export_all_splits_prompt">Voulez-vous sauvegarder tous les APK divisés ?</string>
     <string name="backup_export_selected_apps_prompt">Voulez-vous sauvegarder les %d applications sélectionnées ?</string>
-    <string name="backup_preparing">Préparation des applications...</string>
+    <string name="backup_preparing">Préparation des applications…</string>
     <string name="backup_enqueue">Sauvegarde</string>
     <string name="backup_dialog_title">Sélectionnez les pièces APK séparées à sauvegarder</string>
     <string name="backup_load_splits_error">Impossible d\'obtenir les pièces d\'APK divisées</string>
-    <string name="backup_splits_loading">Chargement...</string>
     <string name="backup_filter">Filtrer</string>
     <string name="backup_filter_common_option_doesnt_matter">N\'a pas d\'importance</string>
     <string name="backup_filter_common_option_yes">Oui</string>
-    <string name="backup_filter_common_option_no">Non</string>
     <string name="backup_filter_split_apk">Diviser APK</string>
     <string name="backup_filter_system_app">Application système</string>
     <string name="backup_filter_sort">Trier</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">Application système</string>
     <string name="backup_app_feature_install_date">Installé: %s</string>
     <string name="backup_app_feature_update_date">Mis à jour: %s</string>
-    <string name="backup_selection_cleared_notice">La sélection a été effacée en raison de la mise à jour de la liste des applications</string>
     <string name="backup_reindex">Réindexer les sauvegardes</string>
-    <string name="backup_indexing">Indexation des sauvegardes (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Chargement...</string>
+    <string name="backup_indexing">Indexation des sauvegardes (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Chargement…</string>
     <string name="backup_app_details_error">L\'application n\'a pas pu être chargée ou a été supprimée</string>
     <string name="backup_app_details_backup">Sauvegarde</string>
     <string name="backup_app_details_delete">Supprimer</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Stockage local</string>
     <string name="backup_lbs_warning_no_dir">Veuillez sélectionner un répertoire pour stocker les sauvegardes. Les fichiers .apks exportés avec SAI 3.10+ dans le répertoire sélectionné seront indexés en tant que sauvegardes. Répertoire par défaut pour les sauvegardes antérieures à SAI 4.0 utilisé pour le stockage interne &gt; SAI</string>
     <string name="backup_lbs_select_dir">Sélectionner un répertoire</string>
-    <string name="backup_lbs_current_dir">Répertoire actuel des sauvegardes : %s\n\nNote : SAI n\'affichera que les sauvegardes du répertoire actuellement sélectionné.</string>
     <string name="backup_settings">Sauvegarder les paramètres</string>
     <string name="backup_open_app_in_system_settings">Ouvrir dans les paramètres système</string>
     <string name="backup_open_app_in_system_settings_error">Impossible d’ouvrir l’application dans les paramètres système</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">Lors de la sélection des APKs\nActuellement : %s</string>
     <string name="settings_main_pick_dir">Choisir un répertoire</string>
     <string name="settings_main_about">À propos de</string>
-    <string name="settings_main_use_root">Utiliser le root</string>
-    <string name="settings_main_use_root_summary">Essayez d\'utiliser l\'installateur rooté. Si SAI n\'est pas en mesure d\'obtenir les droits root, cela passera automatiquement à l\'installateur sans root</string>
     <string name="settings_main_use_root_error">Impossible d\'obtenir l\'accès root</string>
     <string name="settings_main_sign_apks">Signer les APKs</string>
     <string name="settings_main_sign_apks_summary">Signer les APKs avant l\'installation</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Utiliser l\'API ZipFile pour lire les archives ZIP (y compris les fichiers .apk), résoudre les problèmes de compatibilité avec certaines archives. Non recommandé à activer sauf si un message d\'erreur de l\'installateur vous le demande parce que cela ajoute des frais supplémentaires inutiles</string>
     <string name="settings_main_use_brute_parser">Revenir à l\'analyse de l\'APK</string>
     <string name="settings_main_use_brute_parser_summary">En mode Pro, lorsque SAI est incapable de trouver des méta-informations (telles que l\'icône et le titre) sur une application dans la source (comme un fichier .apks ou une archive ZIP), il copiera L\' APK de base dans un fichier temporaire et l\'analysera directement pour obtenir des méta-informations sur l\'application. SAI ne copiera pas et n\'analysera pas les APK supérieurs à 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">Réinitialiser les avertissements ponctuels</string>
     <string name="settings_main_installer">Installateur</string>
     <string name="settings_main_installer_summary">Installeur pour l\'installation d\'APKs.\nActuellement : %s</string>
     <string name="settings_main_installer_error_no_shizuku">Vous n\'avez pas installé Shizuku, veuillez l\'obtenir depuis Google Play et l\'installer</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Aidez-nous à traduire SAI</string>
     <string name="about_privacy">Politique de confidentialité</string>
     <string name="about_eula">End User License Agreement</string>
+    <string name="backup_manage_app_back">Retour</string>
+    <string name="backup_manage_app_more_options">Plus d’options</string>
 </resources>

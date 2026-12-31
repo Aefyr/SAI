@@ -2,7 +2,6 @@ package com.aefyr.sai.backup2
 
 import android.net.Uri
 import android.os.Handler
-import androidx.annotation.Nullable
 import com.aefyr.sai.backup2.backuptask.config.BackupTaskConfig
 import com.aefyr.sai.backup2.backuptask.config.BatchBackupTaskConfig
 import com.aefyr.sai.backup2.backuptask.config.SingleBackupTaskConfig
@@ -44,6 +43,8 @@ interface BackupStorage {
      *
      * @return true if apk export is supported
      */
+    // Storage capability contract; the local storage implementation supports APK export.
+    @Suppress("SameReturnValue")
     fun supportsApkExport(): Boolean
 
     /**
@@ -70,7 +71,6 @@ interface BackupStorage {
      * @param taskToken token of the task to retrieve config for
      * @return task config or null if token is invalid or the task has been started
      */
-    @Nullable
     fun getTaskConfig(taskToken: String): BackupTaskConfig?
 
     fun addBackupProgressListener(progressListener: BackupProgressListener, progressListenerHandler: Handler)
@@ -111,8 +111,8 @@ interface BackupStorage {
         private val mState: BackupTaskState,
         private val mCurrentProgress: Long,
         private val mGoal: Long,
-        @Nullable private val mBackup: Backup?,
-        @Nullable private val mException: Exception?
+        private val mBackup: Backup?,
+        private val mException: Exception?
     ) {
 
         companion object {

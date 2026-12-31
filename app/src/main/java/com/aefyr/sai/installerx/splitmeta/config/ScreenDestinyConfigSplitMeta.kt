@@ -42,13 +42,8 @@ class ScreenDestinyConfigSplitMeta(manifestAttrs: Map<String, String>) : ConfigS
         }
     }
 
-    private val mDensityName: String
-    private val mDensity: Int
-
-    init {
-        mDensityName = getDensityFromSplitName(splitName()!!)!!
-        mDensity = DENSITY_NAME_TO_DENSITY[mDensityName]!!
-    }
+    private val mDensityName: String = getDensityFromSplitName(splitName()!!)!!
+    private val mDensity: Int = DENSITY_NAME_TO_DENSITY[mDensityName]!!
 
     fun density(): Int {
         return mDensity

@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Paint
 import android.view.LayoutInflater
@@ -28,6 +29,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+@SuppressLint("NotifyDataSetChanged")
 class BackupAppDetailsAdapter(
     context: Context,
     selection: Selection<String>,
@@ -56,10 +58,10 @@ class BackupAppDetailsAdapter(
     }
 
     private fun getBackupForPosition(position: Int): Backup {
-        return mDetails!!.backups().get(position - 1)
+        return mDetails!!.backups()[position - 1]
     }
 
-    protected override fun getKeyForPosition(position: Int): String {
+    override fun getKeyForPosition(position: Int): String {
         if (position == 0)
             return "BackupAppDetailsAdapter.Header"
 
@@ -85,7 +87,7 @@ class BackupAppDetailsAdapter(
             VH_TYPE_BACKUP -> return BackupViewHolder(mInflater.inflate(R.layout.item_backup_app_details_backup, parent, false))
         }
 
-        throw IllegalArgumentException("Unknown viewType - " + viewType)
+        throw IllegalArgumentException("Unknown viewType - $viewType")
     }
 
     override fun getItemCount(): Int {
@@ -116,46 +118,46 @@ class BackupAppDetailsAdapter(
         }
     }
 
-    protected inner class HeaderViewHolder(itemView: View) : BaseViewHolder<BackupApp>(itemView) {
+    private inner class HeaderViewHolder(itemView: View) : BaseViewHolder<BackupApp>(itemView) {
 
-        private val mAppIcon: ImageView = itemView.findViewById<ImageView>(R.id.iv_backup_app_details_header_app_icon)
-        private val mAppTitle: TextView = itemView.findViewById<TextView>(R.id.tv_backup_app_details_header_app_title)
-        private val mAppPackage: TextView = itemView.findViewById<TextView>(R.id.tv_backup_app_details_header_app_package)
-        private val mAppVersion: TextView = itemView.findViewById<TextView>(R.id.tv_backup_app_details_header_app_version)
+        private val mAppIcon: ImageView = itemView.findViewById(R.id.iv_backup_app_details_header_app_icon)
+        private val mAppTitle: TextView = itemView.findViewById(R.id.tv_backup_app_details_header_app_title)
+        private val mAppPackage: TextView = itemView.findViewById(R.id.tv_backup_app_details_header_app_package)
+        private val mAppVersion: TextView = itemView.findViewById(R.id.tv_backup_app_details_header_app_version)
 
-        private val mBackupButton: Button = itemView.findViewById<Button>(R.id.button_backup_app_details_backup)
-        private val mDeleteButton: Button = itemView.findViewById<Button>(R.id.button_backup_app_details_delete)
-        private val mInstallButton: Button = itemView.findViewById<Button>(R.id.button_backup_app_details_install)
+        private val mBackupButton: Button = itemView.findViewById(R.id.button_backup_app_details_backup)
+        private val mDeleteButton: Button = itemView.findViewById(R.id.button_backup_app_details_delete)
+        private val mInstallButton: Button = itemView.findViewById(R.id.button_backup_app_details_install)
 
         init {
             mBackupButton.setOnClickListener { mActionDelegate.backupApp(mDetails!!.app()) }
             mDeleteButton.setOnClickListener { mActionDelegate.deleteApp(mDetails!!.app()) }
-            mInstallButton.setOnClickListener { mActionDelegate.installApp(mDetails!!.app()) }
+            mInstallButton.setOnClickListener { mActionDelegate.installApp() }
         }
 
-        override fun bindTo(app: BackupApp) {
+        override fun bindTo(t: BackupApp) {
 
-            val packageMeta: PackageMeta = app.packageMeta()
+            val packageMeta: PackageMeta = t.packageMeta()
             Glide.with(mAppIcon)
                 .load(if (packageMeta.iconUri != null) packageMeta.iconUri else R.drawable.placeholder_app_icon)
                 .placeholder(R.drawable.placeholder_app_icon)
                 .into(mAppIcon)
 
             mAppTitle.setText(if (packageMeta.label != null) packageMeta.label else packageMeta.packageName)
-            if (!app.isInstalled()) {
-                mAppTitle.setPaintFlags(mAppTitle.getPaintFlags() or Paint.STRIKE_THRU_TEXT_FLAG)
+            if (!t.isInstalled()) {
+                mAppTitle.paintFlags = mAppTitle.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
             } else {
-                mAppTitle.setPaintFlags(mAppTitle.getPaintFlags() and Paint.STRIKE_THRU_TEXT_FLAG.inv())
+                mAppTitle.paintFlags = mAppTitle.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
             }
 
-            mAppVersion.setVisibility(if (packageMeta.versionName != null) View.VISIBLE else View.GONE)
+            mAppVersion.visibility = if (packageMeta.versionName != null) View.VISIBLE else View.GONE
             mAppVersion.setText(packageMeta.versionName)
             mAppPackage.setText(packageMeta.packageName)
 
-            val appInstalled = app.isInstalled()
-            mBackupButton.setVisibility(if (appInstalled) View.VISIBLE else View.GONE)
-            mDeleteButton.setVisibility(if (appInstalled) View.VISIBLE else View.GONE)
-            mInstallButton.setVisibility(if (appInstalled) View.GONE else View.VISIBLE)
+            val appInstalled = t.isInstalled()
+            mBackupButton.visibility = if (appInstalled) View.VISIBLE else View.GONE
+            mDeleteButton.visibility = if (appInstalled) View.VISIBLE else View.GONE
+            mInstallButton.visibility = if (appInstalled) View.GONE else View.VISIBLE
         }
 
         override fun recycle() {
@@ -165,22 +167,24 @@ class BackupAppDetailsAdapter(
         }
     }
 
-    protected inner class BackupViewHolder(itemView: View) : BaseViewHolder<Backup>(itemView) {
+    // setRecycledViewPool cannot use property syntax in Kotlin here: recycledViewPool is read-only.
+    @Suppress("UsePropertyAccessSyntax")
+    private inner class BackupViewHolder(itemView: View) : BaseViewHolder<Backup>(itemView) {
 
-        private val mBackupTitle: TextView = itemView.findViewById<TextView>(R.id.tv_backup_title)
-        private val mAppVersion: TextView = itemView.findViewById<TextView>(R.id.tv_app_version)
-        private val mBackupStatus: AppCompatImageView = itemView.findViewById<AppCompatImageView>(R.id.iv_backup_status)
+        private val mBackupTitle: TextView = itemView.findViewById(R.id.tv_backup_title)
+        private val mAppVersion: TextView = itemView.findViewById(R.id.tv_app_version)
+        private val mBackupStatus: AppCompatImageView = itemView.findViewById(R.id.iv_backup_status)
 
-        private val mRestoreButton: Button = itemView.findViewById<Button>(R.id.button_backup_restore_backup)
-        private val mDeleteButton: Button = itemView.findViewById<Button>(R.id.button_backup_delete_backup)
+        private val mRestoreButton: Button = itemView.findViewById(R.id.button_backup_restore_backup)
+        private val mDeleteButton: Button = itemView.findViewById(R.id.button_backup_delete_backup)
 
-        private val mIncompatibleVersionWarning: TextView = itemView.findViewById<TextView>(R.id.tv_backup_incompatible_version_warning)
+        private val mIncompatibleVersionWarning: TextView = itemView.findViewById(R.id.tv_backup_incompatible_version_warning)
 
         private val mComponentsAdapter: BackupComponentsAdapter
 
         init {
             mRestoreButton.setOnClickListener {
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
@@ -188,37 +192,36 @@ class BackupAppDetailsAdapter(
             }
 
             mDeleteButton.setOnClickListener {
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
                 mActionDelegate.deleteBackup(getBackupForPosition(adapterPosition))
             }
 
-            val componentsRecycler: RecyclerView = itemView.findViewById<RecyclerView>(R.id.rv_backup_components)
-            val layoutManager = FlexboxLayoutManager(itemView.getContext(), FlexDirection.ROW, FlexWrap.WRAP)
-            layoutManager.setJustifyContent(JustifyContent.FLEX_START)
+            val componentsRecycler: RecyclerView = itemView.findViewById(R.id.rv_backup_components)
+            val layoutManager = FlexboxLayoutManager(itemView.context, FlexDirection.ROW, FlexWrap.WRAP)
+            layoutManager.justifyContent = JustifyContent.FLEX_START
             componentsRecycler.setLayoutManager(layoutManager)
             componentsRecycler.setRecycledViewPool(mComponentViewPool)
             mComponentsAdapter = BackupComponentsAdapter(mContext)
             componentsRecycler.setAdapter(mComponentsAdapter)
         }
 
-        override fun bindTo(backup: Backup) {
-            mAppVersion.setText(mContext.getString(R.string.backup_app_details_backup_version, backup.versionName()))
-            mBackupTitle.setText(mContext.getString(R.string.backup_app_details_backup_time, mBackupTimeSdf.format(Date(backup.creationTime()))))
-
-            val backupStatus: BackupStatus
-            if (mDetails!!.app().isInstalled()) {
-                backupStatus = BackupStatus.fromInstalledAppAndBackupVersions(mDetails!!.app().packageMeta().versionCode, backup.versionCode())
+        override fun bindTo(t: Backup) {
+            mAppVersion.text = mContext.getString(R.string.backup_app_details_backup_version, t.versionName())
+            mBackupTitle.text =
+                mContext.getString(R.string.backup_app_details_backup_time, mBackupTimeSdf.format(Date(t.creationTime())))
+            val backupStatus: BackupStatus = if (mDetails!!.app().isInstalled()) {
+                BackupStatus.fromInstalledAppAndBackupVersions(mDetails!!.app().packageMeta().versionCode, t.versionCode())
             } else {
-                backupStatus = BackupStatus.APP_NOT_INSTALLED
+                BackupStatus.APP_NOT_INSTALLED
             }
             mBackupStatus.setImageResource(backupStatus.getIconRes())
-            mRestoreButton.setVisibility(if (backupStatus.canBeInstalledOverExistingApp()) View.VISIBLE else View.GONE)
-            mIncompatibleVersionWarning.setVisibility(if (backupStatus.canBeInstalledOverExistingApp()) View.GONE else View.VISIBLE)
+            mRestoreButton.visibility = if (backupStatus.canBeInstalledOverExistingApp()) View.VISIBLE else View.GONE
+            mIncompatibleVersionWarning.visibility = if (backupStatus.canBeInstalledOverExistingApp()) View.GONE else View.VISIBLE
 
-            mComponentsAdapter.setComponents(backup.components())
+            mComponentsAdapter.setComponents(t.components())
         }
 
         override fun recycle() {
@@ -232,7 +235,7 @@ class BackupAppDetailsAdapter(
 
         fun deleteApp(backupApp: BackupApp)
 
-        fun installApp(backupApp: BackupApp)
+        fun installApp()
 
         fun restoreBackup(backup: Backup)
 

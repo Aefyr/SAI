@@ -6,7 +6,8 @@
     android:paddingStart="4dp"
     android:paddingTop="2dp"
     android:paddingEnd="4dp"
-    android:paddingBottom="2dp">
+    android:paddingBottom="2dp"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
@@ -37,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:minHeight="56dp"
-                android:text="TextView"
+                tools:text="TextView"
                 android:textSize="16sp" />
         </LinearLayout>
 

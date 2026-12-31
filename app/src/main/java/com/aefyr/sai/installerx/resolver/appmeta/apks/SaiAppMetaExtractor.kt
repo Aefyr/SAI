@@ -16,7 +16,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 
 class SaiAppMetaExtractor(context: Context) : AppMetaExtractor {
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
 
     override fun extract(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta? {
         try {

@@ -20,7 +20,7 @@ abstract class SAIPackageInstaller protected constructor(c: Context) {
         QUEUED, INSTALLING, INSTALLATION_SUCCEED, INSTALLATION_FAILED
     }
 
-    private val mContext: Context = c.getApplicationContext()
+    private val mContext: Context = c.applicationContext
     private val mHandler: Handler = Handler(Looper.getMainLooper())
     private val mExecutor: ExecutorService = Executors.newSingleThreadExecutor()
 
@@ -50,7 +50,7 @@ abstract class SAIPackageInstaller protected constructor(c: Context) {
 
     fun createInstallationSession(apkSource: ApkSource): Long {
         val installationID = mLastInstallationID++
-        mCreatedInstallationSessions.put(installationID, QueuedInstallation(getContext(), apkSource, installationID))
+        mCreatedInstallationSessions.put(installationID, QueuedInstallation(apkSource, installationID))
         return installationID
     }
 
@@ -70,7 +70,7 @@ abstract class SAIPackageInstaller protected constructor(c: Context) {
     }
 
     private fun processQueue() {
-        if (mInstallationQueue.size == 0 || mInstallationInProgress)
+        if (mInstallationQueue.isEmpty() || mInstallationInProgress)
             return
 
         val installation = mInstallationQueue.removeFirst()

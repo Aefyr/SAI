@@ -12,7 +12,7 @@ import java.io.InputStream
  */
 class CopyToFileApkSource(context: Context, apkSource: ApkSource) : ApkSource {
 
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
     private val mWrappedApkSource: ApkSource = apkSource
 
     private var mTempDir: File? = null
@@ -77,7 +77,7 @@ class CopyToFileApkSource(context: Context, apkSource: ApkSource) : ApkSource {
     }
 
     private fun createTempDir(): File {
-        var tempDir = File(mContext.getFilesDir(), "CopyToFileApkSource")
+        var tempDir = File(mContext.filesDir, "CopyToFileApkSource")
         tempDir = File(tempDir, System.currentTimeMillis().toString())
         tempDir.mkdirs()
         return tempDir

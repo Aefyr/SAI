@@ -1,10 +1,9 @@
 package com.aefyr.sai.analytics
 
 import android.content.Context
+import android.util.Log
 
-class DefaultAnalyticsProvider private constructor(context: Context) : AnalyticsProvider {
-
-    private val mContext: Context? = context.getApplicationContext()
+class DefaultAnalyticsProvider private constructor() : AnalyticsProvider {
 
     init {
         sInstance = this
@@ -19,16 +18,18 @@ class DefaultAnalyticsProvider private constructor(context: Context) : Analytics
     }
 
     override fun setDataCollectionEnabled(enabled: Boolean) {
-
+        Log.d(TAG, "Data collection is not supported in F-Droid build; ignoring setDataCollectionEnabled($enabled)")
     }
 
     companion object {
+        private const val TAG = "DefaultAnalyticsProvider"
+
         private var sInstance: DefaultAnalyticsProvider? = null
 
         @JvmStatic
-        fun getInstance(context: Context): DefaultAnalyticsProvider {
+        fun getInstance(@Suppress("unused") context: Context): DefaultAnalyticsProvider {
             synchronized(DefaultAnalyticsProvider::class.java) {
-                return sInstance ?: DefaultAnalyticsProvider(context)
+                return sInstance ?: DefaultAnalyticsProvider()
             }
         }
     }

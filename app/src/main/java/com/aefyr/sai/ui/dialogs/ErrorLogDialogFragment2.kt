@@ -19,9 +19,7 @@ class ErrorLogDialogFragment2 : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
         mTitle = args.getCharSequence(ARG_TITLE, "title")
         mErrorMessage = args.getCharSequence(ARG_ERROR_MESSAGE, "error")
@@ -43,7 +41,9 @@ class ErrorLogDialogFragment2 : DialogFragment() {
             }
         } else {
             builder.setNeutralButton(R.string.installer_show_full_error) { _, _ ->
-                newInstance(mTitle, mErrorMessage, mFullError, true).show(getParentFragmentManager(), getTag())
+                newInstance(mTitle, mErrorMessage, mFullError, true).show(getParentFragmentManager(),
+                    tag
+                )
                 dismiss()
             }
         }

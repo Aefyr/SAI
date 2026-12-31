@@ -19,14 +19,13 @@
     <string name="main_navigation_disabled">يتعذر إجراء الفتح أثناء التثبيت المستمر</string>
     <string name="installer_installation_confirmation">تثبيت \"%s\"؟</string>
     <string name="installer_installation_failed">التطبيق ليس مثبتاً</string>
-    <string name="installer_installation_in_progress">جارٍ التثبيت...</string>
+    <string name="installer_installation_in_progress">جارٍ التثبيت…</string>
     <string name="installer_install_apks">تثبيت ملفات الـ APK</string>
     <string name="installer_help"><b>ما هو تطبيق الـ (SAI) ؟</b>\nتطبيق الـ (SAI)( تثبيت ملفات APK المقسمة) هو تطبيق يتيح لك تثبيت العديد من ملفات الـ APK كما لو كانت حزمة واحدة. يعد ذلك مفيداً لتثبيت التطبيقات التي يتم توزيعها على شكل حزم تطبيقات لأن نظام أندرويد لا يوفر طريقة مضمنة لتثبيتها من مصادر أخرى غير Google Play .\n\n<b>كيفية إستخدام تطبيق الـ (SAI) ؟</b>\nأنقر على زر \"تثبيت ملفات الـ APK\" وحدد الـ APK الأساسي وملفات الـ APK الإضافية الخاصة بجهازك أو أرشيف(ZIP) الذي يحتوي على كل ملفات الـ (APK) المطلوبة، ثم أنقر على زر \"تحديد\" لبدء عملية التثبيت..\n\n<b>.ملفات الـ (APK) </b>\nيمكن إعادة تسمية أرشيف(zip) الذي يحتوي على ملفات الـ (apk) إلى (apks) (مثال: somesplitapp.zip -&gt; somesplitapp.apks) ، بحيث يمكن فتحه بواسطة تطبيق (SAI) من تطبيقات أخرى..</string>
     <string name="installer_pick_apks">حدد الملفات التي تريد تثبيتها</string>
     <string name="installer_app_installed">تم تثبيت التطبيق</string>
     <string name="installer_open">فتح</string>
     <string name="installer_app_installed_full">تم تثبيت %s</string>
-    <string name="installer_no_root">يتعذر الحصول علي صلاحيات الروت, المتابعة مع التثبيت بدون روت</string>
     <string name="installer_error_generic">فشل التثبيت</string>
     <string name="installer_error_aborted">تم إلغاء التثبيت بواسطة المستخدم</string>
     <string name="installer_error_blocked">تم حظر التثبيت بواسطة %s</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">خطأ فى التثبيت بدون روت:\n\n %s</string>
     <string name="installer_error_root_no_root">يتعذر الحصول علي صلاحيات الروت</string>
     <string name="installer_error_shizuku_unavailable">يتعذر الوصول إلى خادم (Shizuku) ، يرجى التأكد من تشغيله و \"SAI\" مصرح له باستخدامه</string>
-    <string name="installer_error_while_extracting">حدث خطأ أثناء إستخراج ملفات الـ APK من ملف (الـ ZIP):%s</string>
     <string name="installer_error_zip_contains_no_apks">لا يحتوي ملف الـ ZIP علي أي ملفات APK</string>
     <string name="installer_error_mixed_extensions">يجب تحديد إما ملف (zip/.apks) واحد أو ملفات (apk) متعددة</string>
     <string name="installer_error_installer2_mixed_extensions_internal">يجب عليك تحديد ملف apk /apks / zip واحد أو أكثر ، غير مسموح بإستخدام ملحقات مختلطة</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">يجب عليك تحديد ملف zip/apks واحد أو ملفات متعددة</string>
     <string name="installer_error_unknown_apk_size">يتعذر الحصول على حجم الـ APK من الأرشيف، يرجى تمكين إعداد \" إستخراج ملفات الـ APK من الأرشيف/\" وحاول مرة أخرى</string>
     <string name="installer_select_theme">حدد السمة</string>
     <string name="installer_device">الجهاز</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Backup</string>
     <string name="backup_batch_backup">Batch backup</string>
     <string name="backup_backup_export_in_progress_2">Backup in progress, %d tasks remaining</string>
-    <string name="backup_backup_in_progress">Backing up %s...</string>
+    <string name="backup_backup_in_progress">Backing up %s…</string>
     <string name="backup_backup_success">Successfully backed up %s</string>
     <string name="backup_backup_failed">Failed to backup %s</string>
     <string name="backup_batch_backup_completed">Batch backup completed</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">Failed to backup %d apps</string>
     <string name="backup_batch_backup_result_cancelled">Backup of %d apps has been cancelled</string>
     <string name="backup_search_hint">البحث فى التطبيقات</string>
-    <string name="backup_search_splits_only">ملفات APK المقسمة فقط</string>
-    <string name="backup_search_show_system_apps">إظهار تطبيقات النظام</string>
     <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in SAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nSAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently SAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nSAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of SAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
     <string name="backup_export_all_splits">Backup all split APKs</string>
     <string name="backup_export_all_splits_prompt">Do you want to backup all split APKs?</string>
     <string name="backup_export_selected_apps_prompt">Do you want to backup %d selected apps?</string>
-    <string name="backup_preparing">جارٍ تحضير التطبيقات ...</string>
+    <string name="backup_preparing">جارٍ تحضير التطبيقات …</string>
     <string name="backup_enqueue">Backup</string>
     <string name="backup_dialog_title">Select split APK parts to backup</string>
     <string name="backup_load_splits_error">يتعذر الحصول علي أجزاء APK المقسمة</string>
-    <string name="backup_splits_loading">جارٍ التحميل...</string>
     <string name="backup_filter">الفلترة</string>
     <string name="backup_filter_common_option_doesnt_matter">لا شي</string>
     <string name="backup_filter_common_option_yes">نعم</string>
-    <string name="backup_filter_common_option_no">لا</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">تطبيق النظام</string>
     <string name="backup_filter_sort">فرز</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">تطبيق النظام</string>
     <string name="backup_app_feature_install_date">مثبت في : %s</string>
     <string name="backup_app_feature_update_date">محدث في: %s</string>
-    <string name="backup_selection_cleared_notice">Selection was cleared due to app list update</string>
     <string name="backup_reindex">Reindex backups</string>
-    <string name="backup_indexing">Indexing backups (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">جارٍ التحميل...</string>
+    <string name="backup_indexing">Indexing backups (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">جارٍ التحميل…</string>
     <string name="backup_app_details_error">App failed to load or was deleted</string>
     <string name="backup_app_details_backup">Backup</string>
     <string name="backup_app_details_delete">Delete</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Local storage</string>
     <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with SAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to SAI 4.0 used to be Internal Storage &gt; SAI</string>
     <string name="backup_lbs_select_dir">Select directory</string>
-    <string name="backup_lbs_current_dir">Current backups directory: %s\n\nNote: SAI will only show backups from the currently selected directory.</string>
     <string name="backup_settings">Backup settings</string>
     <string name="backup_open_app_in_system_settings">Open in system settings</string>
     <string name="backup_open_app_in_system_settings_error">Unable to open app in system settings</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">عند تحديد ملفات (الـ APK)\nحالياً: %s</string>
     <string name="settings_main_pick_dir">إختار المجلد</string>
     <string name="settings_main_about">حول</string>
-    <string name="settings_main_use_root">إستخدام الروت</string>
-    <string name="settings_main_use_root_summary">حاول إستخدام التثبيت بالروت. إذا تعذر على تطبيق \"SAI\" الحصول على صلاحيات الروت فسيتم الرجوع إلي التثبيت بدون روت</string>
     <string name="settings_main_use_root_error">يتعذر الحصول علي صلاحيات الروت</string>
     <string name="settings_main_sign_apks">توقيع ملفات الـ APK</string>
     <string name="settings_main_sign_apks_summary">قم بتوقيع ملفات الـ APK قبل التثبيت.</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Use ZipFile API to read ZIP archives (including .apks files), solves compatibility issues with some archives. Not recommended to enable unless an installer error message asks you to because this adds otherwise unnecessary overhead</string>
     <string name="settings_main_use_brute_parser">Fallback to parsing APK</string>
     <string name="settings_main_use_brute_parser_summary">In Pro mode, when SAI is unable to find meta information (such as icon and title) about an app in the source (such as a .apks file or a ZIP archive), it will copy the base APK to a temp file and parse it directly to obtain meta information about the app. SAI will not copy and parse APKs larger than 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">إعادة تعيين التحذيرات لمرة واحدة</string>
     <string name="settings_main_installer">التثبيت</string>
     <string name="settings_main_installer_summary">التثبيت المستخدم لتثبيت ملفات الـ (APK)\nحالياً: %s</string>
     <string name="settings_main_installer_error_no_shizuku">ليس لديك تطبيق (Shizuku) مثبتاً ، يرجى الحصول عليه من Google Play وإعداده</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Help to translate SAI</string>
     <string name="about_privacy">Privacy Policy</string>
     <string name="about_eula">End User License Agreement</string>
+    <string name="backup_manage_app_back">رجوع</string>
+    <string name="backup_manage_app_more_options">خيارات إضافية</string>
 </resources>

@@ -13,14 +13,14 @@ import com.aefyr.sai.ui.fragments.SaiBaseFragment
 class LocalBackupStorageSetupFragment : SaiBaseFragment(), UriDirectoryPickerDialogFragment.OnDirectoryPickedListener {
     private lateinit var mViewModel: LocalBackupStorageSetupViewModel
 
-    protected override fun layoutId(): Int {
+    override fun layoutId(): Int {
         return R.layout.fragment_local_backup_storage_setup
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        mViewModel = ViewModelProvider(this).get(LocalBackupStorageSetupViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[LocalBackupStorageSetupViewModel::class.java]
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

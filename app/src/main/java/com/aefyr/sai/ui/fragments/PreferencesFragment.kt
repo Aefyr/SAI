@@ -44,6 +44,7 @@ import java.util.Objects
 
 import rikka.shizuku.Shizuku
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment.OnFilesSelectedListener, SingleChoiceListDialogFragment.OnItemSelectedListener, BaseBottomSheetDialogFragment.OnDismissListener, SharedPreferences.OnSharedPreferenceChangeListener, DarkLightThemeSelectionDialogFragment.OnDarkLightThemesChosenListener, Shizuku.OnRequestPermissionResultListener {
 
     private lateinit var mHelper: PreferencesHelper
@@ -62,7 +63,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
     override fun onCreate(savedInstanceState: Bundle?) {
         mHelper = PreferencesHelper.getInstance(requireContext())
         mAnalyticsProvider = DefaultAnalyticsProvider.getInstance(requireContext())
-        mPm = requireContext().getPackageManager()
+        mPm = requireContext().packageManager
 
         //Inject some prefs
         //Inject current auto theme status since it isn't managed by PreferencesKeys.AUTO_THEME key
@@ -72,13 +73,14 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
 
         //Inject apk proxy activity state since there's no guarantee preference value matches actual state
         val apkProxyActivityState = mPm.getComponentEnabledSetting(ApkActionViewProxyActivity.getComponentName(requireContext()))
-        val isApkProxyActivityEnabled: Boolean
-        when (apkProxyActivityState) {
+        val isApkProxyActivityEnabled: Boolean = when (apkProxyActivityState) {
             PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> isApkProxyActivityEnabled = true
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> isApkProxyActivityEnabled = false
+            PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED -> false
+
             else -> throw IllegalStateException(String.format("ApkProxyActivity state is %d", apkProxyActivityState))
         }
         prefsEditor.putBoolean(PreferencesKeys.ENABLE_APK_ACTION_VIEW, isApkProxyActivityEnabled)
@@ -97,14 +99,14 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences_main, rootKey)
 
-        mHomeDirPref = findPreference<Preference>("home_directory")!!
+        mHomeDirPref = findPreference("home_directory")!!
         updateHomeDirPrefSummary()
         mHomeDirPref.setOnPreferenceClickListener { _ ->
             selectHomeDir()
             true
         }
 
-        mFilePickerSortPref = findPreference<Preference>("file_picker_sort")!!
+        mFilePickerSortPref = findPreference("file_picker_sort")!!
         updateFilePickerSortSummary()
         mFilePickerSortPref.setOnPreferenceClickListener { _ ->
             SingleChoiceListDialogFragment.newInstance(getText(R.string.settings_main_file_picker_sort), R.array.file_picker_sort_variants, mHelper.getFilePickerRawSort()).show(getChildFragmentManager(), "sort")
@@ -121,9 +123,9 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
             startActivity(Intent(requireContext(), DonateActivity::class.java))
             true
         }
-        donatePref.setVisible(!BuildConfig.HIDE_DONATE_BUTTON)
+        donatePref.isVisible = !BuildConfig.HIDE_DONATE_BUTTON
 
-        mInstallerPref = findPreference<Preference>("installer")!!
+        mInstallerPref = findPreference("installer")!!
         updateInstallerSummary()
         mInstallerPref.setOnPreferenceClickListener { _ ->
             SingleChoiceListDialogFragment.newInstance(getText(R.string.settings_main_installer), R.array.installers, mHelper.getInstaller()).show(getChildFragmentManager(), "installer")
@@ -135,18 +137,18 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
             true
         }
 
-        mThemePref = findPreference<Preference>(PreferencesKeys.THEME)!!
+        mThemePref = findPreference(PreferencesKeys.THEME)!!
         updateThemeSummary()
         mThemePref.setOnPreferenceClickListener { _ ->
-            ThemeSelectionDialogFragment.newInstance(requireContext()).show(getChildFragmentManager(), "theme")
+            ThemeSelectionDialogFragment.newInstance().show(getChildFragmentManager(), "theme")
             true
         }
         if (Theme.getInstance(requireContext()).getThemeMode() != Theme.Mode.CONCRETE) {
-            mThemePref.setVisible(false)
+            mThemePref.isVisible = false
         }
 
-        mAutoThemeSwitch = findPreference<SwitchPreference>(PreferencesKeys.AUTO_THEME)!!
-        mAutoThemePicker = findPreference<Preference>(PreferencesKeys.AUTO_THEME_PICKER)!!
+        mAutoThemeSwitch = findPreference(PreferencesKeys.AUTO_THEME)!!
+        mAutoThemePicker = findPreference(PreferencesKeys.AUTO_THEME_PICKER)!!
         updateAutoThemePickerSummary()
 
         mAutoThemeSwitch.setOnPreferenceChangeListener { _, newValue ->
@@ -171,7 +173,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
         }
 
         if (Theme.getInstance(requireContext()).getThemeMode() != Theme.Mode.AUTO_LIGHT_DARK) {
-            mAutoThemePicker.setVisible(false)
+            mAutoThemePicker.isVisible = false
         }
 
         val analyticsPref = findPreference<SwitchPreference>(PreferencesKeys.ENABLE_ANALYTICS)!!
@@ -180,7 +182,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
             true
         }
         if (!mAnalyticsProvider.supportsDataCollection())
-            analyticsPref.setVisible(false)
+            analyticsPref.isVisible = false
 
         val enableApkActionViewPref = findPreference<SwitchPreference>(PreferencesKeys.ENABLE_APK_ACTION_VIEW)!!
         enableApkActionViewPref.setOnPreferenceChangeListener { _, newValue ->
@@ -190,7 +192,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
         }
 
 
-        getPreferenceManager().getSharedPreferences()!!.registerOnSharedPreferenceChangeListener(this)
+        preferenceManager.getSharedPreferences()!!.registerOnSharedPreferenceChangeListener(this)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -221,11 +223,11 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
     }
 
     private fun updateFilePickerSortSummary() {
-        mFilePickerSortPref.setSummary(getString(R.string.settings_main_file_picker_sort_summary, getResources().getStringArray(R.array.file_picker_sort_variants)[mHelper.getFilePickerRawSort()]))
+        mFilePickerSortPref.setSummary(getString(R.string.settings_main_file_picker_sort_summary, resources.getStringArray(R.array.file_picker_sort_variants)[mHelper.getFilePickerRawSort()]))
     }
 
     private fun updateInstallerSummary() {
-        mInstallerPref.setSummary(getString(R.string.settings_main_installer_summary, getResources().getStringArray(R.array.installers)[mHelper.getInstaller()]))
+        mInstallerPref.setSummary(getString(R.string.settings_main_installer_summary, resources.getStringArray(R.array.installers)[mHelper.getInstaller()]))
     }
 
     private fun updateThemeSummary() {
@@ -241,7 +243,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         if (requestCode == PermissionsUtils.REQUEST_CODE_STORAGE_PERMISSIONS) {
-            if (grantResults.size == 0 || grantResults[0] == PackageManager.PERMISSION_DENIED)
+            if (grantResults.isEmpty() || grantResults[0] == PackageManager.PERMISSION_DENIED)
                 AlertsUtils.showAlert(this, R.string.error, R.string.permissions_required_storage)
             else {
                 val pendingFilePicker = mPendingFilePicker
@@ -253,7 +255,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
         }
 
         if (requestCode == PermissionsUtils.REQUEST_CODE_SHIZUKU) {
-            if (grantResults.size == 0 || grantResults[0] == PackageManager.PERMISSION_DENIED)
+            if (grantResults.isEmpty() || grantResults[0] == PackageManager.PERMISSION_DENIED)
                 AlertsUtils.showAlert(this, R.string.error, R.string.permissions_required_shizuku)
             else {
                 mHelper.setInstaller(PreferencesValues.INSTALLER_SHIZUKU)
@@ -265,7 +267,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
     override fun onFilesSelected(tag: String?, files: List<File>) {
         when (tag) {
             "home" -> {
-                mHelper.setHomeDirectory(files.get(0).getAbsolutePath())
+                mHelper.setHomeDirectory(files[0].absolutePath)
                 updateHomeDirPrefSummary()
             }
         }
@@ -352,7 +354,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
 
     override fun onDestroy() {
         super.onDestroy()
-        getPreferenceManager().getSharedPreferences()!!.unregisterOnSharedPreferenceChangeListener(this)
+        preferenceManager.getSharedPreferences()!!.unregisterOnSharedPreferenceChangeListener(this)
 
         if (Utils.apiIsAtLeast(Build.VERSION_CODES.M)) {
             Shizuku.removeRequestPermissionResultListener(this)
@@ -367,7 +369,7 @@ class PreferencesFragment : PreferenceFragmentCompat(), FilePickerDialogFragment
         }
     }
 
-    override fun onThemesChosen(tag: String?, lightTheme: Theme.ThemeDescriptor, darkTheme: Theme.ThemeDescriptor) {
+    override fun onThemesChosen(lightTheme: Theme.ThemeDescriptor, darkTheme: Theme.ThemeDescriptor) {
         val theme = Theme.getInstance(requireContext())
         theme.setLightTheme(lightTheme)
         theme.setDarkTheme(darkTheme)

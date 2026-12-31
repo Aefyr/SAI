@@ -2,7 +2,6 @@ package com.aefyr.sai.backup2
 
 import android.net.Uri
 import android.os.Handler
-import androidx.annotation.Nullable
 import androidx.lifecycle.LiveData
 import com.aefyr.sai.backup2.backuptask.config.BatchBackupTaskConfig
 import com.aefyr.sai.backup2.backuptask.config.SingleBackupTaskConfig
@@ -24,15 +23,9 @@ interface BackupManager {
 
     fun getAppDetails(pkg: String): LiveData<BackupAppDetails>
 
-    fun deleteBackup(backupUri: Uri, @Nullable callback: BackupDeletionCallback?, @Nullable callbackHandler: Handler?)
-
-    fun deleteBackup(backup: Backup, @Nullable callback: BackupDeletionCallback?, @Nullable callbackHandler: Handler?) {
-        deleteBackup(backup.uri(), callback, callbackHandler)
-    }
+    fun deleteBackup(backupUri: Uri, callback: BackupDeletionCallback?, callbackHandler: Handler?)
 
     fun restoreBackup(backupUri: Uri)
-
-    fun getBackupStorageProviders(): List<BackupStorageProvider>
 
     fun getBackupStorageProvider(storageId: String): BackupStorageProvider
 
@@ -49,8 +42,7 @@ interface BackupManager {
             mGoal = goal
         }
 
-        constructor() {
-        }
+        constructor()
 
         fun isInProgress(): Boolean {
             return mInProgress

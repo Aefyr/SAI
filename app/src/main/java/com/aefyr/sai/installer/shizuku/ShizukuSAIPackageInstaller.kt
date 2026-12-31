@@ -1,5 +1,7 @@
 package com.aefyr.sai.installer.shizuku
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import com.aefyr.sai.R
 import com.aefyr.sai.installer.ShellSAIPackageInstaller
@@ -25,6 +27,7 @@ class ShizukuSAIPackageInstaller private constructor(c: Context) : ShellSAIPacka
     }
 
     companion object {
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: ShizukuSAIPackageInstaller? = null
 
         @JvmStatic

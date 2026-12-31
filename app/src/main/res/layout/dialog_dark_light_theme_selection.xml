@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:baselineAligned="false"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,6 +27,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_toStartOf="@id/tv_dl_theme_selection_light_theme"
+                android:contentDescription="@null"
                 android:padding="4dp"
                 android:scaleType="fitCenter"
                 app:tint="?colorAccent"
@@ -38,6 +41,7 @@
                 android:layout_gravity="center"
                 android:paddingStart="4dp"
                 android:text="@string/auto_theme_light_theme"
+                tools:ignore="RelativeOverlap,RtlSymmetry"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textSize="16sp" />
 
@@ -70,6 +74,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_toStartOf="@id/tv_dl_theme_selection_dark_theme"
+                android:contentDescription="@null"
                 android:padding="4dp"
                 android:scaleType="fitCenter"
                 app:tint="?colorAccent"
@@ -83,6 +88,7 @@
                 android:layout_gravity="center"
                 android:paddingStart="4dp"
                 android:text="@string/auto_theme_dark_theme"
+                tools:ignore="RelativeOverlap,RtlSymmetry"
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textSize="16sp" />
 

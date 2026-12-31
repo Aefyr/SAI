@@ -37,7 +37,7 @@ class BackupManageAppFragment : SaiBaseFragment(), BackupAppDetailsAdapter.Actio
         super.onCreate(savedInstanceState)
 
         val pkg = requireArguments().getString(EXTRA_PKG)!!
-        mViewModel = ViewModelProvider(this, BackupManageAppViewModelFactory(requireContext(), pkg)).get(BackupManageAppViewModel::class.java)
+        mViewModel = ViewModelProvider(this, BackupManageAppViewModelFactory(requireContext(), pkg))[BackupManageAppViewModel::class.java]
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -52,7 +52,7 @@ class BackupManageAppFragment : SaiBaseFragment(), BackupAppDetailsAdapter.Actio
         val recycler = findViewById<RecyclerView>(R.id.rv_backup_app_details)
         recycler.setLayoutManager(LinearLayoutManager(requireContext()))
 
-        val detailsAdapter = BackupAppDetailsAdapter(requireContext(), Selection<String>(SimpleKeyStorage<String>()), this, this)
+        val detailsAdapter = BackupAppDetailsAdapter(requireContext(), Selection(SimpleKeyStorage()), this, this)
         recycler.setAdapter(detailsAdapter)
 
         mViewModel.getDetails().observe(getViewLifecycleOwner()) { details ->
@@ -73,17 +73,16 @@ class BackupManageAppFragment : SaiBaseFragment(), BackupAppDetailsAdapter.Actio
                     Toast.makeText(requireContext(), R.string.backup_app_details_error, Toast.LENGTH_LONG).show()
                     dismiss()
                 }
-                else -> {}
             }
         }
     }
 
     private fun showMenu(anchor: View) {
         val popupMenu = PopupMenu(requireContext(), anchor)
-        popupMenu.getMenuInflater().inflate(R.menu.app_details, popupMenu.getMenu())
+        popupMenu.menuInflater.inflate(R.menu.app_details, popupMenu.menu)
 
         popupMenu.setOnMenuItemClickListener { menuItem ->
-            if (menuItem.getItemId() == R.id.menu_backup_open_app_in_system_settings) {
+            if (menuItem.itemId == R.id.menu_backup_open_app_in_system_settings) {
                 openAppInSystemSettings()
             }
             true
@@ -111,15 +110,13 @@ class BackupManageAppFragment : SaiBaseFragment(), BackupAppDetailsAdapter.Actio
     }
 
     override fun deleteApp(backupApp: BackupApp) {
-        val intent = Intent(Intent.ACTION_UNINSTALL_PACKAGE)
+        val intent = Intent(Intent.ACTION_DELETE)
         intent.setData(Uri.Builder().scheme("package").opaquePart(backupApp.packageMeta().packageName!!).build())
         startActivity(intent)
     }
 
-    override fun installApp(backupApp: BackupApp) {
-        val latestBackup = mViewModel.getLatestBackup()
-        if (latestBackup == null)
-            return
+    override fun installApp() {
+        val latestBackup = mViewModel.getLatestBackup() ?: return
 
         RestoreBackupDialogFragment.newInstance(latestBackup.uri(), latestBackup.creationTime()).show(getChildFragmentManager(), null)
     }
@@ -129,20 +126,19 @@ class BackupManageAppFragment : SaiBaseFragment(), BackupAppDetailsAdapter.Actio
     }
 
     override fun deleteBackup(backup: Backup) {
-        DeleteBackupConfirmationDialog.newInstance(backup.storageId(), backup.uri(), backup.creationTime()).show(getChildFragmentManager(), null)
+        DeleteBackupConfirmationDialog.newInstance(backup.uri(), backup.creationTime()).show(getChildFragmentManager(), null)
     }
 
     private fun dismiss() {
         val dismissDelegate = Utils.getParentAs(this, DismissDelegate::class.java)
-        if (dismissDelegate == null)
-            throw RuntimeException("Host of BackupManageAppFragment must implement BackupManageAppFragment.DismissDelegate")
+            ?: throw RuntimeException("Host of BackupManageAppFragment must implement BackupManageAppFragment.DismissDelegate")
 
-        dismissDelegate.dismiss(this)
+        dismissDelegate.dismiss()
     }
 
     interface DismissDelegate {
 
-        fun dismiss(fragment: BackupManageAppFragment)
+        fun dismiss()
 
     }
 

@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import com.aefyr.sai.adapters.selection.Selection
 import com.aefyr.sai.model.backup.BackupNameFormatBuilder
 import com.google.android.material.chip.Chip
 
+@SuppressLint("NotifyDataSetChanged")
 class BackupNameFormatBuilderPartsAdapter(selection: Selection<BackupNameFormatBuilder.Part>, lifecycleOwner: LifecycleOwner, c: Context) :
     SelectableAdapter<BackupNameFormatBuilder.Part, BackupNameFormatBuilderPartsAdapter.ViewHolder>(selection, lifecycleOwner) {
 
@@ -61,7 +63,7 @@ class BackupNameFormatBuilderPartsAdapter(selection: Selection<BackupNameFormatB
                 if (mPauseCheckedListener)
                     return@setOnCheckedChangeListener
 
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnCheckedChangeListener
 
@@ -70,10 +72,10 @@ class BackupNameFormatBuilderPartsAdapter(selection: Selection<BackupNameFormatB
         }
 
         fun bindTo(part: BackupNameFormatBuilder.Part) {
-            (itemView as Chip).setText(part.getDisplayName(mContext))
+            (itemView as Chip).text = part.getDisplayName(mContext)
 
             mPauseCheckedListener = true
-            (itemView as Chip).setChecked(isSelected(part))
+            (itemView as Chip).isChecked = isSelected(part)
             mPauseCheckedListener = false
         }
     }

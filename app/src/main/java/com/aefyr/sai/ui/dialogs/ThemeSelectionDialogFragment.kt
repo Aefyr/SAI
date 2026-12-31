@@ -1,19 +1,16 @@
 package com.aefyr.sai.ui.dialogs
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.IntDef
-import androidx.annotation.Nullable
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.aefyr.sai.R
 import com.aefyr.sai.adapters.ThemeAdapter
 import com.aefyr.sai.billing.BillingManager
 import com.aefyr.sai.billing.DefaultBillingManager
-import com.aefyr.sai.billing.DonationStatus
 import com.aefyr.sai.ui.activities.DonateActivity
 import com.aefyr.sai.ui.dialogs.base.BaseBottomSheetDialogFragment
 import com.aefyr.sai.utils.Theme
@@ -32,7 +29,7 @@ class ThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), ThemeAdapt
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
+        val args = arguments
         if (args != null) {
             mMode = args.getInt(EXTRA_MODE, MODE_APPLY)
         }
@@ -40,8 +37,8 @@ class ThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), ThemeAdapt
         mBillingManager = DefaultBillingManager.getInstance(requireContext())
     }
 
-    @Nullable
-    override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    @Suppress("unused", "UNUSED_PARAMETER")
+    override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val recyclerView = RecyclerView(requireContext())
         recyclerView.setOverScrollMode(RecyclerView.OVER_SCROLL_NEVER)
         return recyclerView
@@ -51,7 +48,7 @@ class ThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), ThemeAdapt
         super.onContentViewCreated(view, savedInstanceState)
 
         setTitle(R.string.installer_select_theme)
-        getPositiveButton().setVisibility(View.GONE)
+        getPositiveButton().visibility = View.GONE
         getNegativeButton().setOnClickListener { dismiss() }
 
         val recycler = view as RecyclerView
@@ -82,8 +79,7 @@ class ThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), ThemeAdapt
             }
             MODE_CHOOSE -> {
                 val listener = Utils.getParentAs(this, OnThemeChosenListener::class.java)
-                if (listener != null)
-                    listener.onThemeChosen(getTag(), theme)
+                listener?.onThemeChosen(tag, theme)
 
                 dismiss()
             }
@@ -105,7 +101,7 @@ class ThemeSelectionDialogFragment : BaseBottomSheetDialogFragment(), ThemeAdapt
          * Same as newInstance(int) with MODE_APPLY
          */
         @JvmStatic
-        fun newInstance(context: Context): ThemeSelectionDialogFragment {
+        fun newInstance(): ThemeSelectionDialogFragment {
             return newInstance(MODE_APPLY)
         }
 

@@ -13,7 +13,6 @@ class PreferencesKeys {
         const val EXTRACT_ARCHIVES = "extract_archives"
         const val USE_ZIPFILE = "use_zipfile"
         const val INSTALLER = "installer"
-        const val BACKUP_FILE_NAME_FORMAT = "backup_file_name_format"
         const val INSTALL_LOCATION = "install_location"
         const val USE_OLD_INSTALLER = "use_old_installer"
         const val SHOW_INSTALLER_DIALOGS = "show_installer_dialogs"

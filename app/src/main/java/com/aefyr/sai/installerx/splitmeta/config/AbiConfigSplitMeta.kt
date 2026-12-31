@@ -41,11 +41,7 @@ class AbiConfigSplitMeta(manifestAttrs: Map<String, String>) : ConfigSplitMeta(m
         }
     }
 
-    private val mAbi: String
-
-    init {
-        mAbi = TextUtils.requireNonEmpty(getAbiFromSplitName(TextUtils.requireNonEmpty(splitName())))
-    }
+    private val mAbi: String = TextUtils.requireNonEmpty(getAbiFromSplitName(TextUtils.requireNonEmpty(splitName())))
 
     fun abi(): String {
         return mAbi

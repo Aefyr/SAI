@@ -6,7 +6,6 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 
-import androidx.annotation.Nullable
 import androidx.documentfile.provider.DocumentFile
 
 import java.io.File
@@ -23,7 +22,7 @@ class SafUtils {
 
             val indexOfLastColon = path.lastIndexOf(':')
             if (indexOfLastColon == -1)
-                throw IllegalArgumentException("Given uri does not contain a colon: " + docUri)
+                throw IllegalArgumentException("Given uri does not contain a colon: $docUri")
 
             return path.substring(0, indexOfLastColon)
         }
@@ -34,7 +33,7 @@ class SafUtils {
 
             val indexOfLastColon = path.lastIndexOf(':')
             if (indexOfLastColon == -1)
-                throw IllegalArgumentException("Given uri does not contain a colon: " + docUri)
+                throw IllegalArgumentException("Given uri does not contain a colon: $docUri")
 
             return path.substring(indexOfLastColon + 1)
         }
@@ -57,15 +56,14 @@ class SafUtils {
          */
         @JvmStatic
         fun isTreeUri(uri: Uri): Boolean {
-            val paths = uri.getPathSegments()
+            val paths = uri.pathSegments
             return paths.size >= 2 && PATH_TREE == paths[0]
         }
 
         @JvmStatic
-        @Nullable
         fun docFileFromSingleUriOrFileUri(context: Context, contentUri: Uri): DocumentFile? {
-            return if (ContentResolver.SCHEME_FILE == contentUri.getScheme()) {
-                val path = contentUri.getPath() ?: return null
+            return if (ContentResolver.SCHEME_FILE == contentUri.scheme) {
+                val path = contentUri.path ?: return null
 
                 val file = File(path)
                 if (file.isDirectory())
@@ -78,10 +76,9 @@ class SafUtils {
         }
 
         @JvmStatic
-        @Nullable
         fun docFileFromTreeUriOrFileUri(context: Context, contentUri: Uri): DocumentFile? {
-            return if (ContentResolver.SCHEME_FILE == contentUri.getScheme()) {
-                val path = contentUri.getPath() ?: return null
+            return if (ContentResolver.SCHEME_FILE == contentUri.scheme) {
+                val path = contentUri.path ?: return null
 
                 val file = File(path)
                 if (!file.isDirectory())
@@ -94,11 +91,10 @@ class SafUtils {
         }
 
         @JvmStatic
-        @Nullable
         fun getFileNameFromContentUri(context: Context, contentUri: Uri): String? {
             val documentFile = docFileFromSingleUriOrFileUri(context, contentUri) ?: return null
 
-            return documentFile.getName()
+            return documentFile.name
         }
 
         /**
@@ -115,7 +111,7 @@ class SafUtils {
 
         @JvmStatic
         fun parcelFdToFile(fd: ParcelFileDescriptor): File {
-            return File("/proc/self/fd/" + fd.getFd())
+            return File("/proc/self/fd/" + fd.fd)
         }
 
     }

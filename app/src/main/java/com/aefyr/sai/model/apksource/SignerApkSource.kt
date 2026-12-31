@@ -19,7 +19,7 @@ import java.util.Collections
 class SignerApkSource(c: Context, apkSource: ApkSource) : ApkSource {
 
     private val mWrappedApkSource: ApkSource = apkSource
-    private val mContext: Context = c.getApplicationContext()
+    private val mContext: Context = c.applicationContext
 
     private var mSignerConfig: ApkSigner.SignerConfig? = null
     private var mTempDir: File? = null
@@ -33,7 +33,7 @@ class SignerApkSource(c: Context, apkSource: ApkSource) : ApkSource {
         prepareSigningConfig()
 
         if (mTempDir == null) {
-            val tempDir = File(mContext.getCacheDir(), "signing_" + System.nanoTime())
+            val tempDir = File(mContext.cacheDir, "signing_" + System.nanoTime())
             if (!tempDir.mkdirs())
                 throw IOException("Unable to create signing temp dir")
             mTempDir = tempDir
@@ -41,7 +41,7 @@ class SignerApkSource(c: Context, apkSource: ApkSource) : ApkSource {
 
         val tempDir = mTempDir!!
         val apkName = getApkName()
-        val unsignedApkFile = File(tempDir, "unsigned_" + apkName)
+        val unsignedApkFile = File(tempDir, "unsigned_$apkName")
         mWrappedApkSource.openApkInputStream().use { inputStream ->
             FileOutputStream(unsignedApkFile).use { outputStream ->
                 IOUtils.copyStream(inputStream, outputStream)
@@ -69,6 +69,7 @@ class SignerApkSource(c: Context, apkSource: ApkSource) : ApkSource {
         return true
     }
 
+    @Suppress("DEPRECATION")
     private fun prepareSigningConfig() {
         if (mSignerConfig != null)
             return
@@ -76,10 +77,10 @@ class SignerApkSource(c: Context, apkSource: ApkSource) : ApkSource {
         Log.d(TAG, "Preparing APK signing config...")
 
         var privateKey: PrivateKey
-        val privateKeyBytes = IOUtils.readStream(mContext.getAssets().open(ASSET_PRIVATE_KEY))
+        val privateKeyBytes = IOUtils.readStream(mContext.assets.open(ASSET_PRIVATE_KEY))
         privateKey = KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(privateKeyBytes))
 
-        val certificate: X509Certificate = mContext.getAssets().open(ASSET_CERTIFICATE).use { certificateInputStream ->
+        val certificate: X509Certificate = mContext.assets.open(ASSET_CERTIFICATE).use { certificateInputStream ->
             CertificateFactory.getInstance("X.509").generateCertificate(certificateInputStream) as X509Certificate
         }
 

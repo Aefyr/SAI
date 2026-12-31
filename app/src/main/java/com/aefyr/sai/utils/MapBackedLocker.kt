@@ -1,13 +1,12 @@
 package com.aefyr.sai.utils
 
-import android.annotation.TargetApi
 import android.os.Build
 import java.util.HashMap
 import java.util.concurrent.ConcurrentHashMap
 
-abstract class MapBackedLocker<T> : Locker<T> {
+abstract class MapBackedLocker<T : Any> : Locker<T> {
 
-    private class HashMapLocker<T> : MapBackedLocker<T>() {
+    private class HashMapLocker<T : Any> : MapBackedLocker<T>() {
 
         private val mLocks: HashMap<T, Any> = HashMap()
 
@@ -30,8 +29,7 @@ abstract class MapBackedLocker<T> : Locker<T> {
         }
     }
 
-    @TargetApi(Build.VERSION_CODES.N)
-    private class ConcurrentHashMapLocker<T> : MapBackedLocker<T>() {
+    private class ConcurrentHashMapLocker<T : Any> : MapBackedLocker<T>() {
 
         private val mLocks: ConcurrentHashMap<T, Any> = ConcurrentHashMap()
 
@@ -47,11 +45,11 @@ abstract class MapBackedLocker<T> : Locker<T> {
     companion object {
 
         @JvmStatic
-        fun <T> create(): MapBackedLocker<T> {
+        fun <T : Any> create(): MapBackedLocker<T> {
             if (Utils.apiIsAtLeast(Build.VERSION_CODES.N))
-                return ConcurrentHashMapLocker<T>()
+                return ConcurrentHashMapLocker()
 
-            return HashMapLocker<T>()
+            return HashMapLocker()
         }
     }
 

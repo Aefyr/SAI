@@ -1,5 +1,6 @@
 package com.aefyr.sai.installer2.impl.rootless
 
+import androidx.core.content.IntentCompat
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
@@ -7,6 +8,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.aefyr.sai.utils.Logs
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class ConfirmationIntentWrapperActivity2 : AppCompatActivity() {
 
     private var mFinishedProperly = false
@@ -20,14 +22,14 @@ class ConfirmationIntentWrapperActivity2 : AppCompatActivity() {
         val intent = getIntent()
 
         mSessionId = intent.getIntExtra(EXTRA_SESSION_ID, -1)
-        mConfirmationIntent = intent.getParcelableExtra<Intent>(EXTRA_CONFIRMATION_INTENT)
+        mConfirmationIntent = IntentCompat.getParcelableExtra(intent, EXTRA_CONFIRMATION_INTENT, Intent::class.java)
 
         if (savedInstanceState == null) {
             try {
                 startActivityForResult(mConfirmationIntent!!, REQUEST_CODE_CONFIRM_INSTALLATION)
             } catch (e: Exception) {
                 Logs.logException(e)
-                sendErrorBroadcast(mSessionId, RootlessSaiPiBroadcastReceiver.STATUS_BAD_ROM)
+                sendErrorBroadcast(mSessionId)
                 finish()
             }
         }
@@ -45,14 +47,14 @@ class ConfirmationIntentWrapperActivity2 : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
 
-        if (isFinishing() && !mFinishedProperly)
+        if (isFinishing && !mFinishedProperly)
             start(this, mSessionId, mConfirmationIntent) //Because if user doesn't confirm/cancel the installation, PackageInstaller session will hang
     }
 
-    private fun sendErrorBroadcast(sessionID: Int, status: Int) {
+    private fun sendErrorBroadcast(sessionID: Int) {
         val statusIntent = Intent(RootlessSaiPiBroadcastReceiver.ACTION_DELIVER_PI_EVENT)
-        statusIntent.setPackage(getPackageName())
-        statusIntent.putExtra(PackageInstaller.EXTRA_STATUS, status)
+        statusIntent.setPackage(packageName)
+        statusIntent.putExtra(PackageInstaller.EXTRA_STATUS, RootlessSaiPiBroadcastReceiver.STATUS_BAD_ROM)
         statusIntent.putExtra(PackageInstaller.EXTRA_SESSION_ID, sessionID)
 
         sendBroadcast(statusIntent)

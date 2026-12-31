@@ -1,10 +1,12 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
+import androidx.appcompat.content.res.AppCompatResources
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -16,18 +18,17 @@ import com.aefyr.sai.billing.DonationStatus
 import com.aefyr.sai.billing.DonationStatusRenderer
 import com.bumptech.glide.Glide
 
+@SuppressLint("NotifyDataSetChanged")
 class DonateAdapter(context: Context, donationStatusRenderer: DonationStatusRenderer) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private var mInflater: LayoutInflater
+    private var mInflater: LayoutInflater = LayoutInflater.from(context)
 
     private var mDonationStatus: DonationStatus? = null
-    private var mDonationStatusRenderer: DonationStatusRenderer
+    private var mDonationStatusRenderer: DonationStatusRenderer = donationStatusRenderer
     private var mProducts: List<BillingProduct>? = null
 
     private var mProductInteractionListener: OnProductInteractionListener? = null
 
     init {
-        mInflater = LayoutInflater.from(context)
-        mDonationStatusRenderer = donationStatusRenderer
         setHasStableIds(true)
     }
 
@@ -46,7 +47,7 @@ class DonateAdapter(context: Context, donationStatusRenderer: DonationStatusRend
     }
 
     private fun getBillingProductAt(adapterPosition: Int): BillingProduct {
-        return mProducts!!.get(if (mDonationStatus == null) adapterPosition else adapterPosition - 1)
+        return mProducts!![if (mDonationStatus == null) adapterPosition else adapterPosition - 1]
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -97,17 +98,12 @@ class DonateAdapter(context: Context, donationStatusRenderer: DonationStatusRend
 
     private inner class HeaderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        private lateinit var mMessage: TextView
-        private lateinit var mIcon: AppCompatImageView
-
-        init {
-            mMessage = itemView.findViewById(R.id.tv_donate_header)
-            mIcon = itemView.findViewById(R.id.iv_donate_header)
-        }
+        private var mMessage: TextView = itemView.findViewById(R.id.tv_donate_header)
+        private var mIcon: AppCompatImageView = itemView.findViewById(R.id.iv_donate_header)
 
         fun bindTo(status: DonationStatus) {
-            mMessage.setText(mDonationStatusRenderer.getText(itemView.getContext(), status))
-            mIcon.setImageDrawable(mDonationStatusRenderer.getIcon(itemView.getContext(), status))
+            mMessage.text = mDonationStatusRenderer.getText(itemView.context, status)
+            mIcon.setImageDrawable(mDonationStatusRenderer.getIcon(itemView.context, status))
         }
     }
 
@@ -117,25 +113,18 @@ class DonateAdapter(context: Context, donationStatusRenderer: DonationStatusRend
 
     private inner class ProductViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        private lateinit var mTitle: TextView
-        private lateinit var mDesc: TextView
-        private lateinit var mPrice: TextView
+        private var mTitle: TextView = itemView.findViewById(R.id.tv_donate_product_title)
+        private var mDesc: TextView = itemView.findViewById(R.id.tv_donate_product_desc)
+        private var mPrice: TextView = itemView.findViewById(R.id.tv_donate_product_price)
 
-        private lateinit var mIcon: ImageView
+        private var mIcon: ImageView = itemView.findViewById(R.id.iv_donate_product_icon)
 
-        private lateinit var mContainer: ViewGroup
+        private var mContainer: ViewGroup = itemView.findViewById(R.id.container_donate_product)
 
         init {
-            mTitle = itemView.findViewById(R.id.tv_donate_product_title)
-            mDesc = itemView.findViewById(R.id.tv_donate_product_desc)
-            mPrice = itemView.findViewById(R.id.tv_donate_product_price)
-
-            mIcon = itemView.findViewById(R.id.iv_donate_product_icon)
-
-            mContainer = itemView.findViewById(R.id.container_donate_product)
 
             mContainer.setOnClickListener { v ->
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
@@ -144,11 +133,11 @@ class DonateAdapter(context: Context, donationStatusRenderer: DonationStatusRend
         }
 
         fun bindTo(product: BillingProduct) {
-            mTitle.setText(product.getTitle())
+            mTitle.text = product.getTitle()
             mDesc.setText(product.getDescription())
-            mPrice.setText(product.getPrice())
+            mPrice.text = product.getPrice()
 
-            val placeholder: Drawable? = itemView.getContext().getDrawable(R.drawable.placeholder_donate_product)
+            val placeholder: Drawable? = AppCompatResources.getDrawable(itemView.context, R.drawable.placeholder_donate_product)
             Glide.with(mIcon)
                 .load(if (!TextUtils.isEmpty(product.getIconUrl())) product.getIconUrl() else placeholder)
                 .placeholder(placeholder)

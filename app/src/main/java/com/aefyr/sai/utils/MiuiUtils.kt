@@ -23,15 +23,10 @@ class MiuiUtils {
         @JvmStatic
         fun getMiuiVersionCode(): Int {
             return try {
-                Integer.parseInt(Objects.requireNonNull(Utils.getSystemProperty("ro.miui.ui.version.code"))!!)
+                Integer.parseInt(Objects.requireNonNull(Utils.getSystemProperty("ro.miui.ui.version.code")))
             } catch (e: Exception) {
                 -1
             }
-        }
-
-        @JvmStatic
-        fun getActualMiuiVersion(): String {
-            return Build.VERSION.INCREMENTAL
         }
 
         private fun parseVersionIntoParts(version: String): IntArray {
@@ -49,23 +44,26 @@ class MiuiUtils {
         }
 
         /**
-         * @return 0 if versions are equal, values less than 0 if ver1 is lower than ver2, value more than 0 if ver1 is higher than ver2
+         * Compares `Build.VERSION.INCREMENTAL` with [version].
+         *
+         * @return 0 if versions are equal, values less than 0 if actual version is lower than [version], value more than 0 if actual version is higher than [version]
          */
-        private fun compareVersions(version1: String, version2: String): Int {
-            if (version1 == version2)
+        private fun compareWithActualMiuiVersion(version: String): Int {
+            val actualVersion = Build.VERSION.INCREMENTAL
+            if (actualVersion == version)
                 return 0
 
-            val version1Parts = parseVersionIntoParts(version1)
-            val version2Parts = parseVersionIntoParts(version2)
+            val actualVersionParts = parseVersionIntoParts(actualVersion)
+            val versionParts = parseVersionIntoParts(version)
 
-            for (i in version2Parts.indices) {
-                if (i >= version1Parts.size)
+            for (i in versionParts.indices) {
+                if (i >= actualVersionParts.size)
                     return -1
 
-                if (version1Parts[i] < version2Parts[i])
+                if (actualVersionParts[i] < versionParts[i])
                     return -1
 
-                if (version1Parts[i] > version2Parts[i])
+                if (actualVersionParts[i] > versionParts[i])
                     return 1
             }
 
@@ -74,16 +72,13 @@ class MiuiUtils {
 
         @JvmStatic
         fun isActualMiuiVersionAtLeast(targetVer: String): Boolean {
-            return compareVersions(getActualMiuiVersion(), targetVer) >= 0
+            return compareWithActualMiuiVersion(targetVer) >= 0
         }
 
         @SuppressLint("PrivateApi")
         @JvmStatic
         fun isMiuiOptimizationDisabled(): Boolean {
-            if ("0" == Utils.getSystemProperty("persist.sys.miui_optimization"))
-                return true
-
-            return try {
+            return "0" == Utils.getSystemProperty("persist.sys.miui_optimization") || try {
                 Class.forName("android.miui.AppOpsUtils")
                     .getDeclaredMethod("isXOptMode")
                     .invoke(null) as Boolean

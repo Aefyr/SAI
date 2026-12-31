@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import com.aefyr.sai.backup2.impl.components.StandardComponentTypes
 import com.aefyr.sai.utils.Utils
 import com.google.android.material.chip.Chip
 
+@SuppressLint("NotifyDataSetChanged")
 class BackupComponentsAdapter(context: Context) : RecyclerView.Adapter<BackupComponentsAdapter.ViewHolder>() {
 
     private var mComponents: List<BackupComponent>? = null
@@ -21,11 +23,6 @@ class BackupComponentsAdapter(context: Context) : RecyclerView.Adapter<BackupCom
 
     fun setComponents(components: List<BackupComponent>?) {
         mComponents = components
-        notifyDataSetChanged()
-    }
-
-    fun setComponentRenderer(renderer: ComponentRenderer) {
-        mComponentRenderer = renderer
         notifyDataSetChanged()
     }
 
@@ -52,7 +49,7 @@ class BackupComponentsAdapter(context: Context) : RecyclerView.Adapter<BackupCom
         }
 
         fun bind(component: BackupComponent) {
-            mChip.setText(mComponentRenderer.render(component))
+            mChip.text = mComponentRenderer.render(component)
         }
     }
 

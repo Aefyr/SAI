@@ -17,22 +17,18 @@ import java.util.concurrent.ConcurrentSkipListMap
 @SuppressLint("UseSparseArrays")
 abstract class BaseSaiPackageInstaller protected constructor(c: Context) : SaiPackageInstaller {
 
-    private var mContext: Context
+    private var mContext: Context = c.applicationContext
     private var mLastSessionId: Long = 0
 
     private var mCreatedSessions: ConcurrentHashMap<String, SaiPiSessionParams> = ConcurrentHashMap()
 
     private var mSessionStates: ConcurrentSkipListMap<String, SaiPiSessionState> = ConcurrentSkipListMap()
 
-    private var mObservers: MutableSet<SaiPiSessionObserver> = Collections.newSetFromMap(ConcurrentHashMap<SaiPiSessionObserver, Boolean>())
-
-    init {
-        mContext = c.getApplicationContext()
-    }
+    private var mObservers: MutableSet<SaiPiSessionObserver> = Collections.newSetFromMap(ConcurrentHashMap())
 
     override fun createSession(params: SaiPiSessionParams): String {
         val sessionId = newSessionId()
-        mCreatedSessions.put(sessionId, params)
+        mCreatedSessions[sessionId] = params
         setSessionState(sessionId, SaiPiSessionState.Builder(sessionId, SaiPiSessionStatus.CREATED).build())
         return sessionId
     }
@@ -51,7 +47,7 @@ abstract class BaseSaiPackageInstaller protected constructor(c: Context) : SaiPa
 
     protected fun setSessionState(sessionId: String, state: SaiPiSessionState) {
         Logs.d(tag(), String.format("%s->setSessionState(%s, %s)", javaClass.simpleName, sessionId, state))
-        mSessionStates.put(sessionId, state)
+        mSessionStates[sessionId] = state
         Utils.onMainThread {
             for (observer in mObservers)
                 observer.onSessionStateChanged(state)

@@ -2,7 +2,8 @@
 
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:id="@+id/container_backup_package"
@@ -30,6 +31,7 @@
 
             <LinearLayout
                 android:id="@+id/container_backup_meta"
+                tools:ignore="RtlSymmetry"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
@@ -41,20 +43,20 @@
                     android:id="@+id/tv_app_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="SAI"
+                    tools:text="SAI"
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
 
                 <TextView
                     android:id="@+id/tv_app_version"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="2.28" />
+                    tools:text="2.28" />
 
                 <TextView
                     android:id="@+id/tv_app_package"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="com.aefyr.sai" />
+                    tools:text="com.aefyr.sai" />
 
             </LinearLayout>
 

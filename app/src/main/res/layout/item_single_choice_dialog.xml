@@ -5,14 +5,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
+    tools:ignore="Overdraw"
     android:clickable="true"
     android:focusable="true"
     android:orientation="horizontal"
     android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:paddingEnd="16dp"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <com.google.android.material.radiobutton.MaterialRadioButton
         android:id="@+id/rb_single_choice_item"
+        tools:ignore="RtlSymmetry"
         android:layout_width="32dp"
         android:layout_height="wrap_content"
         android:background="@null"
@@ -26,14 +29,14 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tv_single_choice_item"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:minHeight="48dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:text="Some item"
+        tools:text="Some item"
         android:textColor="?android:textColorPrimary"
         android:textSize="18sp" />
 </LinearLayout>

@@ -5,11 +5,7 @@ import java.util.Locale
 
 class LocaleConfigSplitMeta(manifestAttrs: Map<String, String>) : ConfigSplitMeta(manifestAttrs) {
 
-    private val mLocale: Locale
-
-    init {
-        mLocale = buildLocaleFromSplitName(TextUtils.requireNonEmpty(splitName()))!!
-    }
+    private val mLocale: Locale = buildLocaleFromSplitName(TextUtils.requireNonEmpty(splitName()))!!
 
     fun locale(): Locale {
         return mLocale

@@ -50,11 +50,11 @@ class BackupPackagesFilterConfig {
     }
 
     constructor(prefs: SharedPreferences) {
-        mSortMode = SortMode.values()[prefs.getInt(FILTER_SORT, 0)]
+        mSortMode = SortMode.entries[prefs.getInt(FILTER_SORT, 0)]
         mSortAscending = prefs.getBoolean(SORT_ASCENDING, true)
-        mSplitApkFilter = SimpleFilterMode.values()[prefs.getInt(FILTER_SPLIT, 1)]
-        mSystemAppFilter = SimpleFilterMode.values()[prefs.getInt(FILTER_SYSTEM_APP, 0)]
-        mBackupStatusFilter = BackupStatusFilterMode.values()[prefs.getInt(FILTER_BACKUP_STATUS, 0)]
+        mSplitApkFilter = SimpleFilterMode.entries[prefs.getInt(FILTER_SPLIT, 1)]
+        mSystemAppFilter = SimpleFilterMode.entries[prefs.getInt(FILTER_SYSTEM_APP, 0)]
+        mBackupStatusFilter = BackupStatusFilterMode.entries[prefs.getInt(FILTER_BACKUP_STATUS, 0)]
     }
 
     fun saveToPrefs(prefs: SharedPreferences) {
@@ -141,13 +141,13 @@ class BackupPackagesFilterConfig {
             @JvmStatic
             fun from(option: SingleChoiceFilterConfigOption): SimpleFilterMode {
                 when (option.id()) {
-                    BackupPackagesFilterConfig.FILTER_MODE_YES ->
-                        return SimpleFilterMode.YES
-                    BackupPackagesFilterConfig.FILTER_MODE_NO ->
-                        return SimpleFilterMode.NO
+                    FILTER_MODE_YES ->
+                        return YES
+                    FILTER_MODE_NO ->
+                        return NO
                 }
 
-                return SimpleFilterMode.WHATEVER
+                return WHATEVER
             }
 
         }
@@ -165,19 +165,19 @@ class BackupPackagesFilterConfig {
             @JvmStatic
             fun from(option: SingleChoiceFilterConfigOption): BackupStatusFilterMode {
                 when (option.id()) {
-                    BackupPackagesFilterConfig.FILTER_BACKUP_STATUS_MODE_NO_BACKUP ->
-                        return BackupStatusFilterMode.NO_BACKUP
-                    BackupPackagesFilterConfig.FILTER_BACKUP_STATUS_MODE_SAME_VERSION ->
-                        return BackupStatusFilterMode.SAME_VERSION
-                    BackupPackagesFilterConfig.FILTER_BACKUP_STATUS_MODE_HIGHER_VERSION ->
-                        return BackupStatusFilterMode.HIGHER_VERSION
-                    BackupPackagesFilterConfig.FILTER_BACKUP_STATUS_MODE_LOWER_VERSION ->
-                        return BackupStatusFilterMode.LOWER_VERSION
-                    BackupPackagesFilterConfig.FILTER_BACKUP_STATUS_MODE_APP_NOT_INSTALLED ->
-                        return BackupStatusFilterMode.APP_NOT_INSTALLED
+                    FILTER_BACKUP_STATUS_MODE_NO_BACKUP ->
+                        return NO_BACKUP
+                    FILTER_BACKUP_STATUS_MODE_SAME_VERSION ->
+                        return SAME_VERSION
+                    FILTER_BACKUP_STATUS_MODE_HIGHER_VERSION ->
+                        return HIGHER_VERSION
+                    FILTER_BACKUP_STATUS_MODE_LOWER_VERSION ->
+                        return LOWER_VERSION
+                    FILTER_BACKUP_STATUS_MODE_APP_NOT_INSTALLED ->
+                        return APP_NOT_INSTALLED
                 }
 
-                return BackupStatusFilterMode.WHATEVER
+                return WHATEVER
             }
 
         }

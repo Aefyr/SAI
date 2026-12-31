@@ -38,7 +38,7 @@ class ZipApkSource(c: Context, zipFileDescriptor: FileDescriptor) : ZipBackedApk
                 }
                 throw e
             }
-        } while (mCurrentZipEntry != null && (mCurrentZipEntry!!.isDirectory || !mCurrentZipEntry!!.getName().lowercase().endsWith(".apk")))
+        } while (mCurrentZipEntry != null && (mCurrentZipEntry!!.isDirectory || !mCurrentZipEntry!!.name.lowercase().endsWith(".apk")))
 
         if (mCurrentZipEntry == null) {
             mZipInputStream!!.close()
@@ -58,7 +58,7 @@ class ZipApkSource(c: Context, zipFileDescriptor: FileDescriptor) : ZipBackedApk
     }
 
     override fun getApkLength(): Long {
-        return mCurrentZipEntry!!.getSize()
+        return mCurrentZipEntry!!.size
     }
 
     override fun getApkName(): String {
@@ -66,7 +66,7 @@ class ZipApkSource(c: Context, zipFileDescriptor: FileDescriptor) : ZipBackedApk
     }
 
     override fun getApkLocalPath(): String {
-        return mCurrentZipEntry!!.getName()
+        return mCurrentZipEntry!!.name
     }
 
     override fun close() {

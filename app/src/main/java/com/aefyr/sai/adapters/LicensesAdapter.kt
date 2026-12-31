@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.aefyr.sai.R
 import com.aefyr.sai.model.licenses.License
 
+@SuppressLint("NotifyDataSetChanged")
 class LicensesAdapter(c: Context) : RecyclerView.Adapter<LicensesAdapter.ViewHolder>() {
 
     private var mInflater: LayoutInflater = LayoutInflater.from(c)
@@ -32,14 +34,14 @@ class LicensesAdapter(c: Context) : RecyclerView.Adapter<LicensesAdapter.ViewHol
         return mLicenses?.size ?: 0
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         private var mSubject: TextView = itemView.findViewById(R.id.tv_subject)
         private var mText: TextView = itemView.findViewById(R.id.tv_text)
 
         fun bind(license: License) {
-            mSubject.setText(license.subject)
-            mText.setText(license.text)
+            mSubject.text = license.subject
+            mText.text = license.text
         }
     }
 

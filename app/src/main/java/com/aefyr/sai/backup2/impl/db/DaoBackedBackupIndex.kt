@@ -1,51 +1,41 @@
 package com.aefyr.sai.backup2.impl.db
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.util.Log
-
-import androidx.annotation.Nullable
 import androidx.lifecycle.LiveData
-
 import com.aefyr.sai.backup2.Backup
-import com.aefyr.sai.backup2.BackupComponent
 import com.aefyr.sai.backup2.BackupIndex
 import com.aefyr.sai.common.AppDatabase
 import com.aefyr.sai.utils.IOUtils
 import com.aefyr.sai.utils.Stopwatch
-
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
 import java.util.Collections
-import java.util.HashMap
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
-    private val mContext: Context
-    private val mAppDb: AppDatabase
+    private val mContext: Context = context.applicationContext
+    private val mAppDb: AppDatabase = AppDatabase.getInstance(mContext)
 
-    private val mDao: BackupDao
+    private val mDao: BackupDao = mAppDb.backupDao()
 
-    private val mVacuumImmuneFiles: MutableSet<File> = Collections.newSetFromMap(ConcurrentHashMap<File, Boolean>())
+    private val mVacuumImmuneFiles: MutableSet<File> = Collections.newSetFromMap(ConcurrentHashMap())
 
     init {
-        mContext = context.getApplicationContext()
-        mAppDb = AppDatabase.getInstance(mContext)
-        mDao = mAppDb.backupDao()
 
         Thread({ vacuumIcons() }, "DaoBackedBackupIndex.IconsVacuum").start()
 
         sInstance = this
     }
 
-    @Nullable
     override fun getBackupMetaForUri(uri: Uri): Backup? {
         return mDao.getBackupMetaForUri(uri.toString())
     }
 
-    @Nullable
     override fun getLatestBackupForPackage(pkg: String): Backup? {
         return mDao.getLatestBackupForPackage(pkg)
     }
@@ -61,7 +51,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
             writeDefaultIcon(iconFile)
         }
 
-        mAppDb.runInTransaction(Runnable {
+        mAppDb.runInTransaction {
             if (mDao.getBackupMetaForUri(backup.uri().toString()) != null)
                 mDao.removeByUri(backup.uri().toString())
 
@@ -70,17 +60,20 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
             mDao.insertBackup(backupEntity)
 
             for (component in backup.components()) {
-                mDao.insertBackupComponent(BackupComponentEntity.fromBackupComponent(backup.uri(), component))
+                mDao.insertBackupComponent(
+                    BackupComponentEntity.fromBackupComponent(
+                        backup.uri(),
+                        component
+                    )
+                )
             }
-        })
+        }
 
         mVacuumImmuneFiles.remove(iconFile)
     }
 
     override fun deleteEntryByUri(uri: Uri): Backup? {
-        val backupWithComponents = mDao.getBackupMetaForUri(uri.toString())
-        if (backupWithComponents == null)
-            return null
+        val backupWithComponents = mDao.getBackupMetaForUri(uri.toString()) ?: return null
 
         mDao.removeByUri(uri.toString())
         return backupWithComponents
@@ -113,21 +106,26 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
                 writeDefaultIcon(iconFile)
             }
 
-            icons.put(backup, iconFile)
+            icons[backup] = iconFile
         }
 
-        mAppDb.runInTransaction(Runnable {
+        mAppDb.runInTransaction {
             mDao.dropAllEntries()
             for (backup in newIndex) {
-                val iconFile = icons.get(backup)!!
+                val iconFile = icons[backup]!!
 
                 mDao.insertBackup(BackupEntity.fromBackup(backup, iconFile))
 
                 for (component in backup.components()) {
-                    mDao.insertBackupComponent(BackupComponentEntity.fromBackupComponent(backup.uri(), component))
+                    mDao.insertBackupComponent(
+                        BackupComponentEntity.fromBackupComponent(
+                            backup.uri(),
+                            component
+                        )
+                    )
                 }
             }
-        })
+        }
 
         for (iconFile in icons.values) {
             mVacuumImmuneFiles.remove(iconFile)
@@ -139,7 +137,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
     }
 
     private fun getIconsDir(): File {
-        val backupIconsDir = File(mContext.getFilesDir(), "DaoBackedBackupIndex.Icons")
+        val backupIconsDir = File(mContext.filesDir, "DaoBackedBackupIndex.Icons")
         if (!backupIconsDir.exists() && !backupIconsDir.mkdirs() && !backupIconsDir.exists()) {
             throw RuntimeException("wtf, can't create icons dir")
         }
@@ -165,7 +163,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
     }
 
     private fun writeDefaultIcon(iconFile: File) {
-        writeBackupIcon(iconFile, mContext.getAssets().open("placeholder_app_icon.png"))
+        writeBackupIcon(iconFile, mContext.assets.open("placeholder_app_icon.png"))
     }
 
     private fun vacuumIcons() {
@@ -177,7 +175,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
         var filesDeleted = 0
         try {
             val iconFiles: Array<File>? = getIconsDir().listFiles()
-            if (iconFiles == null || iconFiles.size == 0) {
+            if (iconFiles.isNullOrEmpty()) {
                 Log.i(TAG, "Icons vacuum cancelled, no icon files found")
                 return
             }
@@ -188,7 +186,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
                     continue
                 }
 
-                if (mDao.containsIcon(iconFile.getAbsolutePath())) {
+                if (mDao.containsIcon(iconFile.absolutePath)) {
                     validFiles++
                 } else {
                     iconFile.delete()
@@ -205,6 +203,7 @@ class DaoBackedBackupIndex private constructor(context: Context) : BackupIndex {
     companion object {
         private const val TAG = "DaoBackedBackupIndex"
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: DaoBackedBackupIndex? = null
 
         @JvmStatic

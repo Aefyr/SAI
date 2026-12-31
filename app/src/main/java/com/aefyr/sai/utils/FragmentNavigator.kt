@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.util.Log
 
 import androidx.annotation.IdRes
-import androidx.annotation.Nullable
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -36,7 +35,7 @@ class FragmentNavigator {
         ensureStateWasRestored()
 
         val currentFragment = mCurrentFragment
-        if (currentFragment != null && tag == currentFragment.getTag())
+        if (currentFragment != null && tag == currentFragment.tag)
             return
 
         val transaction: FragmentTransaction = mFragmentManager.beginTransaction()
@@ -71,7 +70,7 @@ class FragmentNavigator {
      * @param bundle
      */
     fun writeStateToBundle(bundle: Bundle) {
-        bundle.putString("fragment_navigator_current_fragment", mCurrentFragment?.getTag())
+        bundle.putString("fragment_navigator_current_fragment", mCurrentFragment?.tag)
     }
 
     /**
@@ -88,7 +87,7 @@ class FragmentNavigator {
         val currentFragmentTag = bundle.getString("fragment_navigator_current_fragment", null)
         if (currentFragmentTag != null) {
             mCurrentFragment = mFragmentManager.findFragmentByTag(currentFragmentTag)
-            Log.d("beb", "restored current fragment from bundle : " + mCurrentFragment?.getTag())
+            Log.d("beb", "restored current fragment from bundle : " + mCurrentFragment?.tag)
         }
 
     }

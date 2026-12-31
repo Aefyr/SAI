@@ -1,10 +1,7 @@
 package com.aefyr.sai.installerx.postprocessing
 
 import android.content.Context
-
 import com.aefyr.sai.R
-import com.aefyr.sai.installerx.common.MutableSplitCategory
-import com.aefyr.sai.installerx.common.MutableSplitPart
 import com.aefyr.sai.installerx.common.ParserContext
 import com.aefyr.sai.installerx.resolver.meta.Notice
 

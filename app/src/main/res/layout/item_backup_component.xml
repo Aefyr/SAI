@@ -8,7 +8,7 @@
     android:enabled="false"
     android:focusable="false"
     android:padding="4dp"
-    android:text="APK Files (11 MB)"
+    tools:text="APK Files (11 MB)"
     android:textAppearance="@style/FeatureChipTextAppearance"
     android:textColor="?colorPrimary"
     app:chipBackgroundColor="?colorAccent"
@@ -16,4 +16,5 @@
     app:chipIconTint="?colorPrimary"
     app:chipMinHeight="1dp"
     app:chipMinTouchTargetSize="1dp"
-    app:iconStartPadding="8dp" />
+    app:iconStartPadding="8dp"
+    xmlns:tools="http://schemas.android.com/tools"/>

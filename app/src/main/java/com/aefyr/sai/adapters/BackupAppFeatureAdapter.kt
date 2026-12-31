@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import com.aefyr.sai.R
 import com.aefyr.sai.model.common.AppFeature
 import com.google.android.material.chip.Chip
 
+@SuppressLint("NotifyDataSetChanged")
 class BackupAppFeatureAdapter(context: Context) : RecyclerView.Adapter<BackupAppFeatureAdapter.ViewHolder>() {
 
     private var mFeatures: List<AppFeature>? = null
@@ -32,7 +34,7 @@ class BackupAppFeatureAdapter(context: Context) : RecyclerView.Adapter<BackupApp
         return mFeatures?.size ?: 0
     }
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         private var mChip: Chip
 
@@ -43,7 +45,7 @@ class BackupAppFeatureAdapter(context: Context) : RecyclerView.Adapter<BackupApp
         }
 
         fun bind(feature: AppFeature) {
-            mChip.setText(feature.toText())
+            mChip.text = feature.toText()
         }
     }
 

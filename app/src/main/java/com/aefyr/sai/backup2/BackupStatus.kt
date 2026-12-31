@@ -9,12 +9,12 @@ enum class BackupStatus {
     companion object {
         @JvmStatic
         fun fromInstalledAppAndBackupVersions(installedAppVersion: Long, backupVersion: Long): BackupStatus {
-            if (backupVersion == installedAppVersion)
-                return SAME_VERSION
+            return if (backupVersion == installedAppVersion)
+                SAME_VERSION
             else if (backupVersion > installedAppVersion)
-                return HIGHER_VERSION
+                HIGHER_VERSION
             else
-                return LOWER_VERSION
+                LOWER_VERSION
         }
     }
 

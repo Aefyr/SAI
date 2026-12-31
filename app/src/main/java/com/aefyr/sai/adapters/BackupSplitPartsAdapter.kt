@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,7 @@ import com.aefyr.sai.adapters.selection.Selection
 import com.aefyr.sai.model.backup.SplitApkPart
 import com.aefyr.sai.utils.Utils
 
+@SuppressLint("NotifyDataSetChanged")
 class BackupSplitPartsAdapter(selection: Selection<String>, lifecycleOwner: LifecycleOwner, c: Context) :
     SelectableAdapter<String, BackupSplitPartsAdapter.ViewHolder>(selection, lifecycleOwner) {
 
@@ -61,7 +63,7 @@ class BackupSplitPartsAdapter(selection: Selection<String>, lifecycleOwner: Life
 
         init {
             itemView.setOnClickListener { _ ->
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 
@@ -72,9 +74,9 @@ class BackupSplitPartsAdapter(selection: Selection<String>, lifecycleOwner: Life
         }
 
         fun bind(part: SplitApkPart) {
-            mName.setText(part.getName())
-            mSize.setText(Utils.formatSize(mContext, part.getSize()))
-            mPath.setText(part.getPath().getName())
+            mName.text = part.getName()
+            mSize.text = Utils.formatSize(mContext, part.getSize())
+            mPath.text = part.getPath().getName()
 
             mCheck.setChecked(isSelected(part.toKey()))
         }

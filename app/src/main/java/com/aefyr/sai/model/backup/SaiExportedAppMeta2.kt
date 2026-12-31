@@ -1,11 +1,10 @@
 package com.aefyr.sai.model.backup
 
+import androidx.core.content.pm.PackageInfoCompat
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 
 import com.aefyr.sai.utils.Utils
 import com.google.gson.Gson
@@ -18,6 +17,8 @@ import java.util.Objects
 //TODO add validation
 class SaiExportedAppMeta2 private constructor() {
 
+    // Serialized by Gson via reflection.
+    @Suppress("unused")
     @SerializedName("meta_version")
     @Expose
     private var mMetaVersion: Long? = 2L
@@ -42,17 +43,14 @@ class SaiExportedAppMeta2 private constructor() {
     @Expose
     private var mExportTimestamp: Long? = null
 
-    @Nullable
     @SerializedName("min_sdk")
     @Expose
     private var mMinSdk: Long? = null
 
-    @Nullable
     @SerializedName("target_sdk")
     @Expose
     private var mTargetSdk: Long? = null
 
-    @Nullable
     @SerializedName("backup_components")
     @Expose
     private var mBackupComponents: MutableList<BackupComponent>? = null
@@ -67,10 +65,6 @@ class SaiExportedAppMeta2 private constructor() {
 
         mBackupComponents!!.add(BackupComponent(type, size))
         return this
-    }
-
-    fun metaVersion(): Long {
-        return mMetaVersion!!
     }
 
     fun packageName(): String? {
@@ -93,21 +87,10 @@ class SaiExportedAppMeta2 private constructor() {
         return mExportTimestamp ?: 0L
     }
 
-    @Nullable
-    fun minSdk(): Long? {
-        return mMinSdk
-    }
-
-    @Nullable
-    fun targetSdk(): Long? {
-        return mTargetSdk
-    }
-
     fun isSplitApk(): Boolean {
         return mIsSplitApk
     }
 
-    @Nullable
     fun backupComponents(): List<BackupComponent>? {
         return mBackupComponents
     }
@@ -126,7 +109,6 @@ class SaiExportedAppMeta2 private constructor() {
         @Expose
         private var mSize: Long? = size
 
-        @NonNull
         fun type(): String {
             return Objects.requireNonNull<String>(mType)
         }
@@ -144,8 +126,8 @@ class SaiExportedAppMeta2 private constructor() {
         @JvmStatic
         @Throws(PackageManager.NameNotFoundException::class)
         fun createForPackage(context: Context, pkg: String, exportTimestamp: Long): SaiExportedAppMeta2 {
-            val pm = context.getPackageManager()
-            val packageInfo = context.getPackageManager().getPackageInfo(pkg, 0)
+            val pm = context.packageManager
+            val packageInfo = context.packageManager.getPackageInfo(pkg, 0)
             val applicationInfo = packageInfo.applicationInfo!!
 
             val appMeta = SaiExportedAppMeta2()
@@ -154,9 +136,9 @@ class SaiExportedAppMeta2 private constructor() {
             appMeta.mVersionName = packageInfo.versionName
 
             if (Utils.apiIsAtLeast(Build.VERSION_CODES.P)) {
-                appMeta.mVersionCode = packageInfo.getLongVersionCode()
+                appMeta.mVersionCode = packageInfo.longVersionCode
             } else {
-                appMeta.mVersionCode = packageInfo.versionCode.toLong()
+                appMeta.mVersionCode = PackageInfoCompat.getLongVersionCode(packageInfo)
             }
 
             appMeta.mExportTimestamp = exportTimestamp

@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>TÊN_GÓI_PHIÊN BẢN.apks</item>
-        <item>TÊN.apks</item>
-        <item>TÊN_PHIÊN BẢN.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Để hệ thống quyết định</item>
         <item>Chỉ bộ nhớ trong</item>

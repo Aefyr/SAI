@@ -26,7 +26,7 @@ class Selection<Key>(keyStorage: KeyStorage<Key>) {
         for (observer in mObservers) {
             observer.onKeySelectionChanged(this, key, selected)
         }
-        mLiveSelection.setValue(this)
+        mLiveSelection.value = this
     }
 
     /**
@@ -44,7 +44,7 @@ class Selection<Key>(keyStorage: KeyStorage<Key>) {
         for (observer in mObservers) {
             observer.onMultipleKeysSelectionChanged(this, keys, selected)
         }
-        mLiveSelection.setValue(this)
+        mLiveSelection.value = this
     }
 
     fun switchSelection(key: Key): Boolean {
@@ -75,7 +75,7 @@ class Selection<Key>(keyStorage: KeyStorage<Key>) {
         for (observer in mObservers) {
             observer.onCleared(this)
         }
-        mLiveSelection.setValue(this)
+        mLiveSelection.value = this
     }
 
     fun observe(lifecycleOwner: LifecycleOwner, observer: Observer<Key>) {
@@ -84,6 +84,7 @@ class Selection<Key>(keyStorage: KeyStorage<Key>) {
 
         addObserver(observer)
         lifecycleOwner.lifecycle.addObserver(object : DefaultLifecycleObserver {
+            @Suppress("unused", "UNUSED_PARAMETER")
             override fun onDestroy(owner: LifecycleOwner) {
                 removeObserver(observer)
             }
@@ -102,6 +103,8 @@ class Selection<Key>(keyStorage: KeyStorage<Key>) {
         return mLiveSelection
     }
 
+    // The selection parameter is part of the observer callback contract used by adapters/viewmodels.
+    @Suppress("unused", "UNUSED_PARAMETER")
     interface Observer<Key> {
 
         fun onKeySelectionChanged(selection: Selection<Key>, key: Key, selected: Boolean)

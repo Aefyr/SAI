@@ -7,9 +7,6 @@ import android.app.UiModeManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
-import android.content.pm.ApplicationInfo
-import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -22,7 +19,6 @@ import android.util.Log
 import android.util.TypedValue
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.AttrRes
-import androidx.annotation.Nullable
 import androidx.fragment.app.Fragment
 import com.aefyr.sai.R
 import com.bumptech.glide.Glide
@@ -37,16 +33,17 @@ import java.text.DecimalFormatSymbols
 import java.util.Locale
 import java.util.UUID
 import java.util.zip.ZipEntry
+import kotlin.math.pow
+import kotlin.system.exitProcess
 
 class Utils {
     companion object {
-        private const val TAG = "SAIUtils"
+        private var sMainThreadHandler: Handler = Handler(Looper.getMainLooper())
 
-        @Nullable
         @JvmStatic
         fun getAppLabel(c: Context, packageName: String): String? {
             try {
-                val pm = c.getPackageManager()
+                val pm = c.packageManager
                 val appInfo = pm.getApplicationInfo(packageName, 0)
                 return pm.getApplicationLabel(appInfo).toString()
             } catch (e: Exception) {
@@ -66,7 +63,6 @@ class Utils {
         }
 
         @SuppressLint("PrivateApi")
-        @Nullable
         @JvmStatic
         fun getSystemProperty(key: String): String? {
             try {
@@ -80,6 +76,7 @@ class Utils {
         }
 
         @JvmStatic
+        @Suppress("UsePropertyAccessSyntax") // primaryClip is read-only in Kotlin; the setter has to be called explicitly.
         fun copyTextToClipboard(c: Context, text: CharSequence) {
             val clipboardManager = c.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboardManager.setPrimaryClip(ClipData.newPlainText("text", text))
@@ -87,7 +84,7 @@ class Utils {
 
         @JvmStatic
         fun getFileNameFromZipEntry(zipEntry: ZipEntry): String {
-            val path = zipEntry.getName()
+            val path = zipEntry.name
             val lastIndexOfSeparator = path.lastIndexOf("/")
             if (lastIndexOfSeparator == -1)
                 return path
@@ -102,19 +99,19 @@ class Utils {
         @JvmStatic
         fun hideKeyboard(activity: Activity) {
             val inputMethodManager = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-            inputMethodManager.hideSoftInputFromWindow(activity.getWindow().getDecorView().getWindowToken(), 0)
+            inputMethodManager.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
         }
 
         @JvmStatic
         fun hideKeyboard(fragment: Fragment) {
-            val activity = fragment.getActivity()
+            val activity = fragment.activity
             if (activity != null) {
                 hideKeyboard(activity)
                 return
             }
 
             val inputMethodManager = fragment.requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-            inputMethodManager.hideSoftInputFromWindow(fragment.requireView().getWindowToken(), 0)
+            inputMethodManager.hideSoftInputFromWindow(fragment.requireView().windowToken, 0)
         }
 
         @JvmStatic
@@ -127,39 +124,31 @@ class Utils {
         @JvmStatic
         fun formatSize(c: Context, bytes: Long): String {
             val decimalFormat = sSizeDecimalFormat ?: DecimalFormat("#.##").also { format ->
-                format.setDecimalFormatSymbols(DecimalFormatSymbols.getInstance(Locale.US))
+                format.decimalFormatSymbols = DecimalFormatSymbols.getInstance(Locale.US)
                 sSizeDecimalFormat = format
             }
 
-            val units = c.getResources().getStringArray(R.array.size_units)
+            val units = c.resources.getStringArray(R.array.size_units)
 
             for (i in units.indices) {
 
-                val size = bytes.toFloat() / Math.pow(1024.0, i.toDouble()).toFloat()
+                val size = bytes.toFloat() / 1024.0.pow(i.toDouble()).toFloat()
 
                 if (size < 1024)
                     return String.format("%s %s", decimalFormat.format(size.toDouble()), units[i])
 
             }
 
-            return bytes.toString() + " B"
+            return "$bytes B"
         }
 
         @JvmStatic
         fun getThemeColor(c: Context, @AttrRes attribute: Int): Int {
             val typedValue = TypedValue()
-            c.getTheme().resolveAttribute(attribute, typedValue, true)
+            c.theme.resolveAttribute(attribute, typedValue, true)
             return typedValue.data
         }
 
-        private var sMainThreadHandler: Handler = Handler(Looper.getMainLooper())
-
-        @JvmStatic
-        fun onMainThread(r: Runnable) {
-            sMainThreadHandler.post(r)
-        }
-
-        @Nullable
         @JvmStatic
         fun getExtension(fileName: String): String? {
             val lastDotIndex = fileName.lastIndexOf('.')
@@ -169,7 +158,6 @@ class Utils {
             return fileName.substring(lastDotIndex + 1)
         }
 
-        @Nullable
         @JvmStatic
         fun getFileNameWithoutExtension(fileName: String): String? {
             val lastDotIndex = fileName.lastIndexOf('.')
@@ -180,13 +168,8 @@ class Utils {
         }
 
         @JvmStatic
-        fun softRestartApp(c: Context) {
-            val activityManager = c.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-            for (task in activityManager.getAppTasks())
-                task.finishAndRemoveTask()
-
-            val intent = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName())
-            c.startActivity(intent)
+        fun onMainThread(r: Runnable) {
+            sMainThreadHandler.post(r)
         }
 
         @JvmStatic
@@ -195,33 +178,22 @@ class Utils {
             for (task in activityManager.getAppTasks())
                 task.finishAndRemoveTask()
 
-            val intent = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName())
+            val intent = c.packageManager.getLaunchIntentForPackage(c.packageName)
             c.startActivity(intent)
-            System.exit(0)
-        }
-
-        @JvmStatic
-        fun dpToPx(c: Context, dp: Int): Int {
-            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp.toFloat(), c.getResources().getDisplayMetrics()).toInt()
-        }
-
-        @JvmStatic
-        fun spToPx(c: Context, dp: Int): Int {
-            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, dp.toFloat(), c.getResources().getDisplayMetrics()).toInt()
+            exitProcess(0)
         }
 
         @JvmStatic
         fun isTv(c: Context): Boolean {
             val uiModeManager = c.getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
-            return uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION
+            return uiModeManager.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
         }
 
-        @Nullable
         @JvmStatic
         fun <T> getParentAs(fragment: Fragment, asClass: Class<T>): T? {
-            var parent: Any? = fragment.getParentFragment()
+            var parent: Any? = fragment.parentFragment
             if (parent == null)
-                parent = fragment.getActivity()
+                parent = fragment.activity
 
             if (asClass.isInstance(parent))
                 return asClass.cast(parent)
@@ -238,17 +210,15 @@ class Utils {
          * @param extension
          * @return
          */
-        @Nullable
         @JvmStatic
         fun createTempFileInCache(context: Context, dir: String, extension: String): File? {
-            val directory = File(context.getCacheDir(), dir)
+            val directory = File(context.cacheDir, dir)
             if (!directory.exists() && !directory.mkdir())
                 return null
 
             return createUniqueFileInDirectory(directory, extension)
         }
 
-        @Nullable
         @JvmStatic
         fun createUniqueFileInDirectory(dir: File, extension: String): File? {
             if (!dir.exists() && !dir.mkdirs() && !dir.exists())
@@ -294,10 +264,10 @@ class Utils {
 
             var bitmap: Bitmap? = null
             try {
-                val bmp = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888)
+                val bmp = Bitmap.createBitmap(drawable.intrinsicWidth, drawable.intrinsicHeight, Bitmap.Config.ARGB_8888)
                 bitmap = bmp
                 val canvas = Canvas(bmp)
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight())
+                drawable.setBounds(0, 0, drawable.intrinsicWidth, drawable.intrinsicHeight)
                 drawable.draw(canvas)
 
                 FileOutputStream(pngFile).use { outputStream ->

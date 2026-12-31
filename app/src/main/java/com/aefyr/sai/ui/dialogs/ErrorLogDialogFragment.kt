@@ -4,8 +4,6 @@ import android.app.Dialog
 import android.os.Bundle
 import android.widget.Toast
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 
@@ -20,15 +18,12 @@ class ErrorLogDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
         mTitle = args.getCharSequence(ARG_TITLE, "title")
         mLog = args.getCharSequence(ARG_LOG, "log")
     }
 
-    @NonNull
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return AlertDialog.Builder(requireContext())
             .setTitle(mTitle)
@@ -36,7 +31,7 @@ class ErrorLogDialogFragment : DialogFragment() {
             .setPositiveButton(R.string.ok, null)
             .setNeutralButton(R.string.copy2) { d, w ->
                 Utils.copyTextToClipboard(requireContext(), mLog!!)
-                Toast.makeText(getContext(), R.string.copied, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
                 dismiss()
             }
             .create()

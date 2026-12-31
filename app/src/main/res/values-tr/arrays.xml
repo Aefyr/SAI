@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>İSİM_PAKET_SÜRÜM.apks</item>
-        <item>İSİM.apks</item>
-        <item>İSİM_SÜRÜM.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Sistem varsayılanı</item>
         <item>Yalnızca dahili bellek</item>

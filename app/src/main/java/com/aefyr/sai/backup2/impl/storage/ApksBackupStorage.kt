@@ -5,11 +5,8 @@ import android.net.Uri
 import android.os.Handler
 import android.os.HandlerThread
 import android.util.Log
-
 import androidx.annotation.GuardedBy
-import androidx.annotation.Nullable
 import androidx.core.util.Pair
-
 import com.aefyr.sai.BuildConfig
 import com.aefyr.sai.backup2.Backup
 import com.aefyr.sai.backup2.BackupComponent
@@ -28,7 +25,6 @@ import com.aefyr.sai.model.backup.SaiExportedAppMeta
 import com.aefyr.sai.model.backup.SaiExportedAppMeta2
 import com.aefyr.sai.utils.IOUtils
 import com.aefyr.sai.utils.Utils
-
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -39,7 +35,6 @@ import java.util.Collections
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
 abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
@@ -54,11 +49,10 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
     @field:GuardedBy("mBatchTasks")
     private val mBatchTasks: MutableMap<String, BatchBackupTaskConfig> = HashMap()
 
-    private val mTaskProgressHandlerThread: HandlerThread
+    private val mTaskProgressHandlerThread: HandlerThread = HandlerThread("ApksBackupStorage.TaskProgress")
     private val mTaskProgressHandler: Handler
 
     init {
-        mTaskProgressHandlerThread = HandlerThread("ApksBackupStorage.TaskProgress")
         mTaskProgressHandlerThread.start()
         mTaskProgressHandler = Handler(mTaskProgressHandlerThread.getLooper())
     }
@@ -82,7 +76,7 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
         ZipInputStream(openFileInputStream(uri)).use { zipInputStream ->
             while (true) {
                 val zipEntry = zipInputStream.getNextEntry() ?: break
-                if (zipEntry.getName() == SaiExportedAppMeta.META_FILE) {
+                if (zipEntry.name == SaiExportedAppMeta.META_FILE) {
                     if (mutableBackup != null)
                         continue
 
@@ -99,7 +93,7 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
                     backup.storageId = getStorageId()
                     backup.components = Collections.singletonList<BackupComponent>(SimpleBackupComponent(StandardComponentTypes.TYPE_APK_FILES, getFileSize(uri)))
                     mutableBackup = backup
-                } else if (zipEntry.getName() == SaiExportedAppMeta2.META_FILE) {
+                } else if (zipEntry.name == SaiExportedAppMeta2.META_FILE) {
                     val appMeta = SaiExportedAppMeta2.deserialize(IOUtils.readStreamNoClose(zipInputStream))
                     val backup = MutableBackup()
                     backup.uri = uri
@@ -123,7 +117,7 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
                     }
                     backup.components = backupComponents
                     mutableBackup = backup
-                } else if (zipEntry.getName() == SaiExportedAppMeta.ICON_FILE || zipEntry.getName() == SaiExportedAppMeta2.ICON_FILE) {
+                } else if (zipEntry.name == SaiExportedAppMeta.ICON_FILE || zipEntry.name == SaiExportedAppMeta2.ICON_FILE) {
                     cachedIconFile = cacheBackupIcon(zipInputStream)
                 }
 
@@ -146,7 +140,7 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
 
     override fun getBackupIcon(iconUri: Uri): InputStream {
         if (iconUri == EMPTY_ICON) {
-            return getContext().getAssets().open("placeholder_app_icon.png")
+            return getContext().assets.open("placeholder_app_icon.png")
         }
 
         val cachedIconFileAndBackupUri = unwrapIconUri(iconUri)
@@ -162,13 +156,13 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
         ZipInputStream(openFileInputStream(cachedIconFileAndBackupUri.second)).use { zipInputStream ->
             while (true) {
                 val zipEntry = zipInputStream.getNextEntry() ?: break
-                if (zipEntry.getName() == SaiExportedAppMeta.ICON_FILE || zipEntry.getName() == SaiExportedAppMeta2.ICON_FILE) {
+                if (zipEntry.name == SaiExportedAppMeta.ICON_FILE || zipEntry.name == SaiExportedAppMeta2.ICON_FILE) {
                     return zipInputStream
                 }
             }
         }
 
-        throw IOException("Icon gone for icon uri " + iconUri.toString())
+        throw IOException("Icon gone for icon uri $iconUri")
     }
 
     /**
@@ -180,7 +174,7 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
     private fun wrapIconUri(backupUri: Uri, cachedIconFile: File): Uri {
         return Uri.Builder().scheme("absi")
             .authority(BuildConfig.APPLICATION_ID + "." + getStorageId())
-            .appendQueryParameter("cached_icon", cachedIconFile.getAbsolutePath())
+            .appendQueryParameter("cached_icon", cachedIconFile.absolutePath)
             .appendQueryParameter("backup", backupUri.toString())
             .build()
     }
@@ -192,8 +186,8 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
      * @return
      */
     private fun unwrapIconUri(iconUri: Uri): Pair<File, Uri> {
-        if ("absi" != iconUri.getScheme() || (BuildConfig.APPLICATION_ID + "." + getStorageId()) != iconUri.getAuthority())
-            throw IllegalArgumentException("Invalid icon uri - " + iconUri.toString())
+        if ("absi" != iconUri.scheme || (BuildConfig.APPLICATION_ID + "." + getStorageId()) != iconUri.authority)
+            throw IllegalArgumentException("Invalid icon uri - $iconUri")
 
         val cachedIconPath = iconUri.getQueryParameter("cached_icon")!!
         val backupUri = iconUri.getQueryParameter("backup")!!
@@ -296,15 +290,11 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
     }
 
     private fun startBatchBackupTask(taskToken: String, batchConfig: BatchBackupTaskConfig) {
-        val taskExecutor = BatchBackupTaskExecutor(getContext(), batchConfig, InternalSingleBackupTaskExecutorFactory())
+        val taskExecutor = BatchBackupTaskExecutor(batchConfig, InternalSingleBackupTaskExecutorFactory())
         taskExecutor.setListener(object : BatchBackupTaskExecutor.Listener {
 
             private val mSucceededBackups: MutableMap<SingleBackupTaskConfig, Backup> = HashMap()
             private val mFailedBackups: MutableMap<SingleBackupTaskConfig, Exception> = HashMap()
-
-            override fun onStart() {
-
-            }
 
             override fun onAppBackupStarted(config: SingleBackupTaskConfig) {
                 notifyBatchBackupTaskStatusChanged(BatchBackupTaskStatus.inProgress(taskToken, config, batchConfig.configs().size, mSucceededBackups.size, mFailedBackups.size))
@@ -350,19 +340,17 @@ abstract class ApksBackupStorage protected constructor() : BaseBackupStorage() {
         synchronized(mBatchTasks) {
             val batchConfig = mBatchTasks.remove(taskToken)
             if (batchConfig != null) {
-                notifyBatchBackupTaskStatusChanged(BatchBackupTaskStatus.cancelled(taskToken, Collections.emptyMap<SingleBackupTaskConfig, Backup>(), Collections.emptyMap<SingleBackupTaskConfig, Exception>(), batchConfig.configs()))
+                notifyBatchBackupTaskStatusChanged(BatchBackupTaskStatus.cancelled(taskToken, Collections.emptyMap(), Collections.emptyMap(), batchConfig.configs()))
                 return
             }
         }
 
         synchronized(mTaskExecutors) {
             val taskExecutor = mTaskExecutors[taskToken]
-            if (taskExecutor != null)
-                taskExecutor.requestCancellation()
+            taskExecutor?.requestCancellation()
         }
     }
 
-    @Nullable
     override fun getTaskConfig(taskToken: String): BackupTaskConfig? {
         //TODO use a single map for both classes or something
         synchronized(mTasks) {

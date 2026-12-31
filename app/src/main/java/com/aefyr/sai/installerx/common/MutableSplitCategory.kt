@@ -9,20 +9,12 @@ class MutableSplitCategory(category: Category, name: String, description: String
     private var mDescription: String? = description
     private val mParts: MutableList<MutableSplitPart> = ArrayList()
 
-    fun setCategory(category: Category) {
-        mCategory = category
-    }
-
     override fun category(): Category {
         return mCategory
     }
 
     override fun id(): String {
         return mCategory.id()
-    }
-
-    fun setName(name: String) {
-        mName = name
     }
 
     override fun name(): String {
@@ -39,11 +31,6 @@ class MutableSplitCategory(category: Category, name: String, description: String
 
     fun addPart(part: MutableSplitPart): MutableSplitCategory {
         mParts.add(part)
-        return this
-    }
-
-    fun addParts(parts: Collection<MutableSplitPart>): MutableSplitCategory {
-        mParts.addAll(parts)
         return this
     }
 

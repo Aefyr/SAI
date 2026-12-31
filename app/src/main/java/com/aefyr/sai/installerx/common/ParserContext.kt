@@ -4,11 +4,11 @@ import com.aefyr.sai.installerx.resolver.appmeta.AppMeta
 import com.aefyr.sai.installerx.resolver.meta.Notice
 
 import java.util.ArrayList
-import java.util.HashMap
+import java.util.EnumMap
 
 class ParserContext {
 
-    private val mIndex: MutableMap<Category, MutableSplitCategory> = HashMap()
+    private val mIndex: MutableMap<Category, MutableSplitCategory> = EnumMap(Category::class.java)
     private val mCategories: MutableList<MutableSplitCategory> = ArrayList()
     private val mNotices: MutableList<Notice> = ArrayList()
     private var mAppMeta: AppMeta? = null

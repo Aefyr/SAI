@@ -6,9 +6,6 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.Gravity
-import android.view.View
-import android.view.ViewGroup
-import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.AppCompatTextView
@@ -36,37 +33,37 @@ class ThemeView : MaterialCardView {
     }
 
     private fun init() {
-        val container = LinearLayoutCompat(getContext())
-        container.setOrientation(LinearLayoutCompat.VERTICAL)
-        val containerLayoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val container = LinearLayoutCompat(context)
+        container.orientation = LinearLayoutCompat.VERTICAL
+        val containerLayoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         containerLayoutParams.gravity = Gravity.CENTER
         addView(container, containerLayoutParams)
 
-        mThemeTitle = AppCompatTextView(getContext())
+        mThemeTitle = AppCompatTextView(context)
         mThemeTitle.setGravity(Gravity.CENTER)
         mThemeTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-        val titleLayoutParams = LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val titleLayoutParams = LinearLayoutCompat.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         container.addView(mThemeTitle, titleLayoutParams)
 
-        mThemeMessage = AppCompatTextView(getContext())
+        mThemeMessage = AppCompatTextView(context)
         mThemeMessage.setGravity(Gravity.CENTER)
-        mThemeMessage.setVisibility(View.GONE)
-        val messageLayoutParams = LinearLayoutCompat.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        mThemeMessage.visibility = GONE
+        val messageLayoutParams = LinearLayoutCompat.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
         container.addView(mThemeMessage, messageLayoutParams)
     }
 
     fun setTheme(theme: Theme.ThemeDescriptor) {
-        mThemeTitle.setText(theme.getName(getContext()))
+        mThemeTitle.text = theme.getName(context)
 
-        val themedContext: Context = ContextThemeWrapper(getContext(), theme.getTheme())
+        val themedContext: Context = ContextThemeWrapper(context, theme.getTheme())
         setCardBackgroundColor(Utils.getThemeColor(themedContext, androidx.appcompat.R.attr.colorPrimary))
 
         val accentColor = Utils.getThemeColor(themedContext, androidx.appcompat.R.attr.colorAccent)
-        setStrokeColor(accentColor)
+        strokeColor = accentColor
         mThemeTitle.setTextColor(accentColor)
 
         if (Utils.apiIsAtLeast(Build.VERSION_CODES.M)) {
-            setRippleColor(themedContext.getColorStateList(R.color.selector_theme_card_ripple))
+            rippleColor = themedContext.getColorStateList(R.color.selector_theme_card_ripple)
         }
 
         mThemeMessage.setTextColor(Utils.getThemeColor(themedContext, android.R.attr.textColorPrimary))
@@ -74,15 +71,15 @@ class ThemeView : MaterialCardView {
 
     fun setMessage(message: CharSequence?) {
         if (message == null) {
-            mThemeMessage.setVisibility(View.GONE)
+            mThemeMessage.visibility = GONE
         } else {
-            mThemeMessage.setVisibility(View.VISIBLE)
-            mThemeMessage.setText(message)
+            mThemeMessage.visibility = VISIBLE
+            mThemeMessage.text = message
         }
     }
 
     fun setMessage(@StringRes message: Int) {
-        mThemeMessage.setVisibility(View.VISIBLE)
+        mThemeMessage.visibility = VISIBLE
         mThemeMessage.setText(message)
     }
 }

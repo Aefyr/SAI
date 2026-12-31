@@ -10,10 +10,9 @@ import com.github.angads25.filepicker.model.DialogConfigs
 
 class PreferencesHelper private constructor(c: Context) {
 
-    private var mPrefs: SharedPreferences
+    private var mPrefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(c)
 
     init {
-        mPrefs = PreferenceManager.getDefaultSharedPreferences(c)
         sInstance = this
     }
 
@@ -22,7 +21,7 @@ class PreferencesHelper private constructor(c: Context) {
     }
 
     fun getHomeDirectory(): String {
-        return mPrefs.getString(PreferencesKeys.HOME_DIRECTORY, Environment.getExternalStorageDirectory().getAbsolutePath())!!
+        return mPrefs.getString(PreferencesKeys.HOME_DIRECTORY, Environment.getExternalStorageDirectory().absolutePath)!!
     }
 
     fun setHomeDirectory(homeDirectory: String) {
@@ -57,10 +56,6 @@ class PreferencesHelper private constructor(c: Context) {
         return mPrefs.getBoolean(PreferencesKeys.SIGN_APKS, false)
     }
 
-    fun setShouldSignApks(signApks: Boolean) {
-        mPrefs.edit().putBoolean(PreferencesKeys.SIGN_APKS, signApks).apply()
-    }
-
     fun shouldExtractArchives(): Boolean {
         return mPrefs.getBoolean(PreferencesKeys.EXTRACT_ARCHIVES, false)
     }
@@ -75,18 +70,6 @@ class PreferencesHelper private constructor(c: Context) {
 
     fun getInstaller(): Int {
         return mPrefs.getInt(PreferencesKeys.INSTALLER, PreferencesValues.INSTALLER_ROOTLESS)
-    }
-
-    fun setBackupFileNameFormat(format: String) {
-        mPrefs.edit().putString(PreferencesKeys.BACKUP_FILE_NAME_FORMAT, format).apply()
-    }
-
-    fun getBackupFileNameFormat(): String {
-        return mPrefs.getString(PreferencesKeys.BACKUP_FILE_NAME_FORMAT, PreferencesValues.BACKUP_FILE_NAME_FORMAT_DEFAULT)!!
-    }
-
-    fun setInstallLocation(installLocation: Int) {
-        mPrefs.edit().putString(PreferencesKeys.INSTALL_LOCATION, installLocation.toString()).apply()
     }
 
     fun getInstallLocation(): Int {
@@ -126,10 +109,12 @@ class PreferencesHelper private constructor(c: Context) {
         return mPrefs.getBoolean(PreferencesKeys.USE_BRUTE_PARSER, true)
     }
 
+    @Suppress("unused") // Used by the Play flavor analytics provider.
     fun isAnalyticsEnabled(): Boolean {
         return mPrefs.getBoolean(PreferencesKeys.ENABLE_ANALYTICS, true)
     }
 
+    @Suppress("unused") // Used by the Play flavor analytics provider.
     fun setAnalyticsEnabled(enabled: Boolean) {
         mPrefs.edit().putBoolean(PreferencesKeys.ENABLE_ANALYTICS, enabled).apply()
     }

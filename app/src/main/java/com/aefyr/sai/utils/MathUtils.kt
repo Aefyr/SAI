@@ -1,5 +1,7 @@
 package com.aefyr.sai.utils
 
+import kotlin.math.abs
+
 class MathUtils {
 
     companion object {
@@ -17,8 +19,8 @@ class MathUtils {
 
         @JvmStatic
         fun closest(x: Int, a: Int, b: Int): Int {
-            val distanceToA = Math.abs(x - a)
-            val distanceToB = Math.abs(x - b)
+            val distanceToA = abs(x - a)
+            val distanceToB = abs(x - b)
 
             if (distanceToA > distanceToB)
                 return b

@@ -1,18 +1,15 @@
 package com.aefyr.sai.model.common
 
+
+import androidx.core.os.ParcelCompat
 import android.content.ContentResolver
 import android.content.Context
 import android.content.pm.ApplicationInfo
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import android.os.Parcel
 import android.os.Parcelable
-
-import androidx.annotation.Nullable
-
-import com.aefyr.sai.utils.Utils
 
 class PackageMeta : Parcelable {
 
@@ -47,7 +44,7 @@ class PackageMeta : Parcelable {
         isSystemApp = inParcel.readInt() == 1
         versionCode = inParcel.readLong()
         versionName = inParcel.readString()
-        iconUri = inParcel.readParcelable(Uri::class.java.classLoader)
+        iconUri = ParcelCompat.readParcelable(inParcel, Uri::class.java.classLoader, Uri::class.java)
         installTime = inParcel.readLong()
         updateTime = inParcel.readLong()
     }
@@ -143,11 +140,10 @@ class PackageMeta : Parcelable {
             }
         }
 
-        @Nullable
         @JvmStatic
         fun forPackage(context: Context, packageName: String): PackageMeta? {
             try {
-                val pm = context.getPackageManager()
+                val pm = context.packageManager
 
                 val applicationInfo = pm.getApplicationInfo(packageName, 0)
                 val packageInfo = pm.getPackageInfo(packageName, 0)
@@ -157,7 +153,7 @@ class PackageMeta : Parcelable {
                     .setLabel(applicationInfo.loadLabel(pm).toString())
                     .setHasSplits(splitPublicSourceDirs != null && splitPublicSourceDirs.size > 0)
                     .setIsSystemApp((applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0)
-                    .setVersionCode(if (Utils.apiIsAtLeast(Build.VERSION_CODES.P)) packageInfo.getLongVersionCode() else packageInfo.versionCode.toLong())
+                    .setVersionCode(PackageInfoCompat.getLongVersionCode(packageInfo))
                     .setVersionName(packageInfo.versionName)
                     .setIcon(applicationInfo.icon)
                     .setInstallTime(packageInfo.firstInstallTime)

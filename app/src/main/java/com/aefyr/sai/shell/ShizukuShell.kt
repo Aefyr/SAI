@@ -1,8 +1,6 @@
 package com.aefyr.sai.shell
 
-import android.os.Build
 import android.util.Log
-import androidx.annotation.Nullable
 import com.aefyr.sai.utils.IOUtils
 import com.aefyr.sai.utils.Utils
 import java.io.InputStream
@@ -41,7 +39,9 @@ class ShizukuShell private constructor() : Shell {
         return "'" + arg.replace("'", "'\\''") + "'"
     }
 
-    private fun execInternal(command: Shell.Command, @Nullable inputPipe: InputStream?): Shell.Result {
+    // Shizuku 13.1.0 is pinned intentionally; newProcess is deprecated but still available
+    @Suppress("DEPRECATION")
+    private fun execInternal(command: Shell.Command, inputPipe: InputStream?): Shell.Result {
         val stdOutSb = StringBuilder()
         val stdErrSb = StringBuilder()
 
@@ -50,12 +50,12 @@ class ShizukuShell private constructor() : Shell {
 
             val process: ShizukuRemoteProcess = Shizuku.newProcess(shCommand.build().toStringArray(), null, null)
 
-            val stdOutD = IOUtils.writeStreamToStringBuilder(stdOutSb, process.getInputStream())
-            val stdErrD = IOUtils.writeStreamToStringBuilder(stdErrSb, process.getErrorStream())
+            val stdOutD = IOUtils.writeStreamToStringBuilder(stdOutSb, process.inputStream)
+            val stdErrD = IOUtils.writeStreamToStringBuilder(stdErrSb, process.errorStream)
 
             if (inputPipe != null) {
                 try {
-                    process.getOutputStream().use { outputStream: OutputStream ->
+                    process.outputStream.use { outputStream: OutputStream ->
                         inputPipe.use { inputStream: InputStream ->
                             IOUtils.copyStream(inputStream, outputStream)
                         }
@@ -64,10 +64,7 @@ class ShizukuShell private constructor() : Shell {
                     stdOutD.interrupt()
                     stdErrD.interrupt()
 
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                        process.destroyForcibly()
-                    else
-                        process.destroy()
+                    process.destroyForcibly()
 
                     throw RuntimeException(e)
                 }

@@ -14,7 +14,7 @@ class BackupSettingsActivity : ThemedActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_backup_settings)
 
-        mCurrentFragment = getSupportFragmentManager().findFragmentByTag(FRAGMENT_TAG)
+        mCurrentFragment = supportFragmentManager.findFragmentByTag(FRAGMENT_TAG)
 
         val storageProvider: BackupStorageProvider = DefaultBackupManager.getInstance(this).getDefaultBackupStorageProvider()
 
@@ -22,7 +22,7 @@ class BackupSettingsActivity : ThemedActivity() {
         storageProvider.getIsSetupLiveData().observe(this) { isSetup ->
             val currentFragment = mCurrentFragment
             if (currentFragment != null) {
-                getSupportFragmentManager().beginTransaction()
+                supportFragmentManager.beginTransaction()
                     .remove(currentFragment)
                     .commitNow()
 
@@ -31,7 +31,7 @@ class BackupSettingsActivity : ThemedActivity() {
 
             val newFragment = if (isSetup) storageProvider.createSettingsFragment() else storageProvider.createSetupFragment()
             mCurrentFragment = newFragment
-            getSupportFragmentManager().beginTransaction()
+            supportFragmentManager.beginTransaction()
                 .add(R.id.fragment_container_backup_settings, newFragment, FRAGMENT_TAG)
                 .commitNow()
         }

@@ -1,25 +1,22 @@
 package com.aefyr.sai.billing
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 
 interface BillingProduct {
 
-    @NonNull
     fun getTitle(): String
 
-    @Nullable
     fun getDescription(): String?
 
-    @Nullable
     fun getIconUrl(): String?
 
-    @NonNull
+    // Constant in the F-Droid implementation; the Play flavor reads product details.
+    @Suppress("SameReturnValue")
     fun getPrice(): String
 
-    @NonNull
     fun getId(): String
 
+    // Constant in the F-Droid implementation; the Play flavor tracks purchases.
+    @Suppress("SameReturnValue")
     fun isPurchased(): Boolean
 
 }

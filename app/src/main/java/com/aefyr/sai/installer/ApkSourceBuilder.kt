@@ -95,20 +95,18 @@ class ApkSourceBuilder(private val mContext: Context) {
 
             apkSource = DefaultApkSource(apkFileDescriptors)
         } else if (zipFile != null) {
-            val zipBackedApkSource: ZipBackedApkSource
-            if (mReadZipViaZipFileEnabled)
-                zipBackedApkSource = ZipFileApkSource(mContext, NormalFileDescriptor(zipFile))
+            val zipBackedApkSource: ZipBackedApkSource = if (mReadZipViaZipFileEnabled)
+                ZipFileApkSource(mContext, NormalFileDescriptor(zipFile))
             else
-                zipBackedApkSource = ZipApkSource(mContext, NormalFileDescriptor(zipFile))
+                ZipApkSource(mContext, NormalFileDescriptor(zipFile))
 
             apkSource = zipBackedApkSource
             sourceIsZip = true
         } else if (zipUri != null) {
-            val zipBackedApkSource: ZipBackedApkSource
-            if (mReadZipViaZipFileEnabled)
-                zipBackedApkSource = ZipFileApkSource(mContext, ContentUriFileDescriptor(mContext, zipUri))
+            val zipBackedApkSource: ZipBackedApkSource = if (mReadZipViaZipFileEnabled)
+                ZipFileApkSource(mContext, ContentUriFileDescriptor(mContext, zipUri))
             else
-                zipBackedApkSource = ZipApkSource(mContext, ContentUriFileDescriptor(mContext, zipUri))
+                ZipApkSource(mContext, ContentUriFileDescriptor(mContext, zipUri))
 
             apkSource = zipBackedApkSource
             sourceIsZip = true

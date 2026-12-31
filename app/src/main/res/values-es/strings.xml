@@ -26,7 +26,6 @@
     <string name="installer_app_installed">App instalada</string>
     <string name="installer_open">Abrir</string>
     <string name="installer_app_installed_full">%s ha sido instalada</string>
-    <string name="installer_no_root">No se puede obtener acceso root, procediendo con el instalador Sin root</string>
     <string name="installer_error_generic">Instalación fallida</string>
     <string name="installer_error_aborted">La instalación fue cancelada por el usuario</string>
     <string name="installer_error_blocked">La instalación fue bloqueada por %s</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Error del instalador Sin root:\n\n %s</string>
     <string name="installer_error_root_no_root">No se puede obtener acceso root</string>
     <string name="installer_error_shizuku_unavailable">No se puede acceder al Servidor Shizuku, por favor asegúrese de que se ejecuta y SAI está autorizado a usarlo</string>
-    <string name="installer_error_while_extracting">Error al extraer archivos APK del ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">El ZIP no contiene ningún archivo apk</string>
     <string name="installer_error_mixed_extensions">Debe seleccionar un solo archivo .zip/.apks o varios archivos .apk</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Tiene que seleccionar uno o más archivos .apk/.apks/.zip, no se permiten extensiones mixtas</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Tiene que seleccionar un solo archivo .zip/.apks o varios archivos .apk</string>
     <string name="installer_error_unknown_apk_size">No se puede obtener el tamaño del archivo APK, por favor habilite la opción \"Extraer APKs de archivos\" e inténtelo de nuevo</string>
     <string name="installer_select_theme">Seleccionar tema</string>
     <string name="installer_device">Dispositivo</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Copia de Seguridad</string>
     <string name="backup_batch_backup">Copia de seguridad</string>
     <string name="backup_backup_export_in_progress_2">Copia de Seguridad en progreso, %d tarea en curso</string>
-    <string name="backup_backup_in_progress">Respaldando %s...</string>
+    <string name="backup_backup_in_progress">Respaldando %s…</string>
     <string name="backup_backup_success">Respaldado con éxito %s</string>
     <string name="backup_backup_failed">Error al respaldar %s</string>
     <string name="backup_batch_backup_completed">Copia de seguridad completa</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">No se pudo respaldar %d aplicaciones</string>
     <string name="backup_batch_backup_result_cancelled">Copia de seguridad de %d aplicaciones ha sido cancelada</string>
     <string name="backup_search_hint">Buscar apps</string>
-    <string name="backup_search_splits_only">Sólo separar APKs</string>
-    <string name="backup_search_show_system_apps">Mostrar apps del sistema</string>
     <string name="backup_warning"><b>La administración de respaldos actualmente está en beta, por favor reporte los problemas en el repositorio de GitHub de SAI (puedes encontrar el enlace en la pantalla acerca de)</b>\n\n<b>Formato de respaldo de archivos</b>\nRespaldos de aplicaciones de SAI como archivos .apk (que son solo archivos ZIP con archivos .apk) con algunos meta datos añadidos al archivo (como el nombre de la aplicación y el ícono). Los archivos .apk despaldados aún pueden ser instalados como archivos .apk normales (porque son archivos .apk normales, excepto por algunos archivos adicionales en el archivo que son ignorados por el instalador)\n\n<b>Qué es respaldado</b>\nActualmente, SAI solo respalda archivos APK (no data/obb/etc.)\n\n<b>Cambios externos al directorio de respaldos</b>\nSAI automáticamente no hace seguimiento de cambios externos hechos a los archivos en el directorio de respaldos. Así que, si los has cambiado por fuera de SAI, usa la opción de reindexar en el menú de 3 puntos arriba a la derecha de la pantalla de respaldos para reescanear la carpeta de respaldos.\n\n<b>Siempre puedes abrir esta ventana de ayuda en el menú de 3 puntos arriba a la derecha de la pantalla de respaldos</b></string>
     <string name="backup_export_all_splits">Respaldar todas las aplicaciones</string>
     <string name="backup_export_all_splits_prompt">¿Quieres respaldar todas las aplicaciones?</string>
     <string name="backup_export_selected_apps_prompt">¿Quieres respaldar %d aplicaciones seleccionadas?</string>
-    <string name="backup_preparing">Preparando apps...</string>
+    <string name="backup_preparing">Preparando apps…</string>
     <string name="backup_enqueue">Respaldar</string>
     <string name="backup_dialog_title">Selecciona aplicaciones para respaldar</string>
     <string name="backup_load_splits_error">No se pueden obtener partes APK separadas</string>
-    <string name="backup_splits_loading">Cargando...</string>
     <string name="backup_filter">Filtro</string>
     <string name="backup_filter_common_option_doesnt_matter">No importa</string>
     <string name="backup_filter_common_option_yes">Sí</string>
-    <string name="backup_filter_common_option_no">No</string>
     <string name="backup_filter_split_apk">Separar APK</string>
     <string name="backup_filter_system_app">App de sistema</string>
     <string name="backup_filter_sort">Ordenar</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">App de sistema</string>
     <string name="backup_app_feature_install_date">Instalado: %s</string>
     <string name="backup_app_feature_update_date">Actualizado: %s</string>
-    <string name="backup_selection_cleared_notice">La selección se borró debido a la actualización de la lista de aplicaciones</string>
     <string name="backup_reindex">Reindexar respaldos</string>
-    <string name="backup_indexing">Indexando respaldos (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Cargando...</string>
+    <string name="backup_indexing">Indexando respaldos (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Cargando…</string>
     <string name="backup_app_details_error">La aplicación no se pudo cargar o fue eliminada</string>
     <string name="backup_app_details_backup">Respaldar</string>
     <string name="backup_app_details_delete">Eliminar</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Almacenamiento local</string>
     <string name="backup_lbs_warning_no_dir">Por favor, seleccione un directorio para guardar los respaldos. Los archivos .apk exportados con SAI 3.10+ en la carpeta seleccionada serán indexados como copias de seguridad. El directorio por defecto para las copias de seguridad en versiones anteriores a SAI 4.0 solía ser Almacenamiento interno &gt; SAI</string>
     <string name="backup_lbs_select_dir">Seleccionar directorio</string>
-    <string name="backup_lbs_current_dir">Carpeta actual de respaldos: %s\n\nNota: SAI solo mostrará los respaldos de la carpeta actual seleccionada.</string>
     <string name="backup_settings">Ajustes de respaldo</string>
     <string name="backup_open_app_in_system_settings">Abrir en ajustes del sistema</string>
     <string name="backup_open_app_in_system_settings_error">No se puede abrir la aplicación en los ajustes del sistema</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">Al seleccionar APKs\nActualmente: %s</string>
     <string name="settings_main_pick_dir">Seleccionar directorio</string>
     <string name="settings_main_about">Acerca de</string>
-    <string name="settings_main_use_root">Usar root</string>
-    <string name="settings_main_use_root_summary">Intente usar el instalador root. Si SAI no puede obtener acceso de root, recurrirá al instalador Sin root</string>
     <string name="settings_main_use_root_error">No se puede obtener acceso root</string>
     <string name="settings_main_sign_apks">Firmar APKs</string>
     <string name="settings_main_sign_apks_summary">Firmar APKs antes de instalar</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Utilice la API ZipFile para leer archivos ZIP (incluyendo archivos .apks), resuelve problemas de compatibilidad con algunos archivos. No se recomienda activar a menos que un mensaje de error del instalador se lo pida porque esto añade una sobrecarga innecesaria</string>
     <string name="settings_main_use_brute_parser">Volver a analizar APK</string>
     <string name="settings_main_use_brute_parser_summary">En el modo Pro, cuando SAI no puede encontrar meda datos (Como el ícono y título) de una aplicación desde su origen (como archivos .apk o ZIP), copiará la base APK en un archivo temporal y lo analizará directamente para obtener meta datos acerca de la aplicación. SAI no copiará ni analizará APKs mayores a 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">Restablecer advertencias únicas</string>
     <string name="settings_main_installer">Instalador</string>
     <string name="settings_main_installer_summary">Instalador a usar para la instalación de APKs.\nActualmente: %s</string>
     <string name="settings_main_installer_error_no_shizuku">No tiene Shizuku instalado, por favor consígalo desde Google Play y configurelo</string>
@@ -313,7 +301,7 @@
     <string name="installerx_notice_no_locale_for_feature">Ninguna de las partes divididas de la configuración regional para la característica \"%s\" coincide con sus idiomas</string>
     <string name="installerx_notice_huge_app">This app is huge (&gt;150MB). With huge apps there\'s a chance (the bigger the app size, the higher) that installation will hang but app will still take up storage space that you won\'t be able to reclaim without using root or doing factory reset</string>
     <string name="installerx_android_uri_host_file_too_big">El archivo es demasiado grande para copiar y su sistema no soporta la lectura de archivos SAF sin copiar</string>
-    <string name="installerx_thank_you_scoped_storage_very_cool">On Android 11 and up SAI requires storage permission to directly read files selected via system file picker due to scoped storage implementation making 0 sense. You can deny storage permission, but then SAI will have to copy selected files to parse them, SAI won\'t copy and parse large files.</string>
+    <string name="installerx_thank_you_scoped_storage_very_cool">En Android 11 y versiones posteriores, SAI requiere permiso de almacenamiento para leer directamente los archivos seleccionados a través del selector de archivos del sistema, ya que la implementación del almacenamiento con alcance no tiene ningún sentido. Puedes denegar el permiso de almacenamiento, pero entonces SAI tendrá que copiar los archivos seleccionados para analizarlos; SAI no copiará ni analizará archivos grandes.</string>
     <string name="theme_sai">SAI</string>
     <string name="theme_ruby">Ruby</string>
     <string name="theme_rena">Rena</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Ayude a traducir SAI</string>
     <string name="about_privacy">Política de privacidad</string>
     <string name="about_eula">Acuerdo de Licencia de Usuario Final</string>
+    <string name="backup_manage_app_back">Atrás</string>
+    <string name="backup_manage_app_more_options">Más opciones</string>
 </resources>

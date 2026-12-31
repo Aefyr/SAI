@@ -1,12 +1,12 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Switch
+import androidx.appcompat.widget.SwitchCompat
 
-import androidx.annotation.Nullable
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -26,18 +26,15 @@ class BackupDialogFragment : BaseBottomSheetDialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        mViewModel = ViewModelProvider(this).get(BackupDialogViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[BackupDialogViewModel::class.java]
 
-        val args = getArguments()
-        if (args == null)
-            return
-        mPackage = requireNotNull(args.getParcelable<PackageMeta>(ARG_PACKAGE))
+        val args = arguments ?: return
+        mPackage = requireNotNull(BundleCompat.getParcelable(args, ARG_PACKAGE, PackageMeta::class.java))
 
         if (savedInstanceState == null)
             mViewModel.setPackage(mPackage)
     }
 
-    @Nullable
     override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_backup, container, false)
     }
@@ -56,7 +53,7 @@ class BackupDialogFragment : BaseBottomSheetDialogFragment() {
         cancelButton.setOnClickListener { v -> dismiss() }
 
         val partsRecycler = view.findViewById<RecyclerView>(R.id.rv_backup_dialog)
-        partsRecycler.setLayoutManager(LinearLayoutManager(getContext()))
+        partsRecycler.setLayoutManager(LinearLayoutManager(context))
 
         val adapter = BackupSplitPartsAdapter(mViewModel.getSelection(), this, requireContext())
         partsRecycler.setAdapter(adapter)
@@ -68,16 +65,17 @@ class BackupDialogFragment : BaseBottomSheetDialogFragment() {
                 BackupDialogViewModel.LoadingState.EMPTY,
                 BackupDialogViewModel.LoadingState.LOADING -> {
                     viewSwitcher.setShownView(R.id.container_backup_dialog_loading)
-                    enqueueButton.setVisibility(View.GONE)
+                    enqueueButton.visibility = View.GONE
                 }
                 BackupDialogViewModel.LoadingState.LOADED -> {
                     viewSwitcher.setShownView(R.id.container_backup_dialog_config)
-                    enqueueButton.setVisibility(View.VISIBLE)
+                    enqueueButton.visibility = View.VISIBLE
                 }
                 BackupDialogViewModel.LoadingState.FAILED -> {
                     viewSwitcher.setShownView(R.id.container_backup_dialog_error)
-                    enqueueButton.setVisibility(View.GONE)
+                    enqueueButton.visibility = View.GONE
                 }
+                null -> {}
             }
         }
         mViewModel.getSplitParts().observe(this) { parts ->
@@ -90,14 +88,14 @@ class BackupDialogFragment : BaseBottomSheetDialogFragment() {
 
 
         val apkExportContainer = view.findViewById<ViewGroup>(R.id.container_backup_dialog_apk_export)
-        val apkExportSwitch = view.findViewById<Switch>(R.id.switch_backup_dialog_apk_export)
+        val apkExportSwitch = view.findViewById<SwitchCompat>(R.id.switch_backup_dialog_apk_export)
 
         apkExportContainer.setOnClickListener { v ->
             mViewModel.setApkExportEnabled(!(mViewModel.getIsApkExportEnabled().getValue()!!))
         }
 
         mViewModel.getIsApkExportOptionAvailable().observe(this) { available ->
-            apkExportContainer.setVisibility(if (available == true) View.VISIBLE else View.GONE)
+            apkExportContainer.visibility = if (available == true) View.VISIBLE else View.GONE
         }
         mViewModel.getIsApkExportEnabled().observe(this) { apkExportEnabled ->
             apkExportSwitch.setChecked(apkExportEnabled == true)

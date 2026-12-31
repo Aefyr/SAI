@@ -1,10 +1,8 @@
 package com.aefyr.sai.shell
 
 import android.annotation.SuppressLint
-import androidx.annotation.NonNull
 import java.io.InputStream
 import java.util.ArrayList
-import java.util.Arrays
 
 interface Shell {
 
@@ -21,7 +19,7 @@ interface Shell {
 
         init {
             mArgs.add(command)
-            mArgs.addAll(Arrays.asList(*args))
+            mArgs.addAll(listOf(*args))
         }
 
         fun toStringArray(): Array<String> {
@@ -30,12 +28,11 @@ interface Shell {
             return array
         }
 
-        @NonNull
         override fun toString(): String {
             val sb = StringBuilder()
 
-            for (i in 0 until mArgs.size) {
-                val arg = mArgs[i]
+            for ([i, element] in mArgs.withIndex()) {
+                val arg = element
                 sb.append(arg)
                 if (i < mArgs.size - 1)
                     sb.append(" ")
@@ -46,11 +43,6 @@ interface Shell {
 
         class Builder(command: String, vararg args: String) {
             private val mCommand: Command = Command(command, *args)
-
-            fun addArg(argument: String): Builder {
-                mCommand.mArgs.add(argument)
-                return this
-            }
 
             fun build(): Command {
                 return mCommand
@@ -69,7 +61,6 @@ interface Shell {
         }
 
         @SuppressLint("DefaultLocale")
-        @NonNull
         override fun toString(): String {
             return String.format("Command: %s\nExit code: %d\nOut:\n%s\n=============\nErr:\n%s", cmd, exitCode, out, err)
         }

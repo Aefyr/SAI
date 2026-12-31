@@ -39,7 +39,7 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
     private val mLoadingState: MutableLiveData<LoadingState> = MutableLiveData()
     private val mParts: MutableLiveData<List<SplitApkPart>> = MutableLiveData()
 
-    private lateinit var mBackupManager: BackupManager
+    private var mBackupManager: BackupManager = DefaultBackupManager.getInstance(getApplication())
 
     private lateinit var mPkgMeta: PackageMeta
     private var mLoadPackageTask: LoadPackageTask? = null
@@ -50,16 +50,14 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
     private val mIsApkExportOptionAvailable: MutableLiveData<Boolean> = MutableLiveData(false)
     private val mIsApkExportEnabled: MutableLiveData<Boolean> = MutableLiveData(false)
 
-    private lateinit var mPrefsHelper: PreferencesHelper
+    private var mPrefsHelper: PreferencesHelper = PreferencesHelper.getInstance(getApplication())
 
     init {
-        mBackupManager = DefaultBackupManager.getInstance(getApplication<Application>())
-        mPrefsHelper = PreferencesHelper.getInstance(getApplication<Application>())
 
-        mLoadingState.setValue(LoadingState.EMPTY)
-        mParts.setValue(Collections.emptyList<SplitApkPart>())
+        mLoadingState.value = LoadingState.EMPTY
+        mParts.value = Collections.emptyList()
 
-        mIsApkExportEnabled.setValue(mPrefsHelper.isSingleApkExportEnabled())
+        mIsApkExportEnabled.value = mPrefsHelper.isSingleApkExportEnabled()
 
         mSelection.asLiveData().observeForever(this)
     }
@@ -69,9 +67,9 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
 
         mPkgMeta = pkg
 
-        mLoadingState.setValue(LoadingState.LOADING)
+        mLoadingState.value = LoadingState.LOADING
 
-        mLoadPackageTask = LoadPackageTask(pkg.packageName!!).execute<LoadPackageTask>()
+        mLoadPackageTask = LoadPackageTask(pkg.packageName!!).execute()
     }
 
     fun getLoadingState(): LiveData<LoadingState> {
@@ -87,9 +85,7 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
     }
 
     fun getSelectedSplitParts(): List<File> {
-        val parts = mParts.getValue()
-        if (parts == null)
-            return Collections.emptyList<File>()
+        val parts = mParts.getValue() ?: return Collections.emptyList()
 
         val selectedParts = ArrayList<File>()
         for (part in parts) {
@@ -113,7 +109,7 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
             return
 
         mPrefsHelper.setSingleApkExportEnabled(enabled)
-        mIsApkExportEnabled.setValue(enabled)
+        mIsApkExportEnabled.value = enabled
     }
 
     fun enqueueBackup() {
@@ -130,12 +126,12 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
         mSelection.asLiveData().removeObserver(this)
     }
 
-    override fun onChanged(selection: Selection<String>) {
+    override fun onChanged(value: Selection<String>) {
         invalidateApkExportAvailability()
     }
 
     private fun invalidateApkExportAvailability() {
-        mIsApkExportOptionAvailable.setValue(mSelection.size() <= 1 && storageSupportsApkExport())
+        mIsApkExportOptionAvailable.value = mSelection.size() <= 1 && storageSupportsApkExport()
     }
 
     private fun storageSupportsApkExport(): Boolean {
@@ -144,28 +140,28 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
 
     private inner class LoadPackageTask(s: String) : SimpleAsyncTask<String, List<SplitApkPart>>(s) {
 
-        override fun doWork(pkg: String): List<SplitApkPart> {
+        override fun doWork(argument: String): List<SplitApkPart> {
             return try {
-                getParsedParts(pkg)
+                getParsedParts(argument)
             } catch (e: Exception) {
                 Log.w("BackupVM", "Unable to get parsed pkg parts", e)
-                getRawParts(pkg)
+                getRawParts(argument)
             }
         }
 
         private fun getParsedParts(pkg: String): List<SplitApkPart> {
-            val metaResolver = DefaultSplitApkSourceMetaResolver(getApplication<Application>(), InstalledAppAppMetaExtractor(getApplication<Application>()))
+            val metaResolver = DefaultSplitApkSourceMetaResolver(getApplication(), InstalledAppAppMetaExtractor(getApplication()))
             metaResolver.addPostprocessor(SortPostprocessor())
             metaResolver.addPostprocessor(object : Postprocessor {
                 override fun process(parserContext: ParserContext) {
                     val baseApkCategory = parserContext.getCategory(Category.BASE_APK)
-                    if (baseApkCategory == null || baseApkCategory.getPartsList().size == 0)
+                    if (baseApkCategory == null || baseApkCategory.getPartsList().isEmpty())
                         return
 
-                    baseApkCategory.getPartsList().get(0).setName(parserContext.getAppMeta().appName!!)
+                    baseApkCategory.getPartsList()[0].setName(parserContext.getAppMeta().appName!!)
                 }
             })
-            val result: ApkSourceMetaResolutionResult = metaResolver.resolveFor(InstalledAppApkSourceFile(getApplication<Application>(), pkg))
+            val result: ApkSourceMetaResolutionResult = metaResolver.resolveFor(InstalledAppApkSourceFile(getApplication(), pkg))
 
             if (!result.isSuccessful())
                 throw RuntimeException(result.error().message())
@@ -180,7 +176,7 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
         }
 
         private fun getRawParts(pkg: String): List<SplitApkPart> {
-            val pm: PackageManager = getApplication<Application>().getPackageManager()
+            val pm: PackageManager = getApplication<Application>().packageManager
             val appInfo: ApplicationInfo = pm.getApplicationInfo(pkg, 0)
 
             val parts = ArrayList<SplitApkPart>()
@@ -197,18 +193,18 @@ class BackupDialogViewModel(application: Application) : AndroidViewModel(applica
             return parts
         }
 
-        override fun onWorkDone(splitApkParts: List<SplitApkPart>) {
+        override fun onWorkDone(result: List<SplitApkPart>) {
             mSelection.clear()
-            for (part in splitApkParts)
+            for (part in result)
                 mSelection.setSelected(part.toKey(), true)
 
-            mParts.setValue(splitApkParts)
-            mLoadingState.setValue(LoadingState.LOADED)
+            mParts.value = result
+            mLoadingState.value = LoadingState.LOADED
         }
 
         override fun onError(exception: Exception) {
             Log.w("BackupDialogVM", exception)
-            mLoadingState.setValue(LoadingState.FAILED)
+            mLoadingState.value = LoadingState.FAILED
         }
     }
 

@@ -14,8 +14,8 @@ class DarkLightThemeSelectionViewModel(application: Application) : AndroidViewMo
     private val mDarkTheme: MutableLiveData<Theme.ThemeDescriptor> = MutableLiveData()
 
     init {
-        mLightTheme.setValue(mThemeManager.getLightTheme())
-        mDarkTheme.setValue(mThemeManager.getDarkTheme())
+        mLightTheme.value = mThemeManager.getLightTheme()
+        mDarkTheme.value = mThemeManager.getDarkTheme()
     }
 
     fun getLightTheme(): LiveData<Theme.ThemeDescriptor> {
@@ -23,7 +23,7 @@ class DarkLightThemeSelectionViewModel(application: Application) : AndroidViewMo
     }
 
     fun setLightTheme(lightTheme: Theme.ThemeDescriptor) {
-        mLightTheme.setValue(lightTheme)
+        mLightTheme.value = lightTheme
     }
 
     fun getDarkTheme(): LiveData<Theme.ThemeDescriptor> {
@@ -31,6 +31,6 @@ class DarkLightThemeSelectionViewModel(application: Application) : AndroidViewMo
     }
 
     fun setDarkTheme(darkTheme: Theme.ThemeDescriptor) {
-        mDarkTheme.setValue(darkTheme)
+        mDarkTheme.value = darkTheme
     }
 }

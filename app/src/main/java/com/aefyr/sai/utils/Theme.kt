@@ -1,11 +1,11 @@
 package com.aefyr.sai.utils
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Build
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
 import androidx.lifecycle.LifecycleOwner
@@ -18,16 +18,13 @@ import com.aefyr.sai.R
 
 class Theme private constructor(c: Context) {
 
-    private val mContext: Context
-    private val mPrefs: SharedPreferences
+    private val mContext: Context = c.applicationContext
+    private val mPrefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(mContext)
     private val mLiveTheme: MutableLiveData<ThemeDescriptor> = MutableLiveData()
     private var mMode: Mode
     private val mThemes: MutableList<ThemeDescriptor> = ArrayList()
 
     init {
-        mContext = c.getApplicationContext()
-
-        mPrefs = PreferenceManager.getDefaultSharedPreferences(mContext)
 
         val defaultMode = if (Utils.apiIsAtLeast(Build.VERSION_CODES.Q)) Mode.AUTO_LIGHT_DARK.name else Mode.CONCRETE.name
         mMode = Mode.valueOf(mPrefs.getString(PreferencesKeys.THEME_MODE, defaultMode) ?: defaultMode)
@@ -128,14 +125,14 @@ class Theme private constructor(c: Context) {
     }
 
     private fun shouldUseDarkThemeForAutoMode(): Boolean {
-        return (mContext.getResources().getConfiguration().uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        return (mContext.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun getThemeDescriptorById(themeId: Int): ThemeDescriptor {
         if (themeId >= mThemes.size)
-            return mThemes.get(0)
+            return mThemes[0]
 
-        return mThemes.get(themeId)
+        return mThemes[themeId]
     }
 
     private fun getThemeId(themeTag: String, defaultThemeId: Int): Int {
@@ -149,7 +146,7 @@ class Theme private constructor(c: Context) {
     private fun invalidateLiveTheme() {
         val currentTheme = getCurrentTheme()
         if (currentTheme != mLiveTheme.getValue())
-            mLiveTheme.setValue(currentTheme)
+            mLiveTheme.value = currentTheme
     }
 
     class ThemeDescriptor internal constructor(
@@ -184,6 +181,10 @@ class Theme private constructor(c: Context) {
         override fun equals(other: Any?): Boolean {
             return other is ThemeDescriptor && other.getId() == getId()
         }
+
+        override fun hashCode(): Int {
+            return mId
+        }
     }
 
     companion object {
@@ -191,9 +192,10 @@ class Theme private constructor(c: Context) {
         private const val THEME_TAG_LIGHT = "light"
         private const val THEME_TAG_DARK = "dark"
 
-        private val DEFAULT_LIGHT_THEME_ID: Int = BuildConfig.DEFAULT_THEME
-        private val DEFAULT_DARK_THEME_ID: Int = BuildConfig.DEFAULT_DARK_THEME
+        private const val DEFAULT_LIGHT_THEME_ID: Int = BuildConfig.DEFAULT_THEME
+        private const val DEFAULT_DARK_THEME_ID: Int = BuildConfig.DEFAULT_DARK_THEME
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: Theme? = null
 
         @JvmStatic
@@ -224,7 +226,7 @@ class Theme private constructor(c: Context) {
          * Convenience method for [getInstance]. [getLiveTheme]. [LiveData.observe]
          */
         @JvmStatic
-        fun observe(c: Context, @NonNull owner: LifecycleOwner, @NonNull observer: Observer<ThemeDescriptor>) {
+        fun observe(c: Context, owner: LifecycleOwner, observer: Observer<ThemeDescriptor>) {
             getInstance(c).getLiveTheme().observe(owner, observer)
         }
     }

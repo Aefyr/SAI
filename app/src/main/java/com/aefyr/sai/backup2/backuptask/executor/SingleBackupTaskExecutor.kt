@@ -17,7 +17,7 @@ abstract class SingleBackupTaskExecutor(
     delegatedFile: DelegatedFile
 ) : CancellableBackupTaskExecutor {
 
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
     private val mConfig: SingleBackupTaskConfig = config
     private val mDelegatedFile: DelegatedFile = delegatedFile
 
@@ -32,10 +32,6 @@ abstract class SingleBackupTaskExecutor(
 
         mListener = listener
         mListenerHandler = listenerHandler
-    }
-
-    fun isStarted(): Boolean {
-        return mIsStarted.get()
     }
 
     fun isCancelled(): Boolean {
@@ -81,7 +77,7 @@ abstract class SingleBackupTaskExecutor(
 
     @Throws(Exception::class)
     protected fun getAllApkFilesForPackage(pkg: String): List<File> {
-        val applicationInfo = mContext.getPackageManager().getApplicationInfo(pkg, 0)
+        val applicationInfo = mContext.packageManager.getApplicationInfo(pkg, 0)
 
         val apkFiles = ArrayList<File>()
         apkFiles.add(File(applicationInfo.publicSourceDir))
@@ -141,7 +137,8 @@ abstract class SingleBackupTaskExecutor(
 
         fun onStart()
 
-        fun onProgressChanged(current: Long, goal: Long)
+        fun onProgressChanged(current: Long, goal: Long) {
+        }
 
         fun onCancelled()
 
@@ -151,8 +148,6 @@ abstract class SingleBackupTaskExecutor(
 
     }
 
-    protected class TaskCancelledException : Exception() {
-
-    }
+    protected class TaskCancelledException : Exception()
 
 }

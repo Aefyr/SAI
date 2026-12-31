@@ -11,8 +11,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 
@@ -34,6 +32,7 @@ import com.github.angads25.filepicker.model.DialogProperties
 import java.io.File
 import java.util.ArrayList
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.OnFilesSelectedListener, InstallationConfirmationDialogFragment.ConfirmationListener {
 
     private lateinit var mViewModel: LegacyInstallerViewModel
@@ -52,7 +51,7 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
         mButton = findViewById(R.id.button_install)
         mButtonSettings = findViewById(R.id.ib_settings)
 
-        mViewModel = ViewModelProvider(this).get(LegacyInstallerViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[LegacyInstallerViewModel::class.java]
         mViewModel.getState().observe(getViewLifecycleOwner()) { state ->
             when (state) {
                 LegacyInstallerViewModel.InstallerState.IDLE -> {
@@ -65,24 +64,28 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
                     mButton.setEnabled(false)
                     setNavigationEnabled(false)
                 }
+                null -> {}
             }
         }
         mViewModel.getEvents().observe(getViewLifecycleOwner()) { event ->
             if (event.isConsumed())
                 return@observe
 
-            val eventData = event.consume() ?: return@observe
+            val eventData = event.consume()
             when (eventData[0]) {
                 LegacyInstallerViewModel.EVENT_PACKAGE_INSTALLED -> showPackageInstalledAlert(eventData[1])
                 LegacyInstallerViewModel.EVENT_INSTALLATION_FAILED -> ErrorLogDialogFragment.newInstance(getString(R.string.installer_installation_failed), eventData[1]).show(getChildFragmentManager(), "installation_error_dialog")
             }
         }
 
-        findViewById<View>(R.id.ib_toggle_theme).setOnClickListener { _ -> ThemeSelectionDialogFragment.newInstance(requireContext()).show(getChildFragmentManager(), "theme_selection_dialog") }
+        findViewById<View>(R.id.ib_toggle_theme).setOnClickListener { _ -> ThemeSelectionDialogFragment.newInstance().show(getChildFragmentManager(), "theme_selection_dialog") }
         mButtonSettings.setOnClickListener { _ -> PreferencesActivity.open(requireContext(), PreferencesFragment::class.java, getString(R.string.settings_title)) }
 
         mButton.setOnClickListener { _ -> checkPermissionsAndPickFiles() }
-        mButton.setOnLongClickListener { _ -> pickFilesWithSaf() }
+        mButton.setOnLongClickListener { _ ->
+            pickFilesWithSaf()
+            true
+        }
         findViewById<View>(R.id.button_help).setOnClickListener { _ -> AlertsUtils.showAlert(this, R.string.help, R.string.installer_help) }
 
         val pendingActionViewUri = mPendingActionViewUri
@@ -93,14 +96,13 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
     }
 
     override fun handleActionView(uri: Uri) {
-        if (!isAdded()) {
+        if (!isAdded) {
             mPendingActionViewUri = uri
             return
         }
 
         val existingDialog = getChildFragmentManager().findFragmentByTag("installation_confirmation_dialog") as DialogFragment?
-        if (existingDialog != null)
-            existingDialog.dismiss()
+        existingDialog?.dismiss()
         InstallationConfirmationDialogFragment.newInstance(uri).show(getChildFragmentManager(), "installation_confirmation_dialog")
     }
 
@@ -120,20 +122,18 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
         FilePickerDialogFragment.newInstance(null, getString(R.string.installer_pick_apks), properties).show(getChildFragmentManager(), "dialog_files_picker")
     }
 
-    private fun pickFilesWithSaf(): Boolean {
+    private fun pickFilesWithSaf() {
         val getContentIntent = Intent(Intent.ACTION_GET_CONTENT)
         getContentIntent.setType("*/*")
         getContentIntent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         startActivityForResult(Intent.createChooser(getContentIntent, getString(R.string.installer_pick_apks)), REQUEST_CODE_GET_FILES)
-
-        return true
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         if (requestCode == PermissionsUtils.REQUEST_CODE_STORAGE_PERMISSIONS) {
-            if (grantResults.size == 0 || grantResults[0] == PackageManager.PERMISSION_DENIED)
+            if (grantResults.isEmpty() || grantResults[0] == PackageManager.PERMISSION_DENIED)
                 AlertsUtils.showAlert(this, R.string.error, R.string.permissions_required_storage)
             else
                 checkPermissionsAndPickFiles()
@@ -148,18 +148,18 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
             if (resultCode != Activity.RESULT_OK || data == null)
                 return
 
-            val dataUri = data.getData()
+            val dataUri = data.data
             if (dataUri != null) {
                 mViewModel.installPackagesFromContentProviderZip(dataUri)
                 return
             }
 
-            val clipData: ClipData? = data.getClipData()
+            val clipData: ClipData? = data.clipData
             if (clipData != null) {
-                val apkUris = ArrayList<Uri>(clipData.getItemCount())
+                val apkUris = ArrayList<Uri>(clipData.itemCount)
 
-                for (i in 0 until clipData.getItemCount())
-                    apkUris.add(clipData.getItemAt(i).getUri())
+                for (i in 0 until clipData.itemCount)
+                    apkUris.add(clipData.getItemAt(i).uri)
 
                 mViewModel.installPackagesFromContentProviderUris(apkUris)
             }
@@ -196,8 +196,8 @@ class LegacyInstallerFragment : InstallerFragment(), FilePickerDialogFragment.On
         mViewModel.installPackages(files)
     }
 
-    override fun onConfirmed(apksFileUri: Uri) {
-        mViewModel.installPackagesFromContentProviderZip(apksFileUri)
+    override fun onConfirmed(uri: Uri) {
+        mViewModel.installPackagesFromContentProviderZip(uri)
     }
 
     override fun layoutId(): Int {

@@ -36,7 +36,6 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="installer_app_installed">Приложението се инсталира</string>
     <string name="installer_open">Старт</string>
     <string name="installer_app_installed_full">%s е инсталирано</string>
-    <string name="installer_no_root">Root-достъп липсва, ще се използва rootless инсталация</string>
     <string name="installer_error_generic">Грешка при инсталиране</string>
     <string name="installer_error_aborted">Инсталацията бе отменена от потребителя</string>
     <string name="installer_error_blocked">Инсталацията бе блокирана %s</string>
@@ -54,11 +53,9 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
 %s</string>
     <string name="installer_error_root_no_root">Не успя да получи root-достъп</string>
     <string name="installer_error_shizuku_unavailable">Няма достъп до Shizuku Server, убедете се, че е стартиран и SAI има достъп до него</string>
-    <string name="installer_error_while_extracting">Грешка при разопаковане на ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP архива не съдержа .apk файлове</string>
     <string name="installer_error_mixed_extensions">Изберете един .zip/.apks файл, или няколко .apk файла</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Изберете един или повече .apk/.apks/.zip файлове, смесен вид файлове не допуща</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Изберете един .zip/.apks файл, или няколко .apk файла</string>
     <string name="installer_error_unknown_apk_size">Не успя да получи размера на APK от архива, моля, включете опция \"Разархивирай APK файлове\" в настройки и опитайте пак</string>
     <string name="installer_select_theme">Избери тема</string>
     <string name="installer_device">Устройство</string>
@@ -132,7 +129,7 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="backup_backup">Архивиране</string>
     <string name="backup_batch_backup">Пакетно Архивиране</string>
     <string name="backup_backup_export_in_progress_2">Архивирането е в процес на изпълнение, %d оставащи задачи</string>
-    <string name="backup_backup_in_progress">Архивиране на %s...</string>
+    <string name="backup_backup_in_progress">Архивиране на %s…</string>
     <string name="backup_backup_success">Успешно архивирани %s</string>
     <string name="backup_backup_failed">Неуспешно архивиране %s</string>
     <string name="backup_batch_backup_completed">Пакетното архивиране завърши</string>
@@ -140,21 +137,17 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="backup_batch_backup_result_failed">Неуспешно архивиране %d приложения</string>
     <string name="backup_batch_backup_result_cancelled">Архивирането на %d приложения е отменено</string>
     <string name="backup_search_hint">Търсене на приложения</string>
-    <string name="backup_search_splits_only">Само split APK</string>
-    <string name="backup_search_show_system_apps">Покажи системни</string>
     <string name="backup_warning"><b>Управление архиви е в бета версия, моля докладвайте проблеми в GitHub repo на SAI (можете да намерите връзката за екрана)</b>\n\n<b>Бекъп файлове формат</b>\nSAI backups приложения като .apks файлове (които са само ZIP архиви с .apk файлове) с някоя мета информация, добавена към архива (като име на приложение и икона). Архивирани .apk файлове все още могат да бъдат инсталирани като нормални .apk файлове (защото те са нормални .apk файлове, с изключение на някои допълнителни файлове в архива, които се игнорират от инсталатора)\n\n<b>Какво е резервното копие</b>\nВ случай архивиране SAI архивира само APK файловете (няма данни/obb/etc)\n\n<b>Външните промени в директорията за архивиране</b>\nSAI не автоматично следи външните промени, направени в директорията за архивиране. Така че, ако сте ги променили извън SAI, използвайте опцията reindex в менюто с 3 точки в горния десен ъгъл на екрана за архивиране, за да сканирате повторно директорията за архивиране.\n\n<b> Винаги можете да отворите тази помощ от менюто с 3 точки в горния десен ъгъл на екрана за архивиране</b></string>
     <string name="backup_export_all_splits">Архивиране на всички разделени APK файлове</string>
     <string name="backup_export_all_splits_prompt">Искате ли да архивирате всички разделени APK файлове?</string>
     <string name="backup_export_selected_apps_prompt">Искате ли да експортирате %d избрани приложения?</string>
-    <string name="backup_preparing">Подготовка на приложенията...</string>
+    <string name="backup_preparing">Подготовка на приложенията…</string>
     <string name="backup_enqueue">Архивиране</string>
     <string name="backup_dialog_title">Изберете части split APK за експорт</string>
     <string name="backup_load_splits_error">Не успя да получи частите на split APK</string>
-    <string name="backup_splits_loading">Изтегляне...</string>
     <string name="backup_filter">Филтър</string>
     <string name="backup_filter_common_option_doesnt_matter">Без значение</string>
     <string name="backup_filter_common_option_yes">Да</string>
-    <string name="backup_filter_common_option_no">не</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">Системно приложение</string>
     <string name="backup_filter_sort">Сортирай</string>
@@ -171,10 +164,9 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="backup_app_feature_system_app">Система приложение</string>
     <string name="backup_app_feature_install_date">Инсталирана: %s</string>
     <string name="backup_app_feature_update_date">Обновено: %s</string>
-    <string name="backup_selection_cleared_notice">Изборът е изчистен поради актуализация на списъка с приложения</string>
     <string name="backup_reindex">Преиндексиране архиви</string>
-    <string name="backup_indexing">Индексиране на архиви (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Изтегляне...</string>
+    <string name="backup_indexing">Индексиране на архиви (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Изтегляне…</string>
     <string name="backup_app_details_error">Неуспешно зареждане или изтриване на приложението</string>
     <string name="backup_app_details_backup">Архивиране</string>
     <string name="backup_app_details_delete">Изтрий</string>
@@ -191,7 +183,6 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="backup_lbs_provider_name">Локално съхранение</string>
     <string name="backup_lbs_warning_no_dir">Изберете директория, в която да се съхраняват архивите. .apks файлове, изнесени с SAI 3.10+ в избраната директория ще бъдат индексирани като резервни копия. Директория по подразбиране за резервни копия преди SAI 4.0 е била вътрешна памет &gt; SAI</string>
     <string name="backup_lbs_select_dir">Избор на директория</string>
-    <string name="backup_lbs_current_dir">Текуща директория за архивиране: %s\n\nБележка: SAI ще показва само архиви от текущо избраната директория.</string>
     <string name="backup_settings">Настройки за архивиране</string>
     <string name="backup_open_app_in_system_settings">Отваряне в системните настройки</string>
     <string name="backup_open_app_in_system_settings_error">Приложението не може да бъде отворено в системните настройки</string>
@@ -206,8 +197,6 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
 Сега: %s</string>
     <string name="settings_main_pick_dir">Изберете папка</string>
     <string name="settings_main_about">За приложението</string>
-    <string name="settings_main_use_root">Използвай root</string>
-    <string name="settings_main_use_root_summary">Пробвай да използва root-инсталатор. При отсъствие на root-достъп SAI, пак се използва rootless-инсталатор</string>
     <string name="settings_main_use_root_error">Не успя да получи root-достъп</string>
     <string name="settings_main_sign_apks">Подписвай APK</string>
     <string name="settings_main_sign_apks_summary">Подписвай APK преди инсталиране</string>
@@ -217,7 +206,6 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="settings_main_use_zipfile_summary">Използвайте ZipFile API, за да четете ZIP архиви (включително .apks файлове), решава проблеми със съвместимостта с някои архиви. Не се препоръчва да се разреши, освен ако няма съобщение за грешка на инсталатора, защото добавя ненужни процеси</string>
     <string name="settings_main_use_brute_parser">Връщане към анализиране APK</string>
     <string name="settings_main_use_brute_parser_summary">В режим Pro, когато SAI не може да намери мета информация (като икона и заглавие) за приложението в източника (като файл .apks или ZIP архив), ще копира базата APK в temp файл и анализира директно, за да получи мета информация. SAI няма да копира и анализира APK файлове, по-големи от 100 МБ</string>
-    <string name="settings_main_reset_one_time_warnings">Ресет единични предупреждения</string>
     <string name="settings_main_installer">Инсталатор</string>
     <string name="settings_main_installer_summary">Тип инсталатор, използван за APK.
 Сега: %s</string>
@@ -355,4 +343,6 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="about_translate">Помогнете с превода на SAI</string>
     <string name="about_privacy">Политика за поверителност</string>
     <string name="about_eula">Лицензионно споразумение с краен потребител</string>
+    <string name="backup_manage_app_back">Назад</string>
+    <string name="backup_manage_app_more_options">Още опции</string>
 </resources>

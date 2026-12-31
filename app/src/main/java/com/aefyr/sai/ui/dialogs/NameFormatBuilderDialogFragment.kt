@@ -22,7 +22,6 @@ import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.flexbox.JustifyContent
 
 import java.util.ArrayList
-import java.util.Arrays
 
 class NameFormatBuilderDialogFragment : BaseBottomSheetDialogFragment() {
 
@@ -33,14 +32,15 @@ class NameFormatBuilderDialogFragment : BaseBottomSheetDialogFragment() {
 
         val format = requireArguments().getString(EXTRA_FORMAT)
 
-        mViewModel = ViewModelProvider(this, NameFormatBuilderViewModel.Factory(requireContext(), format!!)).get(NameFormatBuilderViewModel::class.java)
+        mViewModel =
+            ViewModelProvider(this, NameFormatBuilderViewModel.Factory(requireContext(), format!!))[NameFormatBuilderViewModel::class.java]
     }
 
-    protected override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_name_format_builder, container, false)
     }
 
-    protected override fun onContentViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onContentViewCreated(view: View, savedInstanceState: Bundle?) {
         revealBottomSheet()
         setTitle(R.string.name_format_builder_title)
 
@@ -52,25 +52,24 @@ class NameFormatBuilderDialogFragment : BaseBottomSheetDialogFragment() {
         val recycler = view.findViewById<RecyclerView>(R.id.rv_name_builder)
 
         val layoutManager = FlexboxLayoutManager(requireContext(), FlexDirection.ROW, FlexWrap.WRAP)
-        layoutManager.setJustifyContent(JustifyContent.SPACE_AROUND)
+        layoutManager.justifyContent = JustifyContent.SPACE_AROUND
         recycler.setLayoutManager(layoutManager)
 
         val adapter = BackupNameFormatBuilderPartsAdapter(mViewModel.getSelection(), this, requireContext())
-        adapter.setData(ArrayList(Arrays.asList(*BackupNameFormatBuilder.Part.values())))
+        adapter.setData(ArrayList(BackupNameFormatBuilder.Part.entries))
         recycler.setAdapter(adapter)
 
         val preview = view.findViewById<TextView>(R.id.tv_name_builder_sample)
 
         mViewModel.getSelection().asLiveData().observe(this) { selection -> getPositiveButton().setEnabled(selection.hasSelection()) }
         mViewModel.getFormat().observe(this) { format ->
-            preview.setText(if (format.getParts().isEmpty()) getString(R.string.name_format_builder_preview_empty) else getString(R.string.name_format_builder_preview, BackupNameFormat.format(format.build(), mViewModel.getOwnMeta())))
+            preview.text = if (format.getParts().isEmpty()) getString(R.string.name_format_builder_preview_empty) else getString(R.string.name_format_builder_preview, BackupNameFormat.format(format.build(), mViewModel.getOwnMeta()))
         }
     }
 
     private fun deliverFormatAndDismiss(format: String) {
         val listener = Utils.getParentAs(this, OnFormatBuiltListener::class.java)
-        if (listener != null)
-            listener.onFormatBuilt(getTag(), format)
+        listener?.onFormatBuilt(tag, format)
 
         dismiss()
     }

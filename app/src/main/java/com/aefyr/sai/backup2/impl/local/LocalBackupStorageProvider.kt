@@ -1,11 +1,10 @@
 package com.aefyr.sai.backup2.impl.local
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Handler
-import androidx.annotation.Nullable
-import androidx.documentfile.provider.DocumentFile
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -21,19 +20,17 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
 class LocalBackupStorageProvider private constructor(context: Context) : BackupStorageProvider, SharedPreferences.OnSharedPreferenceChangeListener {
-    private val mContext: Context
-    private val mPrefs: SharedPreferences
-    private val mStorage: LocalBackupStorage
+    private val mContext: Context = context.applicationContext
+    private val mPrefs: SharedPreferences =
+        context.getSharedPreferences(LocalBackupStoragePrefConstants.PREFS_NAME, Context.MODE_PRIVATE)
+    private val mStorage: LocalBackupStorage = LocalBackupStorage(this, mContext)
 
     private val mIsSetup = AtomicBoolean(false)
-    private val mIsSetupLiveData = MutableLiveData<Boolean>(false)
+    private val mIsSetupLiveData = MutableLiveData(false)
 
     private val mConfigChangeListeners: MutableMap<OnConfigChangeListener, OnConfigChangeListenerHandlerWrapper> = ConcurrentHashMap()
 
     init {
-        mContext = context.getApplicationContext()
-        mPrefs = context.getSharedPreferences(LocalBackupStoragePrefConstants.PREFS_NAME, Context.MODE_PRIVATE)
-        mStorage = LocalBackupStorage(this, mContext)
 
         mPrefs.registerOnSharedPreferenceChangeListener(this)
 
@@ -75,7 +72,6 @@ class LocalBackupStorageProvider private constructor(context: Context) : BackupS
         return mStorage
     }
 
-    @Nullable
     fun getBackupDirUri(): Uri? {
         val rawUri = mPrefs.getString(LocalBackupStoragePrefConstants.KEY_BACKUP_DIR_URI, null)
             ?: return null
@@ -145,9 +141,9 @@ class LocalBackupStorageProvider private constructor(context: Context) : BackupS
     }
 
     companion object {
-        @JvmField
-        val STORAGE_ID: String = BuildConfig.APPLICATION_ID + ".local_storage"
+        const val STORAGE_ID: String = BuildConfig.APPLICATION_ID + ".local_storage"
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: LocalBackupStorageProvider? = null
 
         @JvmStatic

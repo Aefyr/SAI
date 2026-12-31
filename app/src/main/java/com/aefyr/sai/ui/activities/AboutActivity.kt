@@ -21,7 +21,8 @@ class AboutActivity : ThemedActivity() {
 
         mLegalStuffProvider = DefaultLegalStuffProvider.getInstance(this)
 
-        findViewById<TextView>(R.id.tv_about_app).setText(String.format("%s %s", getString(R.string.app_name_full), BuildConfig.VERSION_NAME))
+        findViewById<TextView>(R.id.tv_about_app).text =
+            String.format("%s %s", getString(R.string.app_name_full), BuildConfig.VERSION_NAME)
         findViewById<View>(R.id.button_about_source).setOnClickListener { openLink(getString(R.string.about_source_link)) }
         findViewById<View>(R.id.button_about_donate).setOnClickListener { openLink(getString(R.string.about_donate_link)) }
         findViewById<View>(R.id.button_about_licenses).setOnClickListener { startActivity(Intent(this, LicensesActivity::class.java)) }
@@ -38,10 +39,10 @@ class AboutActivity : ThemedActivity() {
         }
 
         if (!mLegalStuffProvider.hasPrivacyPolicy()) {
-            findViewById<View>(R.id.button_about_privacy_policy).setVisibility(View.GONE)
+            findViewById<View>(R.id.button_about_privacy_policy).visibility = View.GONE
         }
         if (!mLegalStuffProvider.hasEula()) {
-            findViewById<View>(R.id.button_about_eula).setVisibility(View.GONE)
+            findViewById<View>(R.id.button_about_eula).visibility = View.GONE
         }
     }
 

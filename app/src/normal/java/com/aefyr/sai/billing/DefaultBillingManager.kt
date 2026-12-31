@@ -1,11 +1,13 @@
 package com.aefyr.sai.billing
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.drawable.Drawable
 import android.util.Log
 
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -19,7 +21,6 @@ import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.PendingPurchasesParams
-import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
@@ -28,7 +29,6 @@ import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight
 
 import java.util.Collections
-import java.util.Objects
 
 //TODO rewrite this
 class DefaultBillingManager private constructor(context: Context) : BillingManager, PurchasesUpdatedListener, BillingClientStateListener {
@@ -121,7 +121,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
     }
 
     override fun refresh() {
-        when (Objects.requireNonNull(getStatus().getValue())!!) {
+        when (getStatus().getValue()!!) {
             BillingManagerStatus.NOT_READY -> connectBillingService()
             BillingManagerStatus.OK -> {
                 loadPurchases()
@@ -194,7 +194,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
             if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED && !purchase.isAcknowledged()) {
                 acknowledgePurchase(purchase)
             } else {
-                val products = purchase.getProducts()
+                val products = purchase.getProductsList().map { it.getProductId() }
                 if (products.contains(SKU_DONATION)) {
                     containsDonationPurchase = true
                     if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
@@ -221,7 +221,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
 
         mBillingClient.acknowledgePurchase(acknowledgePurchaseParams) { billingResult ->
             if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
-                Log.d(TAG, String.format("Acknowledged %s", purchase.getProducts()))
+                Log.d(TAG, String.format("Acknowledged %s", purchase.getProductsList().map { it.getProductId() }))
                 loadPurchases()
                 return@acknowledgePurchase
             }
@@ -316,13 +316,13 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
         override fun getIcon(context: Context, donationStatus: DonationStatus): Drawable? {
             when (donationStatus) {
                 DonationStatus.NOT_AVAILABLE,
-                DonationStatus.UNKNOWN -> return context.getDrawable(R.drawable.ic_donation_status_unknown)
-                DonationStatus.PENDING -> return context.getDrawable(R.drawable.ic_donation_status_pending)
-                DonationStatus.DONATED -> return context.getDrawable(R.drawable.ic_donation_status_donated)
-                DonationStatus.NOT_DONATED -> return context.getDrawable(R.drawable.ic_donation_status_not_donated)
+                DonationStatus.UNKNOWN -> return AppCompatResources.getDrawable(context, R.drawable.ic_donation_status_unknown)
+                DonationStatus.PENDING -> return AppCompatResources.getDrawable(context, R.drawable.ic_donation_status_pending)
+                DonationStatus.DONATED -> return AppCompatResources.getDrawable(context, R.drawable.ic_donation_status_donated)
+                DonationStatus.NOT_DONATED -> return AppCompatResources.getDrawable(context, R.drawable.ic_donation_status_not_donated)
             }
 
-            return context.getDrawable(R.drawable.ic_donation_status_unknown)
+            return AppCompatResources.getDrawable(context, R.drawable.ic_donation_status_unknown)
         }
     }
 
@@ -331,6 +331,7 @@ class DefaultBillingManager private constructor(context: Context) : BillingManag
         private const val KEY_DONATION_STATUS = "donation_status"
         private const val SKU_DONATION = "cola"
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: DefaultBillingManager? = null
 
         @JvmStatic

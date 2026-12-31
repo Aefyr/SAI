@@ -51,7 +51,7 @@ class BackupNameFormatBuilder(parts: Collection<Part>?) {
         NAME, VERSION, CODE, PACKAGE, TIMESTAMP;
 
         fun getDisplayName(context: Context): String {
-            return context.getResources().getStringArray(R.array.name_format_parts)[ordinal]
+            return context.resources.getStringArray(R.array.name_format_parts)[ordinal]
         }
 
     }
@@ -62,7 +62,7 @@ class BackupNameFormatBuilder(parts: Collection<Part>?) {
         fun fromFormatString(formatString: String): BackupNameFormatBuilder {
             val parts = ArrayList<Part>()
 
-            for (part in Part.values()) {
+            for (part in Part.entries) {
                 if (formatString.contains(part.name))
                     parts.add(part)
             }

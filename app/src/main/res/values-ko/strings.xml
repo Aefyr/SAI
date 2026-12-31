@@ -26,7 +26,6 @@
     <string name="installer_app_installed">앱 설치됨</string>
     <string name="installer_open">열기</string>
     <string name="installer_app_installed_full">%s 설치 완료</string>
-    <string name="installer_no_root">루트 권한을 획득할 수 없어 루트 없이 설치를 진행합니다.</string>
     <string name="installer_error_generic">설치 실패</string>
     <string name="installer_error_aborted">설치가 사용자에 의해 취소되었습니다.</string>
     <string name="installer_error_blocked">설치가 %s에 의해 차단됨</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">루트리스 인스톨러 오류:\n\n %s</string>
     <string name="installer_error_root_no_root">루트 접근 권한을 획득할 수 없음</string>
     <string name="installer_error_shizuku_unavailable">Shizuku 서버에 접근할 수 없습니다. Shizuku 서버가 실행되어있는지, SAI가 이를 사용할 수 있는지 확인해주십시오.</string>
-    <string name="installer_error_while_extracting">ZIP 파일 %s 로부터 APK 파일을 추출하는데 실패했습니다.</string>
     <string name="installer_error_zip_contains_no_apks">ZIP에 apk 파일이 포함되어 있지 않습니다</string>
     <string name="installer_error_mixed_extensions">You must select either a single .zip/.apks file or multiple .apk files</string>
     <string name="installer_error_installer2_mixed_extensions_internal">하나 또는 여러개 .apk/.apks/.zip 파일을 선택해주세요. 서로 다른 확장자 파일들을 선택할 수는 없습니다.</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">You have to select either a single .zip/.apks file or multiple .apk files</string>
     <string name="installer_error_unknown_apk_size">Unable to get APK size from the archive, please enable \"Extract APKs from archives\" setting and try again</string>
     <string name="installer_select_theme">테마 선택</string>
     <string name="installer_device">기기</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">백업</string>
     <string name="backup_batch_backup">백업 묶음</string>
     <string name="backup_backup_export_in_progress_2">백업중: %d개의 작업이 남음.</string>
-    <string name="backup_backup_in_progress">%s 백업 중...</string>
+    <string name="backup_backup_in_progress">%s 백업 중…</string>
     <string name="backup_backup_success">성공적으로 %s을(를) 백업함</string>
     <string name="backup_backup_failed">%s 백업 실패</string>
     <string name="backup_batch_backup_completed">백업 묶음 완료</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">%d 앱 백업 실패</string>
     <string name="backup_batch_backup_result_cancelled">%d개의 앱을 백업하는 과정이 취소되었습니다.</string>
     <string name="backup_search_hint">앱 검색</string>
-    <string name="backup_search_splits_only">Split APK만</string>
-    <string name="backup_search_show_system_apps">시스템 앱 보기</string>
     <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in SAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nSAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently SAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nSAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of SAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
     <string name="backup_export_all_splits">모든 Split APK 백업하기</string>
     <string name="backup_export_all_splits_prompt">Do you want to backup all split APKs?</string>
     <string name="backup_export_selected_apps_prompt">정말로 %d개의 선택된 앱을 백업하시겠습니까?</string>
-    <string name="backup_preparing">앱 준비 중...</string>
+    <string name="backup_preparing">앱 준비 중…</string>
     <string name="backup_enqueue">백업</string>
     <string name="backup_dialog_title">Select split APK parts to backup</string>
     <string name="backup_load_splits_error">Split APK 부분을 얻을 수 없음</string>
-    <string name="backup_splits_loading">로딩 중...</string>
     <string name="backup_filter">필터</string>
     <string name="backup_filter_common_option_doesnt_matter">상관 없음</string>
     <string name="backup_filter_common_option_yes">Yes</string>
-    <string name="backup_filter_common_option_no">아니요</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">시스템 앱</string>
     <string name="backup_filter_sort">정렬</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">시스템 앱</string>
     <string name="backup_app_feature_install_date">설치됨: %s</string>
     <string name="backup_app_feature_update_date">업데이트됨: %s</string>
-    <string name="backup_selection_cleared_notice">앱 목록 업데이트에 따라 모든 선택이 해제되었습니다.</string>
     <string name="backup_reindex">백업 다시 색인하기</string>
-    <string name="backup_indexing">백업 색인 중 (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">로딩 중...</string>
+    <string name="backup_indexing">백업 색인 중 (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">로딩 중…</string>
     <string name="backup_app_details_error">앱이 삭제되었거나 앱의 정보를 불러오는데 실패했습니다.</string>
     <string name="backup_app_details_backup">Backup</string>
     <string name="backup_app_details_delete">삭제</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">로컬 저장소</string>
     <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with SAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to SAI 4.0 used to be Internal Storage &gt; SAI</string>
     <string name="backup_lbs_select_dir">디렉토리 선택</string>
-    <string name="backup_lbs_current_dir">Current backups directory: %s\n\nNote: SAI will only show backups from the currently selected directory.</string>
     <string name="backup_settings">백업 설정</string>
     <string name="backup_open_app_in_system_settings">시스템 설정에서 열기</string>
     <string name="backup_open_app_in_system_settings_error">Unable to open app in system settings</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">When selecting APKs\nCurrently: %s</string>
     <string name="settings_main_pick_dir">디렉토리 선택</string>
     <string name="settings_main_about">소개</string>
-    <string name="settings_main_use_root">루트 사용</string>
-    <string name="settings_main_use_root_summary">Try using rooted installer. If SAI is unable to acquire root access it will fallback to rootless installer</string>
     <string name="settings_main_use_root_error">루트 접근 권한을 획득할 수 없음</string>
     <string name="settings_main_sign_apks">APK 서명</string>
     <string name="settings_main_sign_apks_summary">설치 전에 APK 서명하기</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Use ZipFile API to read ZIP archives (including .apks files), solves compatibility issues with some archives. Not recommended to enable unless an installer error message asks you to because this adds otherwise unnecessary overhead</string>
     <string name="settings_main_use_brute_parser">APK 해석 폴백</string>
     <string name="settings_main_use_brute_parser_summary">In Pro mode, when SAI is unable to find meta information (such as icon and title) about an app in the source (such as a .apks file or a ZIP archive), it will copy the base APK to a temp file and parse it directly to obtain meta information about the app. SAI will not copy and parse APKs larger than 100MBs</string>
-    <string name="settings_main_reset_one_time_warnings">일회성 경고 초기화</string>
     <string name="settings_main_installer">인스톨러</string>
     <string name="settings_main_installer_summary">Installer to use for APKs installation.\nCurrently: %s</string>
     <string name="settings_main_installer_error_no_shizuku">Shizuku가 설치되어있지 않습니다. Google Play에서 설치 후 설정해주세요.</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">SAI 번역 돕기</string>
     <string name="about_privacy">개인정보 보호정책</string>
     <string name="about_eula">End User License Agreement</string>
+    <string name="backup_manage_app_back">뒤로</string>
+    <string name="backup_manage_app_more_options">추가 옵션</string>
 </resources>

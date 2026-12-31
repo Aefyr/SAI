@@ -23,7 +23,7 @@ abstract class AppDatabase : RoomDatabase() {
                 if (existing != null)
                     return existing
 
-                val created = Room.databaseBuilder(context.getApplicationContext(), AppDatabase::class.java, "room").build()
+                val created = Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "room").build()
                 sInstance = created
                 return created
             }

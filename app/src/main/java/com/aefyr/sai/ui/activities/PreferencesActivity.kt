@@ -18,10 +18,10 @@ class PreferencesActivity : ThemedActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferences)
 
-        mCoolbar = findViewById<Coolbar>(R.id.coolbar)
-        mCoolbar.setTitle(getIntent().getStringExtra(Intent.EXTRA_TITLE))
+        mCoolbar = findViewById(R.id.coolbar)
+        mCoolbar.setTitle(intent.getStringExtra(Intent.EXTRA_TITLE))
 
-        val fm = getSupportFragmentManager()
+        val fm = supportFragmentManager
         var mPreferencesFragment = fm.findFragmentByTag(TAG_PREFERENCES_FRAGMENT) as PreferenceFragmentCompat?
         if (mPreferencesFragment != null)
             return
@@ -33,7 +33,7 @@ class PreferencesActivity : ThemedActivity() {
     private fun createNewPrefsFragment(): PreferenceFragmentCompat {
         try {
             @Suppress("UNCHECKED_CAST")
-            val prefsFragmentClass = Class.forName(getIntent().getStringExtra(EXTRA_PREF_FRAGMENT_CLASS)) as Class<out PreferenceFragmentCompat>
+            val prefsFragmentClass = Class.forName(intent.getStringExtra(EXTRA_PREF_FRAGMENT_CLASS)!!) as Class<out PreferenceFragmentCompat>
             val zeroArgsConstructor: Constructor<*> = prefsFragmentClass.getConstructor()
             return zeroArgsConstructor.newInstance() as PreferenceFragmentCompat
         } catch (e: Exception) {
@@ -44,10 +44,9 @@ class PreferencesActivity : ThemedActivity() {
     companion object {
         private const val TAG_PREFERENCES_FRAGMENT = "preferences"
         private const val EXTRA_PREF_FRAGMENT_CLASS = BuildConfig.APPLICATION_ID + ".extra.PreferencesActivity.PREF_FRAGMENT_CLASS"
-        private const val EXTRA_TITLE = BuildConfig.APPLICATION_ID + ".extra.PreferencesActivity.TITLE"
 
         /**
-         * Open PreferencesActivity that will display [prefFragmentClass] fragment.
+         * Open PreferencesActivity that will display [prefsFragmentClass] fragment.
          * Passed fragment class must be as descendant of PreferenceFragmentCompat and have a zero arguments constructor
          *
          * @param c                  context

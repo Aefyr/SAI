@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.app.Dialog
 import android.net.Uri
 import android.os.Bundle
@@ -25,10 +26,11 @@ class DeleteBackupConfirmationDialog : DialogFragment() {
         super.onCreate(savedInstanceState)
 
         val args = requireArguments()
-        mBackupUri = args.getParcelable<Uri>(ARG_BACKUP_URI)
+        mBackupUri = BundleCompat.getParcelable(args, ARG_BACKUP_URI, Uri::class.java)
         mTimestamp = args.getLong(ARG_TIMESTAMP)
     }
 
+    @Suppress("unused", "UNUSED_PARAMETER")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return AlertDialog.Builder(requireContext())
                 .setMessage(getString(R.string.backup_delete_backup_prompt, mBackupTimeSdf.format(Date(mTimestamp))))
@@ -43,7 +45,7 @@ class DeleteBackupConfirmationDialog : DialogFragment() {
         private const val ARG_TIMESTAMP = "timestamp"
 
         @JvmStatic
-        fun newInstance(storageId: String?, backupUri: Uri?, timestamp: Long): DeleteBackupConfirmationDialog {
+        fun newInstance(backupUri: Uri?, timestamp: Long): DeleteBackupConfirmationDialog {
 
             val args = Bundle()
             args.putParcelable(ARG_BACKUP_URI, backupUri)

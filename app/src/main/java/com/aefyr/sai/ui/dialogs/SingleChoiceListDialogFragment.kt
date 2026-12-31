@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.os.Bundle
 import android.os.Parcel
 import android.os.Parcelable
@@ -10,8 +11,6 @@ import android.view.ViewGroup
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.annotation.ArrayRes
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aefyr.sai.R
@@ -29,15 +28,12 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
-        mParams = Objects.requireNonNull<DialogParams>(args.getParcelable<DialogParams>(ARG_PARAMS), "params must not be null")
-        mParams.tag = getTag()
+        mParams = Objects.requireNonNull<DialogParams>(BundleCompat.getParcelable(args, ARG_PARAMS, DialogParams::class.java), "params must not be null")
+        mParams.tag = tag
     }
 
-    @Nullable
     override fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val recyclerView = RecyclerView(requireContext())
         recyclerView.setOverScrollMode(RecyclerView.OVER_SCROLL_NEVER)
@@ -48,7 +44,7 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
         super.onContentViewCreated(view, savedInstanceState)
 
         setTitle(mParams.title)
-        getPositiveButton().setVisibility(View.GONE)
+        getPositiveButton().visibility = View.GONE
         getNegativeButton().setOnClickListener { dismiss() }
 
         val recyclerView = view as RecyclerView
@@ -61,14 +57,12 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
 
     protected open fun deliverSelectionResult(tag: String?, selectedItemIndex: Int) {
         try {
-            val listener: OnItemSelectedListener?
-            if (getParentFragment() != null)
-                listener = getParentFragment() as OnItemSelectedListener
+            val listener: OnItemSelectedListener = if (parentFragment != null)
+                parentFragment as OnItemSelectedListener
             else
-                listener = getActivity() as OnItemSelectedListener
+                activity as OnItemSelectedListener
 
-            if (listener != null)
-                listener.onItemSelected(tag!!, selectedItemIndex)
+            listener.onItemSelected(tag!!, selectedItemIndex)
 
             dismiss()
         } catch (e: Exception) {
@@ -80,9 +74,8 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
 
         private val mInflater: LayoutInflater = LayoutInflater.from(requireContext())
 
-        private val mItems: Array<String> = getResources().getStringArray(mParams.itemsArrayRes)
+        private val mItems: Array<String> = resources.getStringArray(mParams.itemsArrayRes)
 
-        @NonNull
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val v = mInflater.inflate(R.layout.item_single_choice_dialog, parent, false)
             v.requestFocus()
@@ -104,7 +97,7 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
 
             init {
                 itemView.setOnClickListener { v ->
-                    val adapterPosition = getAdapterPosition()
+                    val adapterPosition = bindingAdapterPosition
                     if (adapterPosition == RecyclerView.NO_POSITION)
                         return@setOnClickListener
 
@@ -112,14 +105,14 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
                 }
             }
 
-            internal fun bindTo(item: String, checkingEnabled: Boolean, checked: Boolean) {
-                mText.setText(item)
+            fun bindTo(item: String, checkingEnabled: Boolean, checked: Boolean) {
+                mText.text = item
 
                 if (checkingEnabled) {
-                    mRadioButton.setVisibility(View.VISIBLE)
+                    mRadioButton.visibility = View.VISIBLE
                     mRadioButton.setChecked(checked)
                 } else {
-                    mRadioButton.setVisibility(View.GONE)
+                    mRadioButton.visibility = View.GONE
                 }
             }
         }
@@ -149,10 +142,6 @@ open class SingleChoiceListDialogFragment : BaseBottomSheetDialogFragment() {
             title = TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(inParcel)
             itemsArrayRes = inParcel.readInt()
             checkedItem = inParcel.readInt()
-        }
-
-        protected fun setTag(tag: String?) {
-            this.tag = tag
         }
 
         override fun describeContents(): Int {

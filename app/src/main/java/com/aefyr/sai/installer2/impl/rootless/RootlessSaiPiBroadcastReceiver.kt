@@ -1,5 +1,6 @@
 package com.aefyr.sai.installer2.impl.rootless
 
+import androidx.core.content.IntentCompat
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,7 +13,7 @@ import com.aefyr.sai.utils.Utils
 import java.util.HashSet
 
 class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
-    private val mContext: Context = c.getApplicationContext()
+    private val mContext: Context = c.applicationContext
 
     private val mObservers: HashSet<EventObserver> = HashSet()
 
@@ -20,17 +21,12 @@ class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
         mObservers.add(observer)
     }
 
-    fun removeEventObserver(observer: EventObserver) {
-        mObservers.remove(observer)
-    }
-
     override fun onReceive(context: Context, intent: Intent) {
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -999)
         when (status) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 Log.d(TAG, "Requesting user confirmation for installation")
-                dispatchOnConfirmationPending(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME))
-                val confirmationIntent = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                val confirmationIntent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java)
 
                 ConfirmationIntentWrapperActivity2.start(context, intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), confirmationIntent)
             }
@@ -40,14 +36,9 @@ class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
             }
             else -> {
                 Log.d(TAG, "Installation failed")
-                dispatchOnInstallationFailed(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), parseError(intent), getRawError(intent), null)
+                dispatchOnInstallationFailed(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), parseError(intent), getRawError(intent))
             }
         }
-    }
-
-    private fun dispatchOnConfirmationPending(sessionId: Int, packageName: String?) {
-        for (observer in mObservers)
-            observer.onConfirmationPending(sessionId, packageName)
     }
 
     private fun dispatchOnInstallationSucceeded(sessionId: Int, packageName: String?) {
@@ -55,9 +46,9 @@ class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
             observer.onInstallationSucceeded(sessionId, packageName)
     }
 
-    private fun dispatchOnInstallationFailed(sessionId: Int, shortError: String, fullError: String?, exception: Exception?) {
+    private fun dispatchOnInstallationFailed(sessionId: Int, shortError: String, fullError: String?) {
         for (observer in mObservers)
-            observer.onInstallationFailed(sessionId, shortError, fullError, exception)
+            observer.onInstallationFailed(sessionId, shortError, fullError)
     }
 
     private fun getRawError(intent: Intent): String? {
@@ -110,7 +101,7 @@ class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
     }
 
     fun getAndroidPmError(legacyErrorCode: Int, error: String?): AndroidPackageInstallerError {
-        for (androidPackageInstallerError in AndroidPackageInstallerError.values()) {
+        for (androidPackageInstallerError in AndroidPackageInstallerError.entries) {
             if (androidPackageInstallerError.getLegacyErrorCode() == legacyErrorCode || (error != null && error.startsWith(androidPackageInstallerError.getError())))
                 return androidPackageInstallerError
         }
@@ -118,13 +109,10 @@ class RootlessSaiPiBroadcastReceiver(c: Context) : BroadcastReceiver() {
     }
 
     interface EventObserver {
-        fun onConfirmationPending(sessionId: Int, packageName: String?) {
-        }
-
         fun onInstallationSucceeded(sessionId: Int, packageName: String?) {
         }
 
-        fun onInstallationFailed(sessionId: Int, shortError: String, fullError: String?, exception: Exception?) {
+        fun onInstallationFailed(sessionId: Int, shortError: String, fullError: String?) {
         }
     }
 

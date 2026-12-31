@@ -2,8 +2,6 @@ package com.aefyr.sai.installer2.base.model
 
 import android.content.Context
 import android.util.Log
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import com.aefyr.sai.model.common.PackageMeta
 import com.aefyr.sai.utils.Stopwatch
 
@@ -27,12 +25,10 @@ class SaiPiSessionState private constructor(
         return mStatus
     }
 
-    @Nullable
     fun packageName(): String? {
         return mPackageName
     }
 
-    @Nullable
     fun appTempName(): String? {
         if (mAppTempName != null)
             return mAppTempName
@@ -43,7 +39,6 @@ class SaiPiSessionState private constructor(
         return null
     }
 
-    @Nullable
     fun packageMeta(): PackageMeta? {
         return mPackageMeta
     }
@@ -51,7 +46,6 @@ class SaiPiSessionState private constructor(
     /**
      * @return user-readable error description
      */
-    @Nullable
     fun shortError(): String? {
         return mShortError
     }
@@ -59,7 +53,6 @@ class SaiPiSessionState private constructor(
     /**
      * @return full error info for debugging and stuff. May be same as [shortError] if there's no better info
      */
-    @Nullable
     fun fullError(): String? {
         return mFullError
     }
@@ -68,31 +61,22 @@ class SaiPiSessionState private constructor(
         return mLastUpdate
     }
 
-    fun newBuilder(): Builder {
-        return Builder(mSessionId, mStatus)
-            .packageName(packageName())
-            .appTempName(appTempName())
-            .packageMeta(packageMeta())
-            .error(shortError(), fullError())
-    }
-
     override fun hashCode(): Int {
         return sessionId().hashCode()
     }
 
-    override fun equals(obj: Any?): Boolean {
-        return obj is SaiPiSessionState && obj.sessionId() == sessionId()
+    override fun equals(other: Any?): Boolean {
+        return other is SaiPiSessionState && other.sessionId() == sessionId()
     }
 
-    @NonNull
     override fun toString(): String {
         val sb = StringBuilder()
         sb.append(String.format("SaiPiSessionState: sessionId=%s, status=%s", sessionId(), status()))
         return sb.toString()
     }
 
-    override fun compareTo(o: SaiPiSessionState): Int {
-        return java.lang.Long.compare(o.lastUpdate(), lastUpdate())
+    override fun compareTo(other: SaiPiSessionState): Int {
+        return other.lastUpdate().compareTo(lastUpdate())
     }
 
     class Builder(sessionId: String, status: SaiPiSessionStatus) {
@@ -109,9 +93,7 @@ class SaiPiSessionState private constructor(
         }
 
         fun resolvePackageMeta(c: Context): Builder {
-            val packageName = mState.mPackageName
-            if (packageName == null)
-                return this
+            val packageName = mState.mPackageName ?: return this
 
             val sw = Stopwatch()
             mState.mPackageMeta = PackageMeta.forPackage(c, packageName)

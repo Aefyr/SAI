@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 
-import androidx.annotation.Nullable
 
 import com.aefyr.sai.installerx.resolver.appmeta.AppMeta
 import com.aefyr.sai.installerx.resolver.appmeta.AppMetaExtractor
@@ -20,9 +19,8 @@ import java.nio.charset.StandardCharsets
 
 class ApkmAppMetaExtractor(context: Context) : AppMetaExtractor {
 
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
 
-    @Nullable
     override fun extract(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta? {
         try {
             var seenMetaFile = false
@@ -41,9 +39,9 @@ class ApkmAppMetaExtractor(context: Context) : AppMetaExtractor {
                     }
 
                 } else if (entry.getLocalPath() == ICON_FILE) {
-                    val iconFile = Utils.createTempFileInCache(mContext, "ApkmAppMetaExtractor", "png")
-                    if (iconFile == null)
-                        continue
+                    val iconFile =
+                        Utils.createTempFileInCache(mContext, "ApkmAppMetaExtractor", "png")
+                            ?: continue
 
                     try {
                         apkSourceFile.openEntryInputStream(entry).use { input ->

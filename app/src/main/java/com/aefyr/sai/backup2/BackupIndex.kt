@@ -1,21 +1,17 @@
 package com.aefyr.sai.backup2
 
 import android.net.Uri
-import androidx.annotation.Nullable
 import androidx.lifecycle.LiveData
 import java.io.InputStream
 
 interface BackupIndex {
 
-    @Nullable
     fun getBackupMetaForUri(uri: Uri): Backup?
 
-    @Nullable
     fun getLatestBackupForPackage(pkg: String): Backup?
 
     fun addEntry(backup: Backup, iconProvider: BackupIconProvider)
 
-    @Nullable
     fun deleteEntryByUri(uri: Uri): Backup?
 
     fun getAllPackages(): List<String>

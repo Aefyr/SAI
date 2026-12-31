@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.dialogs
 
+import androidx.core.os.BundleCompat
 import android.app.Dialog
 import android.net.Uri
 import android.os.Bundle
@@ -26,7 +27,7 @@ class RestoreBackupDialogFragment : DialogFragment() {
         super.onCreate(savedInstanceState)
 
         val args = requireArguments()
-        mBackupUri = args.getParcelable<Uri>(ARG_BACKUP_URI)
+        mBackupUri = BundleCompat.getParcelable(args, ARG_BACKUP_URI, Uri::class.java)
         mTimestamp = args.getLong(ARG_TIMESTAMP)
     }
 

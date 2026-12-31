@@ -14,7 +14,7 @@ open class ThemedActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         mAppliedTheme = Theme.apply(this)
         Theme.observe(this, this) { theme ->
-            if (!theme.equals(mAppliedTheme))
+            if (theme != mAppliedTheme)
                 recreate()
         }
         super.onCreate(savedInstanceState)

@@ -8,6 +8,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
 
+@SuppressLint("NotifyDataSetChanged")
 abstract class SelectableAdapter<Key, ViewHolder : RecyclerView.ViewHolder>(
     selection: Selection<Key>,
     lifecycleOwner: LifecycleOwner
@@ -20,7 +21,7 @@ abstract class SelectableAdapter<Key, ViewHolder : RecyclerView.ViewHolder>(
 
     private val mSelectionObserver: Selection.Observer<Key> = object : Selection.Observer<Key> {
         override fun onKeySelectionChanged(selection: Selection<Key>, key: Key, selected: Boolean) {
-            val position = mKeyToPosition.get(key)
+            val position = mKeyToPosition[key]
             if (position != null)
                 notifyItemChanged(position)
         }
@@ -33,7 +34,7 @@ abstract class SelectableAdapter<Key, ViewHolder : RecyclerView.ViewHolder>(
         override fun onMultipleKeysSelectionChanged(selection: Selection<Key>, keys: Collection<Key>, selected: Boolean) {
             val positionsToUpdate: MutableSet<Int> = HashSet()
             for (key in keys) {
-                val position = mKeyToPosition.get(key)
+                val position = mKeyToPosition[key]
                 if (position != null)
                     positionsToUpdate.add(position)
             }
@@ -108,13 +109,13 @@ abstract class SelectableAdapter<Key, ViewHolder : RecyclerView.ViewHolder>(
     @CallSuper
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val key = getKeyForPosition(position)
-        mKeyToPosition.put(key, position)
-        mPositionToKey.put(position, key)
+        mKeyToPosition[key] = position
+        mPositionToKey[position] = key
     }
 
     @CallSuper
     override fun onViewRecycled(holder: ViewHolder) {
-        val adapterPosition = holder.getAdapterPosition()
+        val adapterPosition = holder.bindingAdapterPosition
         if (adapterPosition == RecyclerView.NO_POSITION)
             return
 

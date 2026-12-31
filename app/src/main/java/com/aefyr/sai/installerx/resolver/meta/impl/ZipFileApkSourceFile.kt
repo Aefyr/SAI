@@ -30,7 +30,7 @@ class ZipFileApkSourceFile(zipFile: File, originalFileName: String) : ApkSourceF
 
         while (zipEntries.hasMoreElements()) {
             val zipEntry = zipEntries.nextElement()
-            entries.add(InternalEntry(zipEntry, Utils.getFileNameFromZipEntry(zipEntry), zipEntry.getName(), zipEntry.getSize()))
+            entries.add(InternalEntry(zipEntry, Utils.getFileNameFromZipEntry(zipEntry), zipEntry.name, zipEntry.size))
         }
 
         return entries

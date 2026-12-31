@@ -1,5 +1,6 @@
 package com.aefyr.sai.adapters
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -10,12 +11,12 @@ import com.aefyr.sai.billing.DonationStatus
 import com.aefyr.sai.utils.Theme
 import com.aefyr.sai.view.ThemeView
 
+@SuppressLint("NotifyDataSetChanged")
 class ThemeAdapter(c: Context) : RecyclerView.Adapter<ThemeAdapter.ViewHolder>() {
 
     private var mThemes: List<Theme.ThemeDescriptor>? = null
     private var mDonationStatus: DonationStatus? = null
 
-    private var mContext: Context = c
     private var mInflater: LayoutInflater = LayoutInflater.from(c)
 
     private var mListener: OnThemeInteractionListener? = null
@@ -62,7 +63,7 @@ class ThemeAdapter(c: Context) : RecyclerView.Adapter<ThemeAdapter.ViewHolder>()
             itemView.requestFocus()
 
             mThemeView.setOnClickListener { v ->
-                val adapterPosition = getAdapterPosition()
+                val adapterPosition = bindingAdapterPosition
                 if (adapterPosition == RecyclerView.NO_POSITION)
                     return@setOnClickListener
 

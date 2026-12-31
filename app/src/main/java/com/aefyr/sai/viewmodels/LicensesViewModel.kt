@@ -9,7 +9,6 @@ import androidx.lifecycle.MutableLiveData
 import com.aefyr.sai.BuildConfig
 import com.aefyr.sai.model.licenses.License
 import com.aefyr.sai.utils.IOUtils
-import java.io.IOException
 import java.nio.charset.StandardCharsets
 import java.util.Collections
 
@@ -19,8 +18,8 @@ class LicensesViewModel(application: Application) : AndroidViewModel(application
     private val mAreLicensesLoading: MutableLiveData<Boolean> = MutableLiveData()
 
     init {
-        mLicenses.setValue(Collections.emptyList())
-        mAreLicensesLoading.setValue(false)
+        mLicenses.value = Collections.emptyList()
+        mAreLicensesLoading.value = false
 
         loadLicences()
     }
@@ -29,25 +28,26 @@ class LicensesViewModel(application: Application) : AndroidViewModel(application
         return mLicenses
     }
 
-    fun getAreLicensesLoading(): LiveData<Boolean> {
-        return mAreLicensesLoading
-    }
-
     private fun loadLicences() {
         if (mAreLicensesLoading.getValue()!!)
             return
 
-        mAreLicensesLoading.setValue(true)
+        mAreLicensesLoading.value = true
 
         Thread {
             try {
-                val assetManager = getApplication<Application>().getAssets()
+                val assetManager = getApplication<Application>().assets
                 val licenses = ArrayList<License>()
 
                 addLicensesForFlavor(assetManager, licenses, "common")
                 addLicensesForFlavor(assetManager, licenses, BuildConfig.FLAVOR)
 
-                Collections.sort(licenses) { license1, license2 -> license1.subject.compareTo(license2.subject, ignoreCase = true) }
+                licenses.sortWith { license1, license2 ->
+                    license1.subject.compareTo(
+                        license2.subject,
+                        ignoreCase = true
+                    )
+                }
 
                 mLicenses.postValue(licenses)
                 mAreLicensesLoading.postValue(false)
@@ -62,10 +62,10 @@ class LicensesViewModel(application: Application) : AndroidViewModel(application
         val licensesDir = "licenses/$flavor"
 
         val rawLicenses = assetManager.list(licensesDir)
-        if (rawLicenses == null || rawLicenses.isEmpty())
+        if (rawLicenses.isNullOrEmpty())
             return
 
         for (rawLicense in rawLicenses)
-            licenses.add(License(rawLicense, IOUtils.readStream(assetManager.open(licensesDir + "/" + rawLicense), StandardCharsets.UTF_8)))
+            licenses.add(License(rawLicense, IOUtils.readStream(assetManager.open("$licensesDir/$rawLicense"), StandardCharsets.UTF_8)))
     }
 }

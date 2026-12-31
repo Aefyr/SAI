@@ -24,7 +24,6 @@ import com.aefyr.sai.backup2.BackupStorageProvider
 import com.aefyr.sai.backup2.impl.DefaultBackupManager
 import com.aefyr.sai.model.backup.BackupPackagesFilterConfig
 import com.aefyr.sai.utils.Stopwatch
-import java.util.Collections
 import java.util.Locale
 
 //TODO applier should have setConfig or something
@@ -34,7 +33,8 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
         private const val TAG = "BackupVM"
     }
 
-    private val mFilterPrefs: SharedPreferences
+    private val mFilterPrefs: SharedPreferences =
+        application.getSharedPreferences("backup_filter", Context.MODE_PRIVATE)
 
     private val mBackupManager: BackupManager
     private val mBackupRepoPackagesObserver: Observer<List<BackupApp>>
@@ -53,27 +53,26 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
 
     private val mLiveFilterApplier: LiveFilterApplier<BackupApp> = LiveFilterApplier()
     private val mLiveFilterObserver: Observer<List<BackupApp>> = Observer { apps ->
-        mPackagesLiveData.setValue(apps)
+        mPackagesLiveData.value = apps
 
         if (mSelection.hasSelection())
             reviseSelection(apps)
     }
 
     init {
-        mFilterPrefs = application.getSharedPreferences("backup_filter", Context.MODE_PRIVATE)
 
         val filterConfig = BackupPackagesFilterConfig(mFilterPrefs)
-        mBackupFilterConfig.setValue(filterConfig)
+        mBackupFilterConfig.value = filterConfig
         mComplexFilterConfig = filterConfig.toComplexFilterConfig(application)
 
-        mPackagesLiveData.setValue(ArrayList())
+        mPackagesLiveData.value = ArrayList()
 
         mBackupManager = DefaultBackupManager.getInstance(getApplication())
         mBackupRepoPackagesObserver = Observer { search(mCurrentSearchQuery) }
         mBackupManager.getApps().observeForever(mBackupRepoPackagesObserver)
 
         mLiveFilterApplier.asLiveData().observeForever(mLiveFilterObserver)
-        mBackupFilterConfig.setValue(BackupPackagesFilterConfig(mComplexFilterConfig))
+        mBackupFilterConfig.value = BackupPackagesFilterConfig(mComplexFilterConfig)
     }
 
     fun applyFilterConfig(config: ComplexFilterConfig) {
@@ -81,7 +80,7 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
 
         val newFilterConfig = BackupPackagesFilterConfig(config)
         newFilterConfig.saveToPrefs(mFilterPrefs)
-        mBackupFilterConfig.setValue(newFilterConfig)
+        mBackupFilterConfig.value = newFilterConfig
 
         search(mCurrentSearchQuery)
     }
@@ -108,9 +107,7 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun selectAllApps() {
-        val packages = getPackages().getValue()
-        if (packages == null)
-            return
+        val packages = getPackages().getValue() ?: return
 
         val keys = ArrayList<String>(packages.size)
         for (pkg in packages) {
@@ -161,7 +158,6 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     override fun onCleared() {
-        super.onCleared()
         mBackupManager.getApps().removeObserver(mBackupRepoPackagesObserver)
         mLiveFilterApplier.asLiveData().removeObserver(mLiveFilterObserver)
     }
@@ -173,7 +169,7 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
         override fun filterSimple(app: BackupApp): Boolean {
             val query = mQuery.lowercase(Locale.getDefault())
 
-            if (query.length == 0)
+            if (query.isEmpty())
                 return false
 
             //Check if app label matches
@@ -214,11 +210,24 @@ class BackupViewModel(application: Application) : AndroidViewModel(application) 
                     val selectedOption = config.getSelectedOption()
                     when (selectedOption.id()) {
                         BackupPackagesFilterConfig.SORT_NAME ->
-                            Collections.sort(list) { o1, o2 -> (if (selectedOption.ascending()) 1 else -1) * o1.packageMeta().label!!.compareTo(o2.packageMeta().label!!, ignoreCase = true) }
+                            list.sortWith { o1, o2 ->
+                                (if (selectedOption.ascending()) 1 else -1) * o1.packageMeta().label!!.compareTo(
+                                    o2.packageMeta().label!!,
+                                    ignoreCase = true
+                                )
+                            }
                         BackupPackagesFilterConfig.SORT_INSTALL ->
-                            Collections.sort(list) { o1, o2 -> (if (selectedOption.ascending()) 1 else -1) * java.lang.Long.compare(o1.packageMeta().installTime, o2.packageMeta().installTime) }
+                            list.sortWith { o1, o2 ->
+                                (if (selectedOption.ascending()) 1 else -1) * o1.packageMeta().installTime.compareTo(
+                                    o2.packageMeta().installTime
+                                )
+                            }
                         BackupPackagesFilterConfig.SORT_UPDATE ->
-                            Collections.sort(list) { o1, o2 -> (if (selectedOption.ascending()) 1 else -1) * java.lang.Long.compare(o1.packageMeta().updateTime, o2.packageMeta().updateTime) }
+                            list.sortWith { o1, o2 ->
+                                (if (selectedOption.ascending()) 1 else -1) * o1.packageMeta().updateTime.compareTo(
+                                    o2.packageMeta().updateTime
+                                )
+                            }
                     }
 
                     return list

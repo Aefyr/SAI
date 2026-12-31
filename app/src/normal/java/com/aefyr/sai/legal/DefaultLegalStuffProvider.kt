@@ -1,5 +1,7 @@
 package com.aefyr.sai.legal
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 
 class DefaultLegalStuffProvider private constructor(context: Context) : LegalStuffProvider {
@@ -30,6 +32,7 @@ class DefaultLegalStuffProvider private constructor(context: Context) : LegalStu
 
     companion object {
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: DefaultLegalStuffProvider? = null
 
         @JvmStatic

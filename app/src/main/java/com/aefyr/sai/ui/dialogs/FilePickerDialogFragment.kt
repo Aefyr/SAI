@@ -4,7 +4,6 @@ import android.app.Dialog
 import android.content.Context
 import android.os.Bundle
 
-import androidx.annotation.NonNull
 import androidx.fragment.app.DialogFragment
 
 import com.aefyr.sai.utils.Theme
@@ -28,26 +27,23 @@ class FilePickerDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            return
+        val args = arguments ?: return
 
         mTag = args.getString(ARG_TAG)
         mTitle = args.getString(ARG_TITLE)
 
         mDialogProperties.selection_mode = args.getInt(ARG_SELECTION_MODE, mDialogProperties.selection_mode)
         mDialogProperties.selection_type = args.getInt(ARG_SELECTION_TYPE, mDialogProperties.selection_type)
-        mDialogProperties.root = File(args.getString(ARG_ROOT_FOLDER, mDialogProperties.root.getAbsolutePath()))
-        mDialogProperties.offset = File(args.getString(ARG_STARTING_FOLDER, mDialogProperties.offset.getAbsolutePath()))
-        mDialogProperties.error_dir = File(args.getString(ARG_ERROR_FOLDER, mDialogProperties.error_dir.getAbsolutePath()))
+        mDialogProperties.root = File(args.getString(ARG_ROOT_FOLDER, mDialogProperties.root.absolutePath))
+        mDialogProperties.offset = File(args.getString(ARG_STARTING_FOLDER, mDialogProperties.offset.absolutePath))
+        mDialogProperties.error_dir = File(args.getString(ARG_ERROR_FOLDER, mDialogProperties.error_dir.absolutePath))
         mDialogProperties.extensions = args.getStringArray(ARG_EXTENSIONS)
         mDialogProperties.sortBy = args.getInt(ARG_SORT_BY, mDialogProperties.sortBy)
         mDialogProperties.sortOrder = args.getInt(ARG_SORT_ORDER, mDialogProperties.sortOrder)
     }
 
-    @NonNull
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val dialog = FilePickerDialog(getContext(), mDialogProperties, Theme.getInstance(requireContext()).getCurrentTheme().getTheme())
+        val dialog = FilePickerDialog(context, mDialogProperties, Theme.getInstance(requireContext()).getCurrentTheme().getTheme())
         dialog.setDialogSelectionListener { files ->
             val listener = mListener ?: return@setDialogSelectionListener
 
@@ -64,11 +60,11 @@ class FilePickerDialogFragment : DialogFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        try {
-            if (getParentFragment() != null)
-                mListener = getParentFragment() as OnFilesSelectedListener
+        mListener = try {
+            if (parentFragment != null)
+                parentFragment as OnFilesSelectedListener
             else
-                mListener = getActivity() as OnFilesSelectedListener
+                activity as OnFilesSelectedListener
         } catch (e: Exception) {
             throw IllegalStateException("Activity/Fragment that uses FilePickerDialogFragment must implement FilePickerDialogFragment.OnFilesSelectedListener")
         }
@@ -100,9 +96,9 @@ class FilePickerDialogFragment : DialogFragment() {
             args.putString(ARG_TITLE, title)
             args.putInt(ARG_SELECTION_MODE, properties.selection_mode)
             args.putInt(ARG_SELECTION_TYPE, properties.selection_type)
-            args.putString(ARG_ROOT_FOLDER, properties.root.getAbsolutePath())
-            args.putString(ARG_STARTING_FOLDER, properties.offset.getAbsolutePath())
-            args.putString(ARG_ERROR_FOLDER, properties.error_dir.getAbsolutePath())
+            args.putString(ARG_ROOT_FOLDER, properties.root.absolutePath)
+            args.putString(ARG_STARTING_FOLDER, properties.offset.absolutePath)
+            args.putString(ARG_ERROR_FOLDER, properties.error_dir.absolutePath)
             args.putStringArray(ARG_EXTENSIONS, properties.extensions)
             args.putInt(ARG_SORT_BY, properties.sortBy)
             args.putInt(ARG_SORT_ORDER, properties.sortOrder)

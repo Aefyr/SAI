@@ -20,9 +20,7 @@ class OneTimeWarningDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val args = getArguments()
-        if (args == null)
-            throw IllegalStateException("Arguments mustn't be null")
+        val args = arguments ?: throw IllegalStateException("Arguments mustn't be null")
 
         mTitle = args.getCharSequence(ARG_TITLE, "title")
         mMessage = args.getCharSequence(ARG_MESSAGE, "message")

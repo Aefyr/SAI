@@ -8,7 +8,6 @@ class PreferencesValues {
         const val INSTALLER_ROOTED = 1
         const val INSTALLER_SHIZUKU = 2
 
-        const val BACKUP_FILE_NAME_FORMAT_DEFAULT = "NAME_PACKAGE_VERSION"
     }
 
 }

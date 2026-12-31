@@ -1,6 +1,5 @@
 package com.aefyr.sai.backup2.backuptask.executor
 
-import android.content.Context
 import android.os.Handler
 import android.os.HandlerThread
 
@@ -15,12 +14,10 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 class BatchBackupTaskExecutor(
-    context: Context,
     config: BatchBackupTaskConfig,
     singleBackupTaskExecutorFactory: SingleBackupTaskExecutorFactory
 ) : CancellableBackupTaskExecutor {
 
-    private val mContext: Context = context.getApplicationContext()
     private val mConfig: BatchBackupTaskConfig = config
     private val mSingleBackupTaskExecutorFactory: SingleBackupTaskExecutorFactory = singleBackupTaskExecutorFactory
 
@@ -57,7 +54,6 @@ class BatchBackupTaskExecutor(
         mWorkerHandlerThread.start()
         mWorkerHandler = Handler(mWorkerHandlerThread.getLooper())
 
-        notifyStarted()
         mWorkerHandler.post(this::nextTask)
     }
 
@@ -88,9 +84,6 @@ class BatchBackupTaskExecutor(
                 notifyAppBackupStarted(config)
             }
 
-            override fun onProgressChanged(current: Long, goal: Long) {
-            }
-
             override fun onCancelled() {
                 nextTask()
             }
@@ -113,12 +106,6 @@ class BatchBackupTaskExecutor(
         mWorkerHandlerThread.quitSafely()
     }
 
-    private fun notifyStarted() {
-        val listener = mListener
-        if (listener != null)
-            mListenerHandler?.post { listener.onStart() }
-    }
-
     private fun notifyAppBackupStarted(config: SingleBackupTaskConfig) {
         val listener = mListener
         if (listener != null)
@@ -137,7 +124,7 @@ class BatchBackupTaskExecutor(
             mListenerHandler?.post { listener.onAppBackupFailed(config, e) }
     }
 
-    protected fun notifyCancelled(cancelledBackups: List<SingleBackupTaskConfig>) {
+    private fun notifyCancelled(cancelledBackups: List<SingleBackupTaskConfig>) {
         val listener = mListener
         if (listener != null)
             mListenerHandler?.post { listener.onCancelled(cancelledBackups) }
@@ -149,15 +136,7 @@ class BatchBackupTaskExecutor(
             mListenerHandler?.post { listener.onSuccess() }
     }
 
-    protected fun notifyFailed(e: Exception, remainingBackups: List<SingleBackupTaskConfig>) {
-        val listener = mListener
-        if (listener != null)
-            mListenerHandler?.post { listener.onError(e, remainingBackups) }
-    }
-
     interface Listener {
-
-        fun onStart()
 
         fun onAppBackupStarted(config: SingleBackupTaskConfig)
 

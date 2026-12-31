@@ -33,7 +33,7 @@ abstract class SimpleAsyncTask<Argument, Result>(private val mArgument: Argument
             throw IllegalStateException("Unable to execute a task that is already ongoing")
 
         mIsOngoing.set(true)
-        sExecutor.submit(Runnable {
+        sExecutor.submit {
             try {
                 val result = doWork(mArgument)
                 sHandler.post {
@@ -56,7 +56,7 @@ abstract class SimpleAsyncTask<Argument, Result>(private val mArgument: Argument
                     mIsOngoing.set(false)
                 }
             }
-        })
+        }
 
         return this as T
     }

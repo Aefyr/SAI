@@ -19,7 +19,7 @@ class DonateActivity : ThemedActivity() {
         mBillingManager = DefaultBillingManager.getInstance(this)
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
+            supportFragmentManager.beginTransaction()
                 .add(R.id.fragment_container_donate, DonateFragment())
                 .commitNow()
         }

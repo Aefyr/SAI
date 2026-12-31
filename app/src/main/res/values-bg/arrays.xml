@@ -21,11 +21,6 @@
         <item>ТБ</item>
         <item>ПБ</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>ИМЕ_ПАКЕТ_ВЕРСИЯ.apks</item>
-        <item>ИМЕ.apks</item>
-        <item>ИМЕ_ВЕРСИЯ.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Избор на системата</item>
         <item>Само вътрешна памет</item>

@@ -32,7 +32,7 @@ class DefaultUriMessResolver(context: Context, metaResolver: SplitApkSourceMetaR
             val fileName = uriHost.getFileNameFromUri(uri)
             val extension = Utils.getExtension(fileName)
             if (extension == null) {
-                Log.w(TAG, "Unable to get extension for uri " + uri)
+                Log.w(TAG, "Unable to get extension for uri $uri")
                 continue
             }
 
@@ -61,7 +61,7 @@ class DefaultUriMessResolver(context: Context, metaResolver: SplitApkSourceMetaR
         }
 
         //TODO maybe group single apks by package
-        if (apkFileUris.size > 0) {
+        if (apkFileUris.isNotEmpty()) {
             try {
                 val resolutionResult: ApkSourceMetaResolutionResult = mMetaResolver.resolveFor(MultipleApkFilesApkSourceFile(apkFileUris, uriHost))
                 if (resolutionResult.isSuccessful())

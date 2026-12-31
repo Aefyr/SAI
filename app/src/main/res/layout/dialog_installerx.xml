@@ -4,7 +4,8 @@
     android:id="@+id/container_dialog_installerx"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:id="@+id/container_installerx_no_data"
@@ -76,6 +77,7 @@
 
     <LinearLayout
         android:id="@+id/container_installerx_warning"
+        tools:ignore="UseCompoundDrawables"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -87,6 +89,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"
+            android:contentDescription="@null"
             app:tint="?colorAccent"
             app:srcCompat="@drawable/ic_warning" />
 
@@ -101,6 +104,7 @@
 
     <LinearLayout
         android:id="@+id/container_installerx_error"
+        tools:ignore="UseCompoundDrawables"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -112,6 +116,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"
+            android:contentDescription="@null"
             app:tint="?colorAccent"
             app:srcCompat="@drawable/ic_warning" />
 

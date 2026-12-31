@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container_backup_dialog"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
 
 
     <LinearLayout
@@ -15,7 +16,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_backup_dialog"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
             android:overScrollMode="never"
             android:layout_weight="1">
 
@@ -35,7 +36,7 @@
             android:paddingBottom="8dp">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
@@ -55,7 +56,7 @@
                     android:text="@string/backup_export_apk_desc" />
             </LinearLayout>
 
-            <Switch
+            <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switch_backup_dialog_apk_export"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -65,7 +66,8 @@
                 android:focusable="false"
                 android:paddingStart="12dp"
                 android:textOff="true"
-                android:textOn="false" />
+                android:textOn="false"
+                tools:ignore="HardcodedText,RtlSymmetry" />
 
         </LinearLayout>
 
@@ -98,6 +100,7 @@
 
     <LinearLayout
         android:id="@+id/container_backup_dialog_error"
+        tools:ignore="UseCompoundDrawables"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -109,6 +112,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:layout_gravity="center"
+            android:contentDescription="@null"
             app:tint="?colorAccent"
             app:srcCompat="@drawable/ic_warning" />
 

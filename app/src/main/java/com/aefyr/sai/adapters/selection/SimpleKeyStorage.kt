@@ -20,7 +20,7 @@ class SimpleKeyStorage<Key> : Selection.KeyStorage<Key> {
     }
 
     override fun removeAll(keys: Collection<Key>) {
-        mKeys.removeAll(keys)
+        mKeys.removeAll(keys.toSet())
     }
 
     override fun isStored(key: Key): Boolean {

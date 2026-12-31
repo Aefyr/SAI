@@ -1,5 +1,7 @@
 package com.aefyr.sai.utils
 
+import android.annotation.SuppressLint
+
 import android.Manifest
 import android.app.Notification
 import android.content.Context
@@ -9,7 +11,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 
-import androidx.annotation.Nullable
 import androidx.core.app.NotificationManagerCompat
 
 /**
@@ -17,27 +18,14 @@ import androidx.core.app.NotificationManagerCompat
  */
 class NotificationHelper private constructor(c: Context) {
 
-    private var mContext: Context
-    private var mNotificationManager: NotificationManagerCompat
+    private var mContext: Context = c.applicationContext
+    private var mNotificationManager: NotificationManagerCompat = NotificationManagerCompat.from(mContext)
     private var mHandler: Handler = Handler(Looper.getMainLooper())
 
     private var mLastNotificationTime: Long = 0
 
     init {
-        mContext = c.getApplicationContext()
-        mNotificationManager = NotificationManagerCompat.from(mContext)
         sInstance = this
-    }
-
-    /**
-     * Post notification when possible or skip it, if it is skipable
-     *
-     * @param id           id of the notification
-     * @param notification notification to post
-     * @param skipable     if notification can be skipped (such as progress notifications)
-     */
-    fun notify(id: Int, notification: Notification, skipable: Boolean) {
-        notify(null, id, notification, skipable)
     }
 
     /**
@@ -49,7 +37,7 @@ class NotificationHelper private constructor(c: Context) {
      * @param skipable     if notification can be skipped (such as progress notifications)
      */
     @Synchronized
-    fun notify(@Nullable tag: String?, id: Int, notification: Notification, skipable: Boolean) {
+    fun notify(tag: String?, id: Int, notification: Notification, skipable: Boolean) {
         val timeSinceLastNotification = SystemClock.uptimeMillis() - mLastNotificationTime
 
         if (timeSinceLastNotification < NOTIFICATION_CD) {
@@ -60,7 +48,7 @@ class NotificationHelper private constructor(c: Context) {
                         return@postAtTime
                     mNotificationManager.notify(tag, id, notification)
                 }, mLastNotificationTime + NOTIFICATION_CD)
-                mLastNotificationTime = mLastNotificationTime + NOTIFICATION_CD
+                mLastNotificationTime += NOTIFICATION_CD
             }
             return
         }
@@ -77,13 +65,10 @@ class NotificationHelper private constructor(c: Context) {
         mNotificationManager.cancel(tag, id)
     }
 
-    fun cancel(id: Int) {
-        cancel(null, id)
-    }
-
     companion object {
         private const val NOTIFICATION_CD = 1000L / 4
 
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: NotificationHelper? = null
 
         @JvmStatic

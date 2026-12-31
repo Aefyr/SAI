@@ -22,8 +22,9 @@ import com.aefyr.sai.utils.PermissionsUtils
 import com.aefyr.sai.utils.PreferencesHelper
 import com.aefyr.sai.utils.PreferencesKeys
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.navigation.NavigationBarView
 
-class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSelectedListener, FragmentNavigator.FragmentFactory {
+class MainActivity : ThemedActivity(), NavigationBarView.OnItemSelectedListener, FragmentNavigator.FragmentFactory {
 
     private lateinit var mBottomNavigationView: BottomNavigationView
 
@@ -49,16 +50,17 @@ class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSele
         showMiuiWarning()
 
         mBottomNavigationView = findViewById(R.id.bottomnav_main)
-        mBottomNavigationView.setOnNavigationItemSelectedListener(this)
+        mBottomNavigationView.setOnItemSelectedListener(this)
 
-        mFragmentNavigator = FragmentNavigator(savedInstanceState, getSupportFragmentManager(), R.id.container_main, this)
-        mInstallerFragment = mFragmentNavigator.findFragmentByTag<InstallerFragment>("installer")
+        mFragmentNavigator = FragmentNavigator(savedInstanceState,
+            supportFragmentManager, R.id.container_main, this)
+        mInstallerFragment = mFragmentNavigator.findFragmentByTag("installer")
         if (savedInstanceState == null)
             mFragmentNavigator.switchTo("installer")
 
         val intent = getIntent()
-        val data = intent.getData()
-        if (Intent.ACTION_VIEW.equals(intent.getAction()) && data != null) {
+        val data = intent.data
+        if (Intent.ACTION_VIEW == intent.action && data != null) {
             deliverActionViewUri(data)
             getIntent().setData(null)
         }
@@ -66,8 +68,8 @@ class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSele
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val data = intent.getData()
-        if (Intent.ACTION_VIEW.equals(intent.getAction()) && data != null) {
+        val data = intent.data
+        if (Intent.ACTION_VIEW == intent.action && data != null) {
             deliverActionViewUri(data)
         }
     }
@@ -77,7 +79,7 @@ class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSele
             Toast.makeText(this, R.string.main_navigation_disabled, Toast.LENGTH_SHORT).show()
             return
         }
-        mBottomNavigationView.getMenu().getItem(0).setChecked(true)
+        mBottomNavigationView.menu.getItem(0).isChecked = true
         mFragmentNavigator.switchTo("installer")
         getInstallerFragment().handleActionView(uri)
     }
@@ -92,8 +94,8 @@ class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSele
     fun setNavigationEnabled(enabled: Boolean) {
         mIsNavigationEnabled = enabled
 
-        for (i in 0 until mBottomNavigationView.getMenu().size()) {
-            mBottomNavigationView.getMenu().getItem(i).setEnabled(enabled)
+        for (i in 0 until mBottomNavigationView.menu.size()) {
+            mBottomNavigationView.menu.getItem(i).isEnabled = enabled
         }
         mBottomNavigationView.animate()
             .alpha(if (enabled) 1f else 0.4f)
@@ -102,13 +104,17 @@ class MainActivity : ThemedActivity(), BottomNavigationView.OnNavigationItemSele
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        val itemId = item.getItemId()
-        if (itemId == R.id.menu_installer) {
-            mFragmentNavigator.switchTo("installer")
-        } else if (itemId == R.id.menu_backup) {
-            mFragmentNavigator.switchTo("backup")
-        } else if (itemId == R.id.menu_settings) {
-            mFragmentNavigator.switchTo("settings")
+        val itemId = item.itemId
+        when (itemId) {
+            R.id.menu_installer -> {
+                mFragmentNavigator.switchTo("installer")
+            }
+            R.id.menu_backup -> {
+                mFragmentNavigator.switchTo("backup")
+            }
+            R.id.menu_settings -> {
+                mFragmentNavigator.switchTo("settings")
+            }
         }
 
         return true

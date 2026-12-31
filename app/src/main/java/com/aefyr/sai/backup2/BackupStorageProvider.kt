@@ -5,6 +5,8 @@ import androidx.lifecycle.LiveData
 
 interface BackupStorageProvider {
 
+    // Provider contract; the local provider currently returns its STORAGE_ID.
+    @Suppress("SameReturnValue")
     fun getId(): String
 
     fun getName(): String

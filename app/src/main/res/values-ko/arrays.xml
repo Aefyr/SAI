@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>이름_패키지_버전.apks</item>
-        <item>이름.apks</item>
-        <item>이름_버전.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>시스템 설정과 같이</item>
         <item>내부 저장소</item>

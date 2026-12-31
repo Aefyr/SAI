@@ -1,5 +1,7 @@
 package com.aefyr.sai.installer2.impl.shell
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import com.aefyr.sai.R
 import com.aefyr.sai.shell.Shell
@@ -11,23 +13,24 @@ class RootedSaiPackageInstaller private constructor(c: Context) : ShellSaiPackag
         sInstance = this
     }
 
-    protected override fun getShell(): Shell {
+    override fun getShell(): Shell {
         return SuShell.getInstance()
     }
 
-    protected override fun getInstallerName(): String {
+    override fun getInstallerName(): String {
         return "Rooted"
     }
 
-    protected override fun getShellUnavailableMessage(): String {
+    override fun getShellUnavailableMessage(): String {
         return getContext().getString(R.string.installer_error_root_no_root)
     }
 
-    protected override fun tag(): String {
+    override fun tag(): String {
         return "RootedSaiPi"
     }
 
     companion object {
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: RootedSaiPackageInstaller? = null
 
         @JvmStatic

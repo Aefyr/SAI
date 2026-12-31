@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>AD_PAKET_VERSİYA.apks</item>
-        <item>AD.apks</item>
-        <item>AD_VERSİYA.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Sistem qərar versin</item>
         <item>Yalnız daxili</item>

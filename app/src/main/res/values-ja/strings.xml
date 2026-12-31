@@ -26,7 +26,6 @@
     <string name="installer_app_installed">アプリがインストールされました</string>
     <string name="installer_open">開く</string>
     <string name="installer_app_installed_full">%s のインストールが完了しました</string>
-    <string name="installer_no_root">Rootのアクセス取得に失敗したため、Rootlessで続行します</string>
     <string name="installer_error_generic">インストールに失敗しました</string>
     <string name="installer_error_aborted">ユーザーによってインストールが中止されました</string>
     <string name="installer_error_blocked">%sによってインストールがブロックされました</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Rootless installer エラー:\n\n %s</string>
     <string name="installer_error_root_no_root">Rootのアクセスを取得できませんでした</string>
     <string name="installer_error_shizuku_unavailable">Shizukuサーバーに接続できませんでした。サーバーが起動しているか、及びSAIにサーバーを使用する権限があるか確認してください。</string>
-    <string name="installer_error_while_extracting">ZIPからAPKを抽出する際にエラーが発生しました: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIPにAPKファイルが含まれていません</string>
     <string name="installer_error_mixed_extensions">単一の.zip/.apksファイルか、複数の.apkファイルのどちらか(混在は不可)を選択してください</string>
     <string name="installer_error_installer2_mixed_extensions_internal">一つ以上の.apk/.apks/.zipファイルを選択してください。拡張子の違うファイルは同時に選択しないでください。</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">単一の.zip/.apksファイルか、複数の.apkファイルのどちらか(混在は不可)を選択してください</string>
     <string name="installer_error_unknown_apk_size">APKのサイズをアーカイブから取得できませんでした。設定で\"アーカイブからAPKを抽出\"を有効にしてやり直してください。</string>
     <string name="installer_select_theme">テーマを選択してください</string>
     <string name="installer_device">デバイス</string>
@@ -127,8 +124,6 @@
     <string name="backup_batch_backup_result_failed">%d 個のアプリのバックアップに失敗しました</string>
     <string name="backup_batch_backup_result_cancelled">%d 個のアプリのバックアップがキャンセルされました</string>
     <string name="backup_search_hint">アプリを検索</string>
-    <string name="backup_search_splits_only">Split APKのみ</string>
-    <string name="backup_search_show_system_apps">システムアプリを表示</string>
     <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in SAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nSAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently SAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nSAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of SAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
     <string name="backup_export_all_splits">全てのSplit APKをバックアップ</string>
     <string name="backup_export_all_splits_prompt">全てのSplit APKをバックアップしますか？</string>
@@ -137,11 +132,9 @@
     <string name="backup_enqueue">バックアップ</string>
     <string name="backup_dialog_title">バックアップする分割APKを選択</string>
     <string name="backup_load_splits_error">個別のAPKの取得に失敗しました</string>
-    <string name="backup_splits_loading">ロード中...</string>
     <string name="backup_filter">絞り込み</string>
     <string name="backup_filter_common_option_doesnt_matter">指定しない</string>
     <string name="backup_filter_common_option_yes">Yes</string>
-    <string name="backup_filter_common_option_no">No</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">システムアプリ</string>
     <string name="backup_filter_sort">並べ替え</string>
@@ -158,10 +151,9 @@
     <string name="backup_app_feature_system_app">システムアプリ</string>
     <string name="backup_app_feature_install_date">インストール日時: %s</string>
     <string name="backup_app_feature_update_date">更新日時: %s</string>
-    <string name="backup_selection_cleared_notice">アプリリストが更新されたため、選択が解除されました</string>
     <string name="backup_reindex">Reindex backups</string>
-    <string name="backup_indexing">Indexing backups (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">ロード中...</string>
+    <string name="backup_indexing">Indexing backups (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">ロード中…</string>
     <string name="backup_app_details_error">アプリの読み込みに失敗したか、アプリが削除されています</string>
     <string name="backup_app_details_backup">バックアップ</string>
     <string name="backup_app_details_delete">削除</string>
@@ -178,7 +170,6 @@
     <string name="backup_lbs_provider_name">ローカルストレージ</string>
     <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with SAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to SAI 4.0 used to be Internal Storage &gt; SAI</string>
     <string name="backup_lbs_select_dir">ディレクトリを選択</string>
-    <string name="backup_lbs_current_dir">Current backups directory: %s\n\nNote: SAI will only show backups from the currently selected directory.</string>
     <string name="backup_settings">バックアップの設定</string>
     <string name="backup_open_app_in_system_settings">Open in system settings</string>
     <string name="backup_open_app_in_system_settings_error">Unable to open app in system settings</string>
@@ -191,8 +182,6 @@
     <string name="settings_main_file_picker_sort_summary">ファイル選択時の表示順\n現在の設定: %s</string>
     <string name="settings_main_pick_dir">ディレクトリを選択</string>
     <string name="settings_main_about">このアプリについて</string>
-    <string name="settings_main_use_root">Rootを使用</string>
-    <string name="settings_main_use_root_summary">Rooted installerを試してみてください。SAIがRootのアクセスを取得できなかった場合はRootless installerで代替します。</string>
     <string name="settings_main_use_root_error">Rootのアクセスを取得できませんでした</string>
     <string name="settings_main_sign_apks">APKを署名する</string>
     <string name="settings_main_sign_apks_summary">インストールの前にAPKを署名します</string>
@@ -202,7 +191,6 @@
     <string name="settings_main_use_zipfile_summary">ZIPアーカイブ(.zip,.apks)を読み込む際にZipFile APIを使用して、互換性のトラブルを回避します。この設定が有効な場合、システムに不必要な負荷がかかるため、無効にしておくことを推奨します。インストーラーのエラーメッセージで有効にするよう案内があった場合に限り、有効にしてください。</string>
     <string name="settings_main_use_brute_parser">APKの解析へのフォールバック</string>
     <string name="settings_main_use_brute_parser_summary">Proモードで、ソース(.apksファイルやZIPアーカイブ)からアプリのメタ情報(アイコンやタイトルなど)を検出できなかったとき、ベースのAPKを一時ファイルにコピーしてファイルを直接解析することでメタ情報を取得します。ただし、100MBよりも大きいAPKはコピーも解析もされません。</string>
-    <string name="settings_main_reset_one_time_warnings">「今後は表示しない」警告をリセット</string>
     <string name="settings_main_installer">インストーラー</string>
     <string name="settings_main_installer_summary">SAIで使用するインストーラー\n現在の設定: %s</string>
     <string name="settings_main_installer_error_no_shizuku">Shizukuがインストールされていません。Google Playからインストールしてセットアップしてください。</string>
@@ -338,4 +326,6 @@
     <string name="about_translate">SAIの多言語化やりませんか？</string>
     <string name="about_privacy">プライバシーポリシー</string>
     <string name="about_eula">End User License Agreement</string>
+    <string name="backup_manage_app_back">戻る</string>
+    <string name="backup_manage_app_more_options">その他のオプション</string>
 </resources>

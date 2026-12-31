@@ -1,5 +1,7 @@
 package com.aefyr.sai.installer2.impl
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 import com.aefyr.sai.installer2.base.SaiPackageInstaller
 import com.aefyr.sai.installer2.base.SaiPiSessionObserver
@@ -12,21 +14,19 @@ import com.aefyr.sai.utils.PreferencesValues
 import java.util.ArrayList
 import java.util.Collections
 import java.util.HashMap
-import java.util.Objects
 import java.util.concurrent.ConcurrentHashMap
 
 class FlexSaiPackageInstaller private constructor(c: Context) : SaiPackageInstaller, SaiPiSessionObserver {
 
-    private var mContext: Context
+    private var mContext: Context = c.applicationContext
 
     private var mDefaultInstaller: SaiPackageInstaller? = null
     private var mInstallers: HashMap<Int, SaiPackageInstaller> = HashMap()
     private var mSessionIdToInstaller: ConcurrentHashMap<String, SaiPackageInstaller> = ConcurrentHashMap()
 
-    private var mObservers: MutableSet<SaiPiSessionObserver> = Collections.newSetFromMap(ConcurrentHashMap<SaiPiSessionObserver, Boolean>())
+    private var mObservers: MutableSet<SaiPiSessionObserver> = Collections.newSetFromMap(ConcurrentHashMap())
 
     init {
-        mContext = c.getApplicationContext()
         addInstaller(PreferencesValues.INSTALLER_ROOTLESS, RootlessSaiPackageInstaller.getInstance(mContext))
         addInstaller(PreferencesValues.INSTALLER_ROOTED, RootedSaiPackageInstaller.getInstance(mContext))
         addInstaller(PreferencesValues.INSTALLER_SHIZUKU, ShizukuSaiPackageInstaller.getInstance(mContext))
@@ -40,17 +40,17 @@ class FlexSaiPackageInstaller private constructor(c: Context) : SaiPackageInstal
         if (mDefaultInstaller == null)
             mDefaultInstaller = installer
 
-        mInstallers.put(id, installer)
+        mInstallers[id] = installer
         installer.registerSessionObserver(this)
     }
 
     fun createSessionOnInstaller(installerId: Int, params: SaiPiSessionParams): String {
-        return createSessionOnInstaller(Objects.requireNonNull(mInstallers.get(installerId))!!, params)
+        return createSessionOnInstaller(mInstallers[installerId]!!, params)
     }
 
     private fun createSessionOnInstaller(installer: SaiPackageInstaller, params: SaiPiSessionParams): String {
         val sessionId = installer.createSession(params)
-        mSessionIdToInstaller.put(sessionId, installer)
+        mSessionIdToInstaller[sessionId] = installer
         return sessionId
     }
 
@@ -60,8 +60,7 @@ class FlexSaiPackageInstaller private constructor(c: Context) : SaiPackageInstal
 
     override fun enqueueSession(sessionId: String) {
         val installer = mSessionIdToInstaller.remove(sessionId)
-        if (installer == null)
-            throw IllegalArgumentException("Unknown sessionId")
+            ?: throw IllegalArgumentException("Unknown sessionId")
 
         installer.enqueueSession(sessionId)
     }
@@ -80,7 +79,7 @@ class FlexSaiPackageInstaller private constructor(c: Context) : SaiPackageInstal
         for (installer in mInstallers.values)
             sessions.addAll(installer.getSessions())
 
-        Collections.sort(sessions)
+        sessions.sort()
 
         return sessions
     }
@@ -91,6 +90,7 @@ class FlexSaiPackageInstaller private constructor(c: Context) : SaiPackageInstal
     }
 
     companion object {
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: FlexSaiPackageInstaller? = null
 
         @JvmStatic

@@ -47,10 +47,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         xml.order(ByteOrder.LITTLE_ENDIAN)
         var resXmlChunk: Chunk? = null
         while (xml.hasRemaining()) {
-            val chunk = Chunk.get(xml)
-            if (chunk == null) {
-                break
-            }
+            val chunk = Chunk.get(xml) ?: break
             if (chunk.getType() == Chunk.TYPE_RES_XML) {
                 resXmlChunk = chunk
                 break
@@ -158,6 +155,8 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
      * `start element` event
      * @throws XmlParserException if a parsing error is occurred
      */
+    // Part of the parser API surface; currently unused by SAI itself.
+    @Suppress("unused")
     @Throws(XmlParserException::class)
     fun getAttributeValueType(index: Int): Int {
         val type = getAttribute(index).getValueType()
@@ -232,10 +231,11 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         }
         if (index >= mCurrentElementAttributeCount) {
             throw IndexOutOfBoundsException(
-                    "index must be <= attr count (" + mCurrentElementAttributeCount + ")")
+                "index must be <= attr count ($mCurrentElementAttributeCount)"
+            )
         }
         parseCurrentElementAttributesIfNotParsed()
-        return mCurrentElementAttributes!!.get(index)
+        return mCurrentElementAttributes!![index]
     }
 
     /**
@@ -250,10 +250,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         // Read events from document, ignoring events that we don't report to caller. Stop at the
         // earliest event which we report to caller.
         while (mXml.hasRemaining()) {
-            val chunk = Chunk.get(mXml)
-            if (chunk == null) {
-                break
-            }
+            val chunk = Chunk.get(mXml) ?: break
             when (chunk.getType()) {
                 Chunk.TYPE_STRING_POOL -> {
                     if (mStringPool != null) {
@@ -262,11 +259,9 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                     mStringPool = StringPool(chunk)
                 }
                 Chunk.RES_XML_TYPE_START_ELEMENT -> {
-                    val stringPool = mStringPool
-                    if (stringPool == null) {
-                        throw XmlParserException(
-                                "Named element encountered before string pool")
-                    }
+                    val stringPool = mStringPool ?: throw XmlParserException(
+                        "Named element encountered before string pool"
+                    )
                     val contents = chunk.getContents()
                     if (contents.remaining() < 20) {
                         throw XmlParserException(
@@ -303,11 +298,9 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                     return mCurrentEvent
                 }
                 Chunk.RES_XML_TYPE_END_ELEMENT -> {
-                    val stringPool = mStringPool
-                    if (stringPool == null) {
-                        throw XmlParserException(
-                                "Named element encountered before string pool")
-                    }
+                    val stringPool = mStringPool ?: throw XmlParserException(
+                        "Named element encountered before string pool"
+                    )
                     val contents = chunk.getContents()
                     if (contents.remaining() < 8) {
                         throw XmlParserException(
@@ -397,7 +390,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         fun getIntValue(): Int {
             return when (mValueType) {
                 TYPE_REFERENCE, TYPE_INT_DEC, TYPE_INT_HEX, TYPE_INT_BOOLEAN -> mValueData
-                else -> throw XmlParserException("Cannot coerce to int: value type " + mValueType)
+                else -> throw XmlParserException("Cannot coerce to int: value type $mValueType")
             }
         }
 
@@ -405,7 +398,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         fun getFloatValue(): Float {
             return when (mValueType) {
                 TYPE_FLOAT -> Float.fromBits(mValueData)
-                else -> throw XmlParserException("Cannot coerce to float: value type " + mValueType)
+                else -> throw XmlParserException("Cannot coerce to float: value type $mValueType")
             }
         }
 
@@ -414,7 +407,8 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
             return when (mValueType) {
                 TYPE_INT_BOOLEAN -> mValueData != 0
                 else -> throw XmlParserException(
-                        "Cannot coerce to boolean: value type " + mValueType)
+                    "Cannot coerce to boolean: value type $mValueType"
+                )
             }
         }
 
@@ -422,13 +416,14 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         fun getStringValue(): String {
             return when (mValueType) {
                 TYPE_STRING -> mStringPool.getString(mValueData.toLong() and 0xffffffffL)
-                TYPE_INT_DEC -> Integer.toString(mValueData)
+                TYPE_INT_DEC -> mValueData.toString()
                 TYPE_INT_HEX -> "0x" + Integer.toHexString(mValueData)
                 TYPE_INT_BOOLEAN -> (mValueData != 0).toString()
                 TYPE_REFERENCE -> "@" + Integer.toHexString(mValueData)
                 TYPE_FLOAT -> Float.fromBits(mValueData).toString()
                 else -> throw XmlParserException(
-                        "Cannot coerce to string: value type " + mValueType)
+                    "Cannot coerce to string: value type $mValueType"
+                )
             }
         }
 
@@ -500,7 +495,8 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                 }
                 if (headerSize < HEADER_MIN_SIZE_BYTES) {
                     throw XmlParserException(
-                            "Malformed chunk: header too short: " + headerSize + " bytes")
+                        "Malformed chunk: header too short: $headerSize bytes"
+                    )
                 } else if (headerSize.toLong() > chunkSize) {
                     throw XmlParserException(
                             "Malformed chunk: header too long: " + headerSize + " bytes. Chunk size: "
@@ -545,12 +541,12 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
             }
             val stringCount = getUnsignedInt32(header)
             if (stringCount > Int.MAX_VALUE.toLong()) {
-                throw XmlParserException("Too many strings: " + stringCount)
+                throw XmlParserException("Too many strings: $stringCount")
             }
             mStringCount = stringCount.toInt()
             val styleCount = getUnsignedInt32(header)
             if (styleCount > Int.MAX_VALUE.toLong()) {
-                throw XmlParserException("Too many styles: " + styleCount)
+                throw XmlParserException("Too many styles: $styleCount")
             }
             val flags = getUnsignedInt32(header)
             val stringsStartOffset = getUnsignedInt32(header)
@@ -591,13 +587,13 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
         @Throws(XmlParserException::class)
         fun getString(index: Long): String {
             if (index < 0) {
-                throw XmlParserException("Unsuported string index: " + index)
+                throw XmlParserException("Unsuported string index: $index")
             } else if (index >= mStringCount.toLong()) {
                 throw XmlParserException(
                         "Unsuported string index: " + index + ", max: " + (mStringCount - 1))
             }
             val idx = index.toInt()
-            val cached = mCachedStrings.get(idx)
+            val cached = mCachedStrings[idx]
             if (cached != null) {
                 return cached
             }
@@ -613,7 +609,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                         getLengthPrefixedUtf8EncodedString(mStringsSection)
                     else
                         getLengthPrefixedUtf16EncodedString(mStringsSection)
-            mCachedStrings.put(idx, result)
+            mCachedStrings[idx] = result
             return result
         }
 
@@ -630,7 +626,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                     lengthChars = ((lengthChars and 0x7fff) shl 16) or getUnsignedInt16(encoded)
                 }
                 if (lengthChars > Int.MAX_VALUE / 2) {
-                    throw XmlParserException("String too long: " + lengthChars + " uint16s")
+                    throw XmlParserException("String too long: $lengthChars uint16s")
                 }
                 val lengthBytes = lengthChars * 2
                 val arr: ByteArray
@@ -663,12 +659,11 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
                 // it is stored as a big-endian uint16 with highest bit set. Thus, the range of
                 // supported values is 0 to 0x7fff inclusive.
                 // Skip UTF-16 encoded length (in uint16s)
-                var lengthBytes = getUnsignedInt8(encoded)
-                if ((lengthBytes and 0x80) != 0) {
-                    lengthBytes = ((lengthBytes and 0x7f) shl 8) or getUnsignedInt8(encoded)
+                if ((getUnsignedInt8(encoded) and 0x80) != 0) {
+                    getUnsignedInt8(encoded)
                 }
                 // Read UTF-8 encoded length (in bytes)
-                lengthBytes = getUnsignedInt8(encoded)
+                var lengthBytes = getUnsignedInt8(encoded)
                 if ((lengthBytes and 0x80) != 0) {
                     lengthBytes = ((lengthBytes and 0x7f) shl 8) or getUnsignedInt8(encoded)
                 }
@@ -702,7 +697,7 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
      * map.
      */
     private class ResourceMap @Throws(XmlParserException::class) constructor(chunk: Chunk) {
-        private val mChunkContents: ByteBuffer
+        private val mChunkContents: ByteBuffer = chunk.getContents().slice()
         private val mEntryCount: Int
 
         /**
@@ -711,7 +706,6 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
          * @throws XmlParserException if a parsing error occurred
          */
         init {
-            mChunkContents = chunk.getContents().slice()
             mChunkContents.order(chunk.getContents().order())
             // Each entry of the map is four bytes long, containing the int32 resource ID.
             mEntryCount = mChunkContents.remaining() / 4
@@ -735,13 +729,8 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
      * Indicates that an error occurred while parsing a document.
      */
     class XmlParserException : Exception {
-        private companion object {
-            private const val serialVersionUID = 1L
-        }
-
         constructor(message: String) : super(message)
 
-        constructor(message: String, cause: Throwable?) : super(message, cause)
     }
 
     companion object {
@@ -805,14 +794,14 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
          */
         private fun sliceFromTo(source: ByteBuffer, start: Long, end: Long): ByteBuffer {
             if (start < 0) {
-                throw IllegalArgumentException("start: " + start)
+                throw IllegalArgumentException("start: $start")
             }
             if (end < start) {
-                throw IllegalArgumentException("end < start: " + end + " < " + start)
+                throw IllegalArgumentException("end < start: $end < $start")
             }
             val capacity = source.capacity()
             if (end > capacity.toLong()) {
-                throw IllegalArgumentException("end > capacity: " + end + " > " + capacity)
+                throw IllegalArgumentException("end > capacity: $end > $capacity")
             }
             return sliceFromTo(source, start.toInt(), end.toInt())
         }
@@ -825,14 +814,14 @@ class AndroidBinXmlParser @Throws(XmlParserException::class) constructor(xml: By
          */
         private fun sliceFromTo(source: ByteBuffer, start: Int, end: Int): ByteBuffer {
             if (start < 0) {
-                throw IllegalArgumentException("start: " + start)
+                throw IllegalArgumentException("start: $start")
             }
             if (end < start) {
-                throw IllegalArgumentException("end < start: " + end + " < " + start)
+                throw IllegalArgumentException("end < start: $end < $start")
             }
             val capacity = source.capacity()
             if (end > source.capacity()) {
-                throw IllegalArgumentException("end > capacity: " + end + " > " + capacity)
+                throw IllegalArgumentException("end > capacity: $end > $capacity")
             }
             val originalLimit = source.limit()
             val originalPosition = source.position()

@@ -3,7 +3,6 @@ package com.aefyr.sai.installerx.resolver.appmeta
 import android.content.Context
 import android.util.Log
 
-import androidx.annotation.Nullable
 
 import com.aefyr.sai.installerx.resolver.appmeta.apkm.ApkmAppMetaExtractor
 import com.aefyr.sai.installerx.resolver.appmeta.apks.SaiAppMetaExtractor
@@ -13,9 +12,8 @@ import com.aefyr.sai.installerx.resolver.meta.ApkSourceFile
 import com.aefyr.sai.utils.Utils
 
 class DefaultAppMetaExtractor(context: Context) : AppMetaExtractor {
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
 
-    @Nullable
     override fun extract(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta? {
 
         var appMeta: AppMeta? = null
@@ -34,7 +32,6 @@ class DefaultAppMetaExtractor(context: Context) : AppMetaExtractor {
         return appMeta
     }
 
-    @Nullable
     private fun fromArchiveExtension(archiveExtension: String?): AppMetaExtractor? {
         if (archiveExtension == null)
             return null

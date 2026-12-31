@@ -12,8 +12,6 @@ class Event2 {
         mData = data
     }
 
-    constructor()
-
     fun type(): String? {
         return mType
     }

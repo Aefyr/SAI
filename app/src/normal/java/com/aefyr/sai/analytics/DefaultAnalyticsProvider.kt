@@ -1,5 +1,7 @@
 package com.aefyr.sai.analytics
 
+import android.annotation.SuppressLint
+
 import android.content.Context
 
 import com.aefyr.sai.utils.PreferencesHelper
@@ -24,6 +26,7 @@ class DefaultAnalyticsProvider private constructor(context: Context) : Analytics
         return mPrefsHelper.isAnalyticsEnabled()
     }
 
+    @Suppress("DEPRECATION") // FirebaseApp has no replacement for this default-collection toggle; per-product toggles are set below
     override fun setDataCollectionEnabled(enabled: Boolean) {
         FirebaseApp.getInstance().setDataCollectionDefaultEnabled(enabled)
         FirebaseAnalytics.getInstance(mContext).setAnalyticsCollectionEnabled(enabled)
@@ -37,6 +40,7 @@ class DefaultAnalyticsProvider private constructor(context: Context) : Analytics
     }
 
     companion object {
+        @SuppressLint("StaticFieldLeak") // application context only
         private var sInstance: DefaultAnalyticsProvider? = null
 
         @JvmStatic

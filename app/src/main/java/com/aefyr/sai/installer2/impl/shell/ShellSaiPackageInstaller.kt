@@ -25,6 +25,7 @@ import com.aefyr.sai.utils.MiuiUtils
 import com.aefyr.sai.utils.PreferencesHelper
 import com.aefyr.sai.utils.Utils
 import java.util.ArrayList
+import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Semaphore
@@ -43,6 +44,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
 
     //TODO read package from apk stream, this is too potentially inconsistent
     private val mPackageInstalledBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        @Suppress("DEPRECATION")
         override fun onReceive(context: Context, intent: Intent) {
             Log.d(tag(), intent.toString())
 
@@ -53,10 +55,10 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
 
             val installedPackage: String
             try {
-                installedPackage = intent.getDataString()!!.replace("package:", "")
-                val installerPackage = getContext().getPackageManager().getInstallerPackageName(installedPackage)
+                installedPackage = intent.dataString!!.replace("package:", "")
+                val installerPackage = getContext().packageManager.getInstallerPackageName(installedPackage)
                 Log.d(tag(), "installerPackage=$installerPackage")
-                if (!BuildConfig.APPLICATION_ID.equals(installerPackage))
+                if (BuildConfig.APPLICATION_ID != installerPackage)
                     return
             } catch (e: Exception) {
                 Log.wtf(tag(), e)
@@ -107,7 +109,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
                         unlockInstallation()
                         return
                     }
-                    ensureCommandSucceeded(getShell().exec(Shell.Command("pm", "install-write", "-S", apkSource.getApkLength().toString(), androidSessionId.toString(), String.format("%d.apk", currentApkFile)), apkSource.openApkInputStream()))
+                    ensureCommandSucceeded(getShell().exec(Shell.Command("pm", "install-write", "-S", apkSource.getApkLength().toString(), androidSessionId.toString(), String.format(Locale.ROOT, "%d.apk", currentApkFile)), apkSource.openApkInputStream()))
                     currentApkFile++
                 }
 
@@ -164,7 +166,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
     private fun getSessionInfo(apkSource: ApkSource): String {
         var saiVersion: String? = "???"
         try {
-            saiVersion = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0).versionName
+            saiVersion = getContext().packageManager.getPackageInfo(getContext().packageName, 0).versionName
         } catch (e: PackageManager.NameNotFoundException) {
             Log.wtf(tag(), "Unable to get SAI version", e)
         }
@@ -180,7 +182,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
             val args = ArrayList(customInstallCreateCommand.split(" "))
             val command = args.removeAt(0)
             commandsToAttempt.add(Shell.Command(command, *args.toTypedArray()))
-            Logs.d(tag(), "Using custom install-create command: " + customInstallCreateCommand)
+            Logs.d(tag(), "Using custom install-create command: $customInstallCreateCommand")
         } else {
             commandsToAttempt.add(Shell.Command("pm", "install-create", "-r", "--install-location", installLocation, "-i", getShell().makeLiteral(BuildConfig.APPLICATION_ID)))
             commandsToAttempt.add(Shell.Command("pm", "install-create", "-r", "-i", getShell().makeLiteral(BuildConfig.APPLICATION_ID)))
@@ -224,7 +226,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
             val sessionIdPattern = Pattern.compile("(\\d+)")
             val sessionIdMatcher = sessionIdPattern.matcher(commandResult)
             sessionIdMatcher.find()
-            return sessionIdMatcher.group(1).toInt()
+            return sessionIdMatcher.group(1)!!.toInt()
         } catch (e: Exception) {
             Log.w(tag(), commandResult, e)
             return null
@@ -233,7 +235,7 @@ abstract class ShellSaiPackageInstaller protected constructor(c: Context) : Base
 
     private fun parseError(installCommitResult: Shell.Result): String {
         var matchedError = AndroidPackageInstallerError.UNKNOWN
-        for (error in AndroidPackageInstallerError.values()) {
+        for (error in AndroidPackageInstallerError.entries) {
             if (installCommitResult.out.contains(error.getError())) {
                 matchedError = error
                 break

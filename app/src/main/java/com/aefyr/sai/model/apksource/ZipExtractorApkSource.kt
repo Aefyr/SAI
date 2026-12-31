@@ -30,7 +30,7 @@ class ZipExtractorApkSource(c: Context, zipFileDescriptor: FileDescriptor) : Apk
     private var mCurrentExtractedZipEntryFile: File? = null
 
     init {
-        val extractedApksDir = File(c.getFilesDir(), "extractedApks")
+        val extractedApksDir = File(c.filesDir, "extractedApks")
         extractedApksDir.mkdirs()
         mExtractedFilesDir = File(extractedApksDir, System.currentTimeMillis().toString())
         mExtractedFilesDir.mkdirs()
@@ -45,7 +45,7 @@ class ZipExtractorApkSource(c: Context, zipFileDescriptor: FileDescriptor) : Apk
         var entry: ZipEntry?
         do {
             entry = mZipInputStream!!.getNextEntry()
-        } while (entry != null && (entry.isDirectory || !entry.getName().endsWith(".apk")))
+        } while (entry != null && (entry.isDirectory || !entry.name.endsWith(".apk")))
 
         mCurrentZipEntry = entry
 
@@ -77,7 +77,7 @@ class ZipExtractorApkSource(c: Context, zipFileDescriptor: FileDescriptor) : Apk
     }
 
     override fun getApkLocalPath(): String {
-        return mCurrentZipEntry!!.getName()
+        return mCurrentZipEntry!!.name
     }
 
     override fun close() {

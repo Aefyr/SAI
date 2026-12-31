@@ -14,23 +14,17 @@ import com.aefyr.sai.utils.Utils
 
 import java.io.File
 import java.io.FileInputStream
-import java.util.Collections
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
-class ApksSingleBackupTaskExecutor(context: Context, config: SingleBackupTaskConfig, delegatedFile: SingleBackupTaskExecutor.DelegatedFile) : SingleBackupTaskExecutor(context, config, delegatedFile) {
+class ApksSingleBackupTaskExecutor(context: Context, config: SingleBackupTaskConfig, delegatedFile: DelegatedFile) : SingleBackupTaskExecutor(context, config, delegatedFile) {
 
     override fun executeInternal() {
         try {
             notifyStarted()
 
             ensureNotCancelled()
-
-            val apkFiles: List<File>
-            if (getConfig().apksToBackup().size == 0)
-                apkFiles = getAllApkFilesForPackage(getConfig().packageMeta().packageName!!)
-            else
-                apkFiles = getConfig().apksToBackup()
+            val apkFiles: List<File> = getConfig().apksToBackup().ifEmpty { getAllApkFilesForPackage(getConfig().packageMeta().packageName!!) }
 
             if (getConfig().exportMode()) {
                 if (apkFiles.size == 1) {
@@ -43,7 +37,7 @@ class ApksSingleBackupTaskExecutor(context: Context, config: SingleBackupTaskCon
                 executeBackupWithPacking(getConfig(), apkFiles)
                 notifySucceeded(getFile().readMeta())
             }
-        } catch (e: SingleBackupTaskExecutor.TaskCancelledException) {
+        } catch (e: TaskCancelledException) {
             getFile().delete()
             notifyCancelled()
         } catch (e: Exception) {
@@ -56,7 +50,7 @@ class ApksSingleBackupTaskExecutor(context: Context, config: SingleBackupTaskCon
         ZipOutputStream(getFile().openOutputStream()).use { zipOutputStream ->
 
             val sortedApkFiles = ArrayList(apkFiles)
-            Collections.sort(sortedApkFiles)
+            sortedApkFiles.sort()
 
             val timestamp = if (DbgPreferencesHelper.getInstance(getContext()).addFakeTimestampToBackups()) 946684800000L else System.currentTimeMillis()
 

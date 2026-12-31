@@ -13,13 +13,14 @@ class BackupManageAppActivity : ThemedActivity(), BackupManageAppFragment.Dismis
         setContentView(R.layout.activity_backup_manage_app)
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                .add(R.id.fragment_container_backup_app_details, BackupManageAppFragment.newInstance(getIntent().getStringExtra(EXTRA_PKG)!!))
+            supportFragmentManager.beginTransaction()
+                .add(R.id.fragment_container_backup_app_details, BackupManageAppFragment.newInstance(
+                    intent.getStringExtra(EXTRA_PKG)!!))
                 .commitNow()
         }
     }
 
-    override fun dismiss(fragment: BackupManageAppFragment) {
+    override fun dismiss() {
         finish()
     }
 

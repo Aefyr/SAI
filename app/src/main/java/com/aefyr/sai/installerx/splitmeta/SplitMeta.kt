@@ -1,6 +1,5 @@
 package com.aefyr.sai.installerx.splitmeta
 
-import androidx.annotation.Nullable
 import com.aefyr.sai.installerx.splitmeta.config.AbiConfigSplitMeta
 import com.aefyr.sai.installerx.splitmeta.config.LocaleConfigSplitMeta
 import com.aefyr.sai.installerx.splitmeta.config.ScreenDestinyConfigSplitMeta
@@ -9,16 +8,10 @@ import com.aefyr.sai.utils.TextUtils
 
 abstract class SplitMeta(manifestAttrs: Map<String, String>) {
 
-    private val mPackageName: String
-    private val mVersionCode: Long
-    private val mSplitName: String?
-
-    init {
-        mPackageName = TextUtils.requireNonEmpty(manifestAttrs["package"])
-        mVersionCode = TextUtils.requireNonEmpty(manifestAttrs[ANDROID_XML_NAMESPACE + ":versionCode"]).toLong()
-
-        mSplitName = TextUtils.getNullIfEmpty(manifestAttrs["split"])
-    }
+    private val mPackageName: String = TextUtils.requireNonEmpty(manifestAttrs["package"])
+    private val mVersionCode: Long =
+        TextUtils.requireNonEmpty(manifestAttrs["$ANDROID_XML_NAMESPACE:versionCode"]).toLong()
+    private val mSplitName: String? = TextUtils.getNullIfEmpty(manifestAttrs["split"])
 
     fun packageName(): String {
         return mPackageName
@@ -28,7 +21,6 @@ abstract class SplitMeta(manifestAttrs: Map<String, String>) {
         return mVersionCode
     }
 
-    @Nullable
     fun splitName(): String? {
         return mSplitName
     }
@@ -42,7 +34,7 @@ abstract class SplitMeta(manifestAttrs: Map<String, String>) {
                 return BaseSplitMeta(manifestAttrs)
             }
 
-            if (manifestAttrs.containsKey(ANDROID_XML_NAMESPACE + ":isFeatureSplit")) {
+            if (manifestAttrs.containsKey("$ANDROID_XML_NAMESPACE:isFeatureSplit")) {
                 return FeatureSplitMeta(manifestAttrs)
             }
 

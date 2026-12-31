@@ -17,12 +17,12 @@ class LicensesActivity : ThemedActivity() {
         val recyclerView = findViewById<RecyclerView>(R.id.rv_licenses)
 
         recyclerView.setLayoutManager(LinearLayoutManager(this))
-        recyclerView.getRecycledViewPool().setMaxRecycledViews(0, 16)
+        recyclerView.recycledViewPool.setMaxRecycledViews(0, 16)
 
         val adapter = LicensesAdapter(this)
         recyclerView.setAdapter(adapter)
 
-        val viewModel = ViewModelProvider(this).get(LicensesViewModel::class.java)
+        val viewModel = ViewModelProvider(this)[LicensesViewModel::class.java]
         viewModel.getLicenses().observe(this) { licenses -> adapter.setLicenses(licenses) }
     }
 }

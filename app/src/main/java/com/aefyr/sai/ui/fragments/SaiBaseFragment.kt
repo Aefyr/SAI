@@ -7,7 +7,6 @@ import android.view.ViewGroup
 
 import androidx.annotation.IdRes
 import androidx.annotation.LayoutRes
-import androidx.annotation.Nullable
 import androidx.fragment.app.Fragment
 
 abstract class SaiBaseFragment : Fragment() {
@@ -19,7 +18,6 @@ abstract class SaiBaseFragment : Fragment() {
         return requireView().findViewById<T>(id)
     }
 
-    @Nullable
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(layoutId(), container, false)
     }

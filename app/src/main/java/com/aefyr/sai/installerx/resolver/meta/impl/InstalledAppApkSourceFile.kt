@@ -22,7 +22,7 @@ class InstalledAppApkSourceFile(context: Context, pkg: String) : ApkSourceFile {
         if (mApkFiles == null) {
             val apkFiles = ArrayList<File>()
 
-            val pm: PackageManager = mContext.getPackageManager()
+            val pm: PackageManager = mContext.packageManager
             val appInfo: ApplicationInfo = pm.getApplicationInfo(mPackage, 0)
 
             apkFiles.add(File(appInfo.publicSourceDir))
@@ -38,7 +38,7 @@ class InstalledAppApkSourceFile(context: Context, pkg: String) : ApkSourceFile {
 
         val entries = ArrayList<ApkSourceFile.Entry>()
         for (apkFile in mApkFiles!!) {
-            entries.add(ApkSourceFile.Entry(apkFile.getName(), apkFile.getAbsolutePath(), apkFile.length()))
+            entries.add(ApkSourceFile.Entry(apkFile.getName(), apkFile.absolutePath, apkFile.length()))
         }
 
         return entries
@@ -50,7 +50,7 @@ class InstalledAppApkSourceFile(context: Context, pkg: String) : ApkSourceFile {
     }
 
     override fun getName(): String {
-        return mPackage + "." + FAKE_EXTENSION
+        return "$mPackage.$FAKE_EXTENSION"
     }
 
     companion object {

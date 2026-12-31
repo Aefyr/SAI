@@ -12,8 +12,6 @@ import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.appcompat.widget.PopupMenu
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
@@ -44,6 +42,7 @@ import com.aefyr.sai.viewmodels.BackupViewModel
 import com.google.android.material.button.MaterialButton
 
 import java.util.ArrayList
+import java.util.Locale
 
 class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractionListener, FilterDialog.OnApplyConfigListener, SharedPreferences.OnSharedPreferenceChangeListener, BatchBackupDialogFragment.OnBatchBackupEnqueuedListener {
 
@@ -62,15 +61,15 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        mViewModel = ViewModelProvider(this).get(BackupViewModel::class.java)
+        mViewModel = ViewModelProvider(this)[BackupViewModel::class.java]
 
 
         val recyclerView: RecyclerView = findViewById(R.id.rv_packages)
-        recyclerView.setLayoutManager(LinearLayoutManager(getContext()))
-        val padding = requireContext().getResources().getDimensionPixelSize(R.dimen.backup_recycler_top_bottom_padding)
+        recyclerView.setLayoutManager(LinearLayoutManager(context))
+        val padding = requireContext().resources.getDimensionPixelSize(R.dimen.backup_recycler_top_bottom_padding)
         recyclerView.addItemDecoration(RecyclerPaddingDecoration(0, padding, 0, padding))
 
-        recyclerView.getRecycledViewPool().setMaxRecycledViews(0, 24)
+        recyclerView.recycledViewPool.setMaxRecycledViews(0, 24)
 
         mAdapter = BackupPackagesAdapter(mViewModel.getSelection(), getViewLifecycleOwner(), requireContext())
         mAdapter.setInteractionListener(this)
@@ -95,14 +94,15 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
         val indexingStatusText: TextView = findViewById(R.id.tv_backup_indexing_status)
         mViewModel.getIndexingStatus().observe(getViewLifecycleOwner()) { status ->
             if (status.isInProgress()) {
-                indexingOverlay.setVisibility(View.VISIBLE)
-                indexingStatusText.setText(getString(R.string.backup_indexing, status.progress(), status.goal()))
+                indexingOverlay.visibility = View.VISIBLE
+                indexingStatusText.text =
+                    getString(R.string.backup_indexing, status.progress(), status.goal())
 
                 indexingProgressBar.setMax(status.goal())
-                indexingProgressBar.setProgress(status.progress())
+                indexingProgressBar.progress = status.progress()
 
             } else {
-                indexingOverlay.setVisibility(View.GONE)
+                indexingOverlay.visibility = View.GONE
             }
         }
 
@@ -110,7 +110,7 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
         val storageConfigOverlay: FragmentContainerView = findViewById(R.id.fragment_container_backup_storage_setup)
         mViewModel.getDefaultStorageProvider().getIsSetupLiveData().observe(getViewLifecycleOwner()) { isConfigured ->
             if (isConfigured == true) {
-                storageConfigOverlay.setVisibility(View.GONE)
+                storageConfigOverlay.visibility = View.GONE
 
                 val storageConfigFragment = mStorageConfigFragment
                 if (storageConfigFragment != null) {
@@ -123,7 +123,7 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
 
                 OneTimeWarningDialogFragment.showIfNeeded(requireContext(), getChildFragmentManager(), R.string.help, R.string.backup_warning, "backup_faq")
             } else {
-                storageConfigOverlay.setVisibility(View.VISIBLE)
+                storageConfigOverlay.visibility = View.VISIBLE
 
                 if (mStorageConfigFragment == null) {
                     val storageConfigFragment = mViewModel.getDefaultStorageProvider().createSetupFragment()
@@ -172,18 +172,27 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
 
         findViewById<View>(R.id.ib_backup_search_more).setOnClickListener { v ->
             val popupMenu = PopupMenu(requireContext(), v)
-            popupMenu.getMenuInflater().inflate(R.menu.backup_fragment, popupMenu.getMenu())
+            popupMenu.menuInflater.inflate(R.menu.backup_fragment, popupMenu.menu)
 
             popupMenu.setOnMenuItemClickListener { menuItem ->
-                val itemId = menuItem.getItemId()
-                if (itemId == R.id.menu_export_all_split_apks) {
-                    exportAllSplitApks()
-                } else if (itemId == R.id.menu_backup_help) {
-                    SimpleAlertDialogFragment.newInstance(requireContext(), R.string.help, R.string.backup_warning).show(getChildFragmentManager(), null)
-                } else if (itemId == R.id.menu_backup_reindex) {
-                    mViewModel.reindexBackups()
-                } else if (itemId == R.id.menu_backup_settings) {
-                    startActivity(Intent(requireContext(), BackupSettingsActivity::class.java))
+                val itemId = menuItem.itemId
+                when (itemId) {
+                    R.id.menu_export_all_split_apks -> {
+                        exportAllSplitApks()
+                    }
+                    R.id.menu_backup_help -> {
+                        SimpleAlertDialogFragment.newInstance(
+                            requireContext(),
+                            R.string.help,
+                            R.string.backup_warning
+                        ).show(getChildFragmentManager(), null)
+                    }
+                    R.id.menu_backup_reindex -> {
+                        mViewModel.reindexBackups()
+                    }
+                    R.id.menu_backup_settings -> {
+                        startActivity(Intent(requireContext(), BackupSettingsActivity::class.java))
+                    }
                 }
                 true
             }
@@ -209,15 +218,15 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
         val actionButton: MaterialButton = findViewById(R.id.button_backup_action)
         mViewModel.getSelection().asLiveData().observe(getViewLifecycleOwner()) { selection ->
             if (selection.hasSelection()) {
-                searchBarContainer.setVisibility(View.GONE)
-                selectionBarContainer.setVisibility(View.VISIBLE)
+                searchBarContainer.visibility = View.GONE
+                selectionBarContainer.visibility = View.VISIBLE
 
-                selectionStatus.setText(selection.size().toString())
+                selectionStatus.text = String.format(Locale.getDefault(), "%d", selection.size())
 
                 actionButton.setText(R.string.backup_enqueue)
                 actionButton.setIconResource(R.drawable.ic_backup_enqueue)
 
-                toolbarActionButton.setClickable(true)
+                toolbarActionButton.isClickable = true
                 toolbarActionButton.setImageResource(R.drawable.ic_clear_selection)
                 toolbarActionButton.setColorFilter(Utils.getThemeColor(requireContext(), androidx.appcompat.R.attr.colorAccent))
 
@@ -228,15 +237,15 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
                         .translationY(mSearchBarOffset.toFloat())
                         .start()
             } else {
-                searchBarContainer.setVisibility(View.VISIBLE)
-                selectionBarContainer.setVisibility(View.GONE)
+                searchBarContainer.visibility = View.VISIBLE
+                selectionBarContainer.visibility = View.GONE
 
-                selectionStatus.setText("0")
+                selectionStatus.text = "0"
 
                 actionButton.setText(R.string.backup_filter)
                 actionButton.setIconResource(R.drawable.ic_filter)
 
-                toolbarActionButton.setClickable(false)
+                toolbarActionButton.isClickable = false
                 toolbarActionButton.setImageResource(R.drawable.ic_search)
                 toolbarActionButton.setColorFilter(Utils.getThemeColor(requireContext(), android.R.attr.textColorSecondary))
 
@@ -253,12 +262,12 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
                     if (mSearchBarScrollResponsePaused)
                         return
 
-                    if (dy == 0)
-                        mSearchBarOffset = 0
+                    mSearchBarOffset = if (dy == 0)
+                        0
                     else
-                        mSearchBarOffset = MathUtils.clamp(mSearchBarOffset - dy, -mSearchBar.getHeight(), 0)
+                        MathUtils.clamp(mSearchBarOffset - dy, -mSearchBar.height, 0)
 
-                    mSearchBar.setTranslationY(mSearchBarOffset.toFloat())
+                    mSearchBar.translationY = mSearchBarOffset.toFloat()
                 }
 
                 override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
@@ -266,8 +275,8 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
                         if (mSearchBarScrollResponsePaused)
                             return
 
-                        if (mSearchBarOffset != 0 && mSearchBarOffset != -mSearchBar.getHeight())
-                            recyclerView.smoothScrollBy(0, mSearchBarOffset - MathUtils.closest(mSearchBarOffset, 0, -mSearchBar.getHeight()))
+                        if (mSearchBarOffset != 0 && mSearchBarOffset != -mSearchBar.height)
+                            recyclerView.smoothScrollBy(0, mSearchBarOffset - MathUtils.closest(mSearchBarOffset, 0, -mSearchBar.height))
                     }
 
                 }
@@ -280,8 +289,8 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
                         val yOffset = recyclerView.computeVerticalScrollOffset()
                         if (mFocusedItemIndex == 0 && yOffset != 0) {
                             recyclerView.smoothScrollBy(0, -yOffset)
-                        } else if (mFocusedItemIndex == mAdapter.getItemCount() - 1) {
-                            recyclerView.smoothScrollToPosition(mAdapter.getItemCount() - 1)
+                        } else if (mFocusedItemIndex == mAdapter.itemCount - 1) {
+                            recyclerView.smoothScrollToPosition(mAdapter.itemCount - 1)
                         }
                     }
 
@@ -312,7 +321,7 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
         BackupManageAppActivity.start(requireContext(), backupApp.packageMeta().packageName)
     }
 
-    override fun onItemFocusChanged(hasFocus: Boolean, index: Int, backupApp: BackupApp) {
+    override fun onItemFocusChanged(hasFocus: Boolean, index: Int) {
         if (hasFocus)
             mFocusedItemIndex = index
     }
@@ -333,7 +342,7 @@ class BackupFragment : SaiBaseFragment(), BackupPackagesAdapter.OnItemInteractio
         }
     }
 
-    override fun onBatchBackupEnqueued(dialogTag: String?) {
+    override fun onBatchBackupEnqueued() {
         mViewModel.getSelection().clear()
         DonationSuggestionDialogFragment.showIfNeeded(requireContext(), getChildFragmentManager())
     }

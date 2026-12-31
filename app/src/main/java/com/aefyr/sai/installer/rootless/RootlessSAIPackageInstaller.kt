@@ -8,7 +8,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
-import android.os.Build
 import android.util.Log
 import android.util.SparseLongArray
 
@@ -30,13 +29,13 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
                 return
             when (intent.getIntExtra(RootlessSAIPIService.EXTRA_INSTALLATION_STATUS, -1)) {
                 RootlessSAIPIService.STATUS_SUCCESS -> {
-                    dispatchSessionUpdate(sessionId, SAIPackageInstaller.InstallationStatus.INSTALLATION_SUCCEED, intent.getStringExtra(RootlessSAIPIService.EXTRA_PACKAGE_NAME))
+                    dispatchSessionUpdate(sessionId, InstallationStatus.INSTALLATION_SUCCEED, intent.getStringExtra(RootlessSAIPIService.EXTRA_PACKAGE_NAME))
                     val ongoing = getOngoingInstallation()
                     if (ongoing != null && sessionId == ongoing.getId())
                         installationCompleted()
                 }
                 RootlessSAIPIService.STATUS_FAILURE -> {
-                    dispatchSessionUpdate(sessionId, SAIPackageInstaller.InstallationStatus.INSTALLATION_FAILED, intent.getStringExtra(RootlessSAIPIService.EXTRA_ERROR_DESCRIPTION))
+                    dispatchSessionUpdate(sessionId, InstallationStatus.INSTALLATION_FAILED, intent.getStringExtra(RootlessSAIPIService.EXTRA_ERROR_DESCRIPTION))
                     val ongoing = getOngoingInstallation()
                     if (ongoing != null && sessionId == ongoing.getId())
                         installationCompleted()
@@ -45,7 +44,7 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
         }
     }
 
-    private lateinit var mPackageInstaller: PackageInstaller
+    private var mPackageInstaller: PackageInstaller = getContext().packageManager.packageInstaller
 
     /**
      * Maps Android PackageInstaller session id to SAIPackageInstaller QueuedInstallation id
@@ -53,23 +52,21 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
     private val mSessionsMap = SparseLongArray()
 
     init {
-        mPackageInstaller = getContext().getPackageManager().getPackageInstaller()
         val filter = IntentFilter(RootlessSAIPIService.ACTION_INSTALLATION_STATUS_NOTIFICATION)
         ContextCompat.registerReceiver(getContext(), mFurtherInstallationEventsReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         sInstance = this
     }
 
     @SuppressLint("DefaultLocale")
-    override fun installApkFiles(aApkSource: ApkSource) {
+    override fun installApkFiles(apkSource: ApkSource) {
         cleanOldSessions()
 
         var session: PackageInstaller.Session? = null
         try {
-            aApkSource.use { apkSource ->
+            apkSource.use { source ->
                 val sessionParams = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
                 sessionParams.setInstallLocation(PreferencesHelper.getInstance(getContext()).getInstallLocation())
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    sessionParams.setInstallReason(PackageManager.INSTALL_REASON_USER)
+                sessionParams.setInstallReason(PackageManager.INSTALL_REASON_USER)
 
                 val sessionID = mPackageInstaller.createSession(sessionParams)
                 mSessionsMap.put(sessionID, getOngoingInstallation()!!.getId())
@@ -77,9 +74,9 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
                 val openedSession = mPackageInstaller.openSession(sessionID)
                 session = openedSession
                 var currentApkFile = 0
-                while (apkSource.nextApk()) {
-                    apkSource.openApkInputStream().use { inputStream ->
-                        openedSession.openWrite(String.format("%d.apk", currentApkFile++), 0, apkSource.getApkLength()).use { outputStream ->
+                while (source.nextApk()) {
+                    source.openApkInputStream().use { inputStream ->
+                        openedSession.openWrite(String.format("%d.apk", currentApkFile++), 0, source.getApkLength()).use { outputStream ->
                             IOUtils.copyStream(inputStream, outputStream)
                             openedSession.fsync(outputStream)
                         }
@@ -88,7 +85,7 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
 
                 val callbackIntent = Intent(getContext(), RootlessSAIPIService::class.java)
                 val pendingIntent = PendingIntent.getService(getContext(), 0, callbackIntent, PendingIntent.FLAG_IMMUTABLE)
-                openedSession.commit(pendingIntent.getIntentSender())
+                openedSession.commit(pendingIntent.intentSender)
             }
         } catch (e: Exception) {
             Log.w(TAG, e)
@@ -103,9 +100,9 @@ class RootlessSAIPackageInstaller private constructor(c: Context) : SAIPackageIn
         var cleanedSessions = 0
         val start = System.currentTimeMillis()
 
-        for (sessionInfo in mPackageInstaller.getMySessions()) {
+        for (sessionInfo in mPackageInstaller.mySessions) {
             try {
-                mPackageInstaller.abandonSession(sessionInfo.getSessionId())
+                mPackageInstaller.abandonSession(sessionInfo.sessionId)
                 cleanedSessions++
             } catch (e: Exception) {
                 Log.w(TAG, "Unable to abandon session", e)

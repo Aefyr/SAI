@@ -26,12 +26,11 @@
     <string name="installer_app_installed">App installiert</string>
     <string name="installer_open">Öffnen</string>
     <string name="installer_app_installed_full">%s wurde installiert</string>
-    <string name="installer_no_root">Root-Rechte können nicht erlangt werden. Fahre ohne Root-Rechte fort</string>
     <string name="installer_error_generic">Installation fehlgeschlagen</string>
     <string name="installer_error_aborted">Installation vom Benutzer abgebrochen</string>
     <string name="installer_error_blocked">Installation wurde von %s blockiert</string>
     <string name="installer_error_blocked_device">gerät</string>
-    <string name="installer_error_conflict">Installation der App nicht möglich, da bereits eine andere App mit dem selben Paketnamen installiert ist</string>
+    <string name="installer_error_conflict">Installation der App nicht möglich, da bereits eine andere App mit demselben Paketnamen installiert ist</string>
     <string name="installer_error_incompatible">App ist mit diesem Gerät nicht kompatibel</string>
     <string name="installer_error_bad_apks">Ungültige APK Dateien ausgewählt</string>
     <string name="installer_error_storage">Nicht genug Speicherplatz zum Installieren der App vorhanden</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Installer (ohne Root) Fehler:\n\n %s</string>
     <string name="installer_error_root_no_root">Root-Rechte können nicht erlangt werden</string>
     <string name="installer_error_shizuku_unavailable">Auf Shizuku Server konnte nicht zugegriffen werden. Bitte stelle sicher das dieser läuft und SAI berechtigt ist diesen zu nutzen</string>
-    <string name="installer_error_while_extracting">Fehler beim extrahieren von APK-Dateien aus ZIP-Archiv: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP-Archiv enthält keine APK-Dateien</string>
     <string name="installer_error_mixed_extensions">Du musst entweder eine .zip-/.apks-Datei oder mehrere .apk-Dateien auswählen</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Du musst eine oder mehrere .apk-/.apks-/.zip-Dateien auswählen und unterschiedliche Dateierweiterungen sind nicht erlaubt</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Du musst entweder eine .zip/.apks-Datei oder mehrere .apk-Dateien auswählen</string>
     <string name="installer_error_unknown_apk_size">Größe der APK konnte aus dem Archiv nicht abgerufen werden. Bitte aktiviere \"APKs aus Archiv extrahieren\" und versuche es erneut</string>
     <string name="installer_select_theme">Theme auswählen</string>
     <string name="installer_device">Gerät</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Sichern</string>
     <string name="backup_batch_backup">Stapelsicherung</string>
     <string name="backup_backup_export_in_progress_2">Sicherung in Arbeit, %d verbleibende Aufgaben</string>
-    <string name="backup_backup_in_progress">Sichern von %s...</string>
+    <string name="backup_backup_in_progress">Sichern von %s…</string>
     <string name="backup_backup_success">Sicherung von %s erfolgreich</string>
     <string name="backup_backup_failed">Sicherung von %s fehlgeschlagen</string>
     <string name="backup_batch_backup_completed">Stapelsicherung abgeschlossen</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">Sicherung von %d Apps fehlgeschlagen</string>
     <string name="backup_batch_backup_result_cancelled">Sicherung von %d Apps wurde abgebrochen</string>
     <string name="backup_search_hint">Apps suchen</string>
-    <string name="backup_search_splits_only">Nur getrennte APKs</string>
-    <string name="backup_search_show_system_apps">System-Apps anzeigen</string>
-    <string name="backup_warning"><b>Die Verwaltung von Sicherungen befindet sich derzeit in der Testphase. Bitte berichte Fehler im Repositorium von SAI auf GitHub (den Link findest Du unter Über)</b>\n\n<b>Dateiformat der Sicherungen</b>\nSAI sichert Apps als .apks-Dateien (es handelt sich um eine ZIP-Datei mit .apk-Dateien) mit einigen Informationen über Metadaten welche zum Archiv hinzugefügt werden (bspw. App-Name und Symbol). Gesicherte .apks-Dateien können können weiterhin normal als .apks-Dateien installiert werden (weil es sich um normale .apks-Dateien handelt, welche zwar zusätzliche Dateien im Archiv enthalten, die bei der Installation aber ignoriert werden)\n\n<b>Was wird gesichert?</b>\nDerzeit sichert SAI nur APK-Dateien (nicht gesichert werden data/obb/etc)\n\n<b>Externe Änderungen des Sicherungsverzeichnisses</b>\nSAI führt automatisch keine Überwachung von Änderungen an Sicherungsdateien im Sicherungsverzeichnis durch. Wenn Du die Sicherungsdateien außerhalb von SAI verändert hast, benutze die Option zur Indizierung im 3-Punkte-Menü am oberen rechten Rand des Sicherungsbildschirms.\n\n<b>Du kannst diese Hilfe jederzeit über das 3-Punkte-Menü am oberen rechten Rand des Sicherungsbildschirms anzeigen</b></string>
+    <string name="backup_warning"><b>Die Verwaltung von Sicherungen befindet sich derzeit in der Testphase. Bitte berichte Fehler im Repositorium von SAI auf GitHub (den Link findest Du unter Über)</b>\n\n<b>Dateiformat der Sicherungen</b>\nSAI sichert Apps als .apks-Dateien (es handelt sich um eine ZIP-Datei mit .apk-Dateien) mit einigen Informationen über Metadaten welche zum Archiv hinzugefügt werden (bspw. App-Name und Symbol). Gesicherte .apks-Dateien können weiterhin normal als .apks-Dateien installiert werden (weil es sich um normale .apks-Dateien handelt, welche zwar zusätzliche Dateien im Archiv enthalten, die bei der Installation aber ignoriert werden)\n\n<b>Was wird gesichert?</b>\nDerzeit sichert SAI nur APK-Dateien (nicht gesichert werden data/obb/etc)\n\n<b>Externe Änderungen des Sicherungsverzeichnisses</b>\nSAI führt automatisch keine Überwachung von Änderungen an Sicherungsdateien im Sicherungsverzeichnis durch. Wenn Du die Sicherungsdateien außerhalb von SAI verändert hast, benutze die Option zur Indizierung im 3-Punkte-Menü am oberen rechten Rand des Sicherungsbildschirms.\n\n<b>Du kannst diese Hilfe jederzeit über das 3-Punkte-Menü am oberen rechten Rand des Sicherungsbildschirms anzeigen</b></string>
     <string name="backup_export_all_splits">Alle Split-APKs sichern</string>
     <string name="backup_export_all_splits_prompt">Möchtest Du alle Split-APKs sichern?</string>
     <string name="backup_export_selected_apps_prompt">Möchtest Du die %d ausgewählte(n) Apps sichern?</string>
-    <string name="backup_preparing">Bereite Apps vor...</string>
+    <string name="backup_preparing">Bereite Apps vor…</string>
     <string name="backup_enqueue">Sichern</string>
     <string name="backup_dialog_title">Split-APK-Teile für Sicherung auswählen</string>
     <string name="backup_load_splits_error">Getrennte APK-Teile konnte nicht abgerufen werden</string>
-    <string name="backup_splits_loading">Lade...</string>
     <string name="backup_filter">Filter</string>
     <string name="backup_filter_common_option_doesnt_matter">Egal</string>
     <string name="backup_filter_common_option_yes">Ja</string>
-    <string name="backup_filter_common_option_no">Nein</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">System App</string>
     <string name="backup_filter_sort">Sortieren</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">System App</string>
     <string name="backup_app_feature_install_date">Installiert am: %s</string>
     <string name="backup_app_feature_update_date">Aktualisiert am: %s</string>
-    <string name="backup_selection_cleared_notice">Die Auswahl wurde aufgrund der Aktualisierung der App-Liste gelöscht</string>
     <string name="backup_reindex">Sicherungen neu indizieren</string>
-    <string name="backup_indexing">Backups (%1$d/%2$d) werden indiziert...</string>
-    <string name="backup_app_details_loading">Lade...</string>
+    <string name="backup_indexing">Backups (%1$d/%2$d) werden indiziert…</string>
+    <string name="backup_app_details_loading">Lade…</string>
     <string name="backup_app_details_error">App konnte nicht geladen werden oder wurde gelöscht</string>
     <string name="backup_app_details_backup">Sichern</string>
     <string name="backup_app_details_delete">Löschen</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Lokaler Speicher</string>
     <string name="backup_lbs_warning_no_dir">Bitte wähle ein Verzeichnis zum Speichern von Sicherungen aus. .apks-Dateien die mit SAI 3.10+ exportiert werden, werden als Backups indiziert. Standardverzeichnis für Sicherungen die mit einer Version früher als SAI 4.0 erstellt wurden, befinden sich im internen Speicher &gt; SAI</string>
     <string name="backup_lbs_select_dir">Verzeichnis auswählen</string>
-    <string name="backup_lbs_current_dir">Aktuelles Sicherungsverzeichnis: %s\n\nHinweis: SAI wird nur Sicherungen aus dem aktuell ausgewählten Verzeichnis anzeigen.</string>
     <string name="backup_settings">Sicherungseinstellungen</string>
     <string name="backup_open_app_in_system_settings">In den Systemeinstellungen öffnen</string>
     <string name="backup_open_app_in_system_settings_error">App kann in den Systemeinstellungen nicht geöffnet werden</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">Wenn APKs ausgewählt werden\nAktuell: %s</string>
     <string name="settings_main_pick_dir">Verzeichnis wählen</string>
     <string name="settings_main_about">Über</string>
-    <string name="settings_main_use_root">Root benutzen</string>
-    <string name="settings_main_use_root_summary">Versuche Root-Installer zu nutzen. Wenn SAI keine Root-Rechte erlangen konnten wird der Installer ohne Root-Rechte verwendet</string>
     <string name="settings_main_use_root_error">Root-Rechte können nicht erlangt werden</string>
     <string name="settings_main_sign_apks">APKs signieren</string>
     <string name="settings_main_sign_apks_summary">APKs vor dem Installieren signieren</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Das Verwenden der ZipFile API zum lesen von ZIP-Archiven (einschließlich .apks-Dateien) behebt Kompatibilitätsprobleme mit einigen Archiven. Es ist nicht empfohlen diese Einstellung zu aktivieren, wenn keine Fehlermeldungen im Installer auftreten</string>
     <string name="settings_main_use_brute_parser">Ersatzfunktion für APK-Analyse</string>
     <string name="settings_main_use_brute_parser_summary">Im Pro Modus, wenn SAI keine Metadaten (z.B. Symbol und Titel) in der Quelldatei einer App findet (z.B. .apks oder ZIP-Archive), dann wird die Basis-APK in eine temporäre Datei kopiert und beim analysieren versucht, die Metadaten der App direkt abzufragen. SAI wird keine APKs kopieren und analysieren die größer als 100MB sind</string>
-    <string name="settings_main_reset_one_time_warnings">Einmalige Warnungen zurücksetzen</string>
     <string name="settings_main_installer">Installer</string>
     <string name="settings_main_installer_summary">Genutzter Installer für APKs-Installation.\nAktuell: %s</string>
     <string name="settings_main_installer_error_no_shizuku">Du hast Shizuku nicht installiert. Bitte über Google Play beziehen und einrichten</string>
@@ -251,7 +239,7 @@
     <string name="sss_custom_install_create_title">Benutzerdefinierter Install-Create Befehl</string>
     <string name="sss_custom_install_create_summary">Benutzerdefinierter Install-Create Befehl, welcher für das erstellen der PM-Sitzung im Root- und Shikuzu-Installer benutzt wird. Der Befehl darf kein Leerzeichen, außer denen zum trennen der Argumente enthalten. (\'Leerzeichen in Anführungseichen\' werden ebenfalls in Argumente aufgeteilt). \"null\" zum Deaktivieren eingeben</string>
     <string name="sss_fake_backup_timestamp">Zeitstempel der Sicherung fälschen</string>
-    <string name="sss_fake_backup_timestamp_summary">Fügt der Sicherung den konstanten Zeitstempel (Jan 1 2000, 00:00) hinzu. Erzeugt gleiche Hashwerte von Sicherungsdateien der selben APK-Dateien. SAI wird daher nicht wissen, welche Sicherung die zuletzt erstellte ist</string>
+    <string name="sss_fake_backup_timestamp_summary">Fügt der Sicherung den konstanten Zeitstempel (Jan 1 2000, 00:00) hinzu. Erzeugt gleiche Hashwerte von Sicherungsdateien derselben APK-Dateien. SAI wird daher nicht wissen, welche Sicherung die zuletzt erstellte ist</string>
     <string name="sss_test_crash">Absturz der App testen</string>
     <string name="mi_continue_countdown">Du kannst in %d s fortfahren.</string>
     <string name="mi_continue">Fortfahren</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Hilf beim Übersetzen von SAI</string>
     <string name="about_privacy">Datenschutzrichtlinie</string>
     <string name="about_eula">Endbenutzer-Lizenzvereinbarung</string>
+    <string name="backup_manage_app_back">Zurück</string>
+    <string name="backup_manage_app_more_options">Weitere Optionen</string>
 </resources>

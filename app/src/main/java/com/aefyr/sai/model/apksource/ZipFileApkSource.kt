@@ -18,7 +18,7 @@ import java.util.zip.ZipFile
  */
 class ZipFileApkSource(context: Context, zipFileDescriptor: FileDescriptor) : ZipBackedApkSource {
 
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
     private val mZipFileDescriptor: FileDescriptor = zipFileDescriptor
 
     private var mTempFile: File? = null
@@ -37,7 +37,7 @@ class ZipFileApkSource(context: Context, zipFileDescriptor: FileDescriptor) : Zi
         mCurrentEntry = null
         while (mCurrentEntry == null && mZipEntries!!.hasMoreElements()) {
             val nextEntry = mZipEntries!!.nextElement()
-            if (!nextEntry.isDirectory && nextEntry.getName().lowercase().endsWith(".apk")) {
+            if (!nextEntry.isDirectory && nextEntry.name.lowercase().endsWith(".apk")) {
                 mCurrentEntry = nextEntry
                 mSeenApkFile = true
             }
@@ -72,7 +72,7 @@ class ZipFileApkSource(context: Context, zipFileDescriptor: FileDescriptor) : Zi
     }
 
     override fun getApkLength(): Long {
-        return mCurrentEntry!!.getSize()
+        return mCurrentEntry!!.size
     }
 
     override fun getApkName(): String {
@@ -80,7 +80,7 @@ class ZipFileApkSource(context: Context, zipFileDescriptor: FileDescriptor) : Zi
     }
 
     override fun getApkLocalPath(): String {
-        return mCurrentEntry!!.getName()
+        return mCurrentEntry!!.name
     }
 
     override fun close() {
@@ -92,15 +92,15 @@ class ZipFileApkSource(context: Context, zipFileDescriptor: FileDescriptor) : Zi
     }
 
     override fun getAppName(): String? {
-        try {
-            return mZipFileDescriptor.name()
+        return try {
+            mZipFileDescriptor.name()
         } catch (e: Exception) {
-            return null
+            null
         }
     }
 
     private fun createTempFile(): File {
-        var tempFile = File(mContext.getFilesDir(), "ZipFileApkSource")
+        var tempFile = File(mContext.filesDir, "ZipFileApkSource")
         tempFile.mkdir()
         tempFile = File(tempFile, System.currentTimeMillis().toString() + ".zip")
         return tempFile

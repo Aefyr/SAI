@@ -5,7 +5,6 @@ import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.util.Log
-import androidx.annotation.Nullable
 import androidx.documentfile.provider.DocumentFile
 import com.aefyr.sai.model.common.PackageMeta
 import com.aefyr.sai.utils.BackupNameFormat
@@ -29,15 +28,14 @@ class LocalBackupUtils {
          * @return
          */
         @SuppressLint("DefaultLocale")
-        @Nullable
         @JvmStatic
         fun createBackupFile(c: Context, backupDirUri: Uri, packageMeta: PackageMeta, apksFile: Boolean): Uri? {
 
             val extension = if (apksFile) "apks" else "apk"
 
-            if (ContentResolver.SCHEME_FILE == backupDirUri.getScheme()) {
-                return createBackupUriViaFileIO(c, File(Objects.requireNonNull(backupDirUri.getPath())), packageMeta, extension)
-            } else if (ContentResolver.SCHEME_CONTENT == backupDirUri.getScheme()) {
+            if (ContentResolver.SCHEME_FILE == backupDirUri.scheme) {
+                return createBackupUriViaFileIO(c, File(Objects.requireNonNull(backupDirUri.path)), packageMeta, extension)
+            } else if (ContentResolver.SCHEME_CONTENT == backupDirUri.scheme) {
                 return createBackupUriViaSaf(c, backupDirUri, packageMeta, extension)
             }
 
@@ -45,10 +43,9 @@ class LocalBackupUtils {
         }
 
         @SuppressLint("DefaultLocale")
-        @Nullable
         private fun createBackupUriViaFileIO(c: Context, backupsDir: File, packageMeta: PackageMeta, extension: String): Uri? {
             if (!backupsDir.exists() && !backupsDir.mkdir()) {
-                Log.e(TAG, "Unable to mkdir:" + backupsDir.toString())
+                Log.e(TAG, "Unable to mkdir:$backupsDir")
                 return null
             }
 
@@ -73,7 +70,6 @@ class LocalBackupUtils {
         }
 
         @SuppressLint("DefaultLocale")
-        @Nullable
         private fun createBackupUriViaSaf(c: Context, backupDirUri: Uri, packageMeta: PackageMeta, extension: String): Uri? {
             val backupDirFile = DocumentFile.fromTreeUri(c, backupDirUri)
                 ?: return null
@@ -93,7 +89,7 @@ class LocalBackupUtils {
             val backupFile = backupDirFile.createFile("saf/sucks", FileUtils.buildValidFatFilename(actualBackupFileName))
                 ?: return null
 
-            return backupFile.getUri()
+            return backupFile.uri
         }
 
         private fun getFileNameForPackageMeta(c: Context, packageMeta: PackageMeta): String {

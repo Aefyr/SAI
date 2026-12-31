@@ -6,7 +6,8 @@
     android:layout_height="wrap_content"
     app:shimmer_auto_start="false"
     app:shimmer_duration="1500"
-    app:shimmer_base_alpha="0.5">
+    app:shimmer_base_alpha="0.5"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/container_item_installer_session"
@@ -35,7 +36,7 @@
                 android:scaleType="fitCenter" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="8dp"
@@ -48,7 +49,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="marquee"
                     android:singleLine="true"
-                    android:text="TextView"
+                    tools:text="TextView"
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
 
                 <TextView
@@ -57,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="marquee"
                     android:singleLine="true"
-                    android:text="TextView" />
+                    tools:text="TextView" />
             </LinearLayout>
 
             <androidx.appcompat.widget.AppCompatImageView

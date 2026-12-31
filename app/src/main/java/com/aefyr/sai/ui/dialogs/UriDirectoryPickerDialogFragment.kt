@@ -17,6 +17,7 @@ import com.github.angads25.filepicker.model.DialogProperties
 
 import java.io.File
 
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FilePickerDialogFragment.OnFilesSelectedListener {
 
     private var mPendingFilePicker: FilePickerDialogFragment? = null
@@ -50,7 +51,7 @@ class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FileP
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         if (requestCode == PermissionsUtils.REQUEST_CODE_STORAGE_PERMISSIONS) {
-            if (grantResults.size == 0 || grantResults[0] == PackageManager.PERMISSION_DENIED)
+            if (grantResults.isEmpty() || grantResults[0] == PackageManager.PERMISSION_DENIED)
                 AlertsUtils.showAlert(this, R.string.error, R.string.permissions_required_storage)
             else {
                 val pendingFilePicker = mPendingFilePicker
@@ -70,8 +71,8 @@ class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FileP
                 return
 
             val resultData = requireNotNull(data)
-            val backupDirUri = requireNotNull(resultData.getData())
-            requireContext().getContentResolver().takePersistableUriPermission(backupDirUri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            val backupDirUri = requireNotNull(resultData.data)
+            requireContext().contentResolver.takePersistableUriPermission(backupDirUri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
 
             onDirectoryPicked(backupDirUri)
         }
@@ -79,8 +80,7 @@ class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FileP
 
     private fun onDirectoryPicked(dirUri: Uri) {
         val listener = Utils.getParentAs(this, OnDirectoryPickedListener::class.java)
-        if (listener != null)
-            listener.onDirectoryPicked(getTag(), dirUri)
+        listener?.onDirectoryPicked(tag, dirUri)
 
         dismiss()
     }
@@ -89,7 +89,7 @@ class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FileP
         when (tag) {
             "backup_dir" -> onDirectoryPicked(Uri.Builder()
                 .scheme("file")
-                .path(files[0].getAbsolutePath())
+                .path(files[0].absolutePath)
                 .build())
         }
     }
@@ -108,7 +108,10 @@ class UriDirectoryPickerDialogFragment : SingleChoiceListDialogFragment(), FileP
             val fragment = UriDirectoryPickerDialogFragment()
 
             val args = Bundle()
-            args.putParcelable(SingleChoiceListDialogFragment.ARG_PARAMS, SingleChoiceListDialogFragment.DialogParams(context.getText(R.string.settings_main_backup_backup_dir_dialog), R.array.backup_dir_selection_methods))
+            args.putParcelable(
+                ARG_PARAMS,
+                DialogParams(context.getText(R.string.settings_main_backup_backup_dir_dialog), R.array.backup_dir_selection_methods)
+            )
             fragment.setArguments(args)
 
             return fragment

@@ -9,14 +9,13 @@ import java.io.InputStream
 
 class ContentUriFileDescriptor(c: Context, contentUri: Uri) : FileDescriptor {
 
-    private val mContentResolver: ContentResolver = c.getContentResolver()
+    private val mContentResolver: ContentResolver = c.contentResolver
     private val mContentUri: Uri = contentUri
     private val mDocumentFile: DocumentFile? = SafUtils.docFileFromSingleUriOrFileUri(c, contentUri)
 
     override fun name(): String {
-        val name = mDocumentFile!!.getName()
-        if (name == null)
-            throw BadContentProviderException("DISPLAY_NAME column is null")
+        val name = mDocumentFile!!.name
+            ?: throw BadContentProviderException("DISPLAY_NAME column is null")
 
         return name
     }

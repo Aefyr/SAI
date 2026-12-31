@@ -64,6 +64,7 @@
                     android:background="@android:color/transparent"
                     android:ems="10"
                     android:hint="@string/backup_search_hint"
+                    android:importantForAutofill="no"
                     android:includeFontPadding="false"
                     android:inputType="text"
                     android:padding="4dp"

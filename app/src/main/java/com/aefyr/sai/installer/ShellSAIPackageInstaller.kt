@@ -32,6 +32,7 @@ abstract class ShellSAIPackageInstaller protected constructor(c: Context) : SAIP
     private val mIsAwaitingBroadcast: AtomicBoolean = AtomicBoolean(false)
 
     private val mPackageInstalledBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        @Suppress("DEPRECATION")
         override fun onReceive(context: Context, intent: Intent) {
             Log.d(TAG, intent.toString())
             if (!mIsAwaitingBroadcast.get())
@@ -39,10 +40,10 @@ abstract class ShellSAIPackageInstaller protected constructor(c: Context) : SAIP
 
             val installedPackage: String
             try {
-                installedPackage = intent.getDataString()!!.replace("package:", "")
-                val installerPackage = getContext().getPackageManager().getInstallerPackageName(installedPackage)
-                Log.d(TAG, "installerPackage=" + installerPackage)
-                if (!BuildConfig.APPLICATION_ID.equals(installerPackage))
+                installedPackage = intent.dataString!!.replace("package:", "")
+                val installerPackage = getContext().packageManager.getInstallerPackageName(installedPackage)
+                Log.d(TAG, "installerPackage=$installerPackage")
+                if (BuildConfig.APPLICATION_ID != installerPackage)
                     return
             } catch (e: Exception) {
                 Log.wtf(TAG, e)
@@ -109,7 +110,7 @@ abstract class ShellSAIPackageInstaller protected constructor(c: Context) : SAIP
     private fun getSessionInfo(apkSource: ApkSource): String {
         var saiVersion: String? = "???"
         try {
-            saiVersion = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0).versionName
+            saiVersion = getContext().packageManager.getPackageInfo(getContext().packageName, 0).versionName
         } catch (e: PackageManager.NameNotFoundException) {
             Log.wtf(TAG, "Unable to get SAI version", e)
         }
@@ -125,7 +126,7 @@ abstract class ShellSAIPackageInstaller protected constructor(c: Context) : SAIP
             val args = ArrayList(customInstallCreateCommand.split(" "))
             val command = args.removeAt(0)
             commandsToAttempt.add(Shell.Command(command, *args.toTypedArray()))
-            Logs.d(TAG, "Using custom install-create command: " + customInstallCreateCommand)
+            Logs.d(TAG, "Using custom install-create command: $customInstallCreateCommand")
         } else {
             commandsToAttempt.add(Shell.Command("pm", "install-create", "-r", "--install-location", installLocation, "-i", getShell().makeLiteral(BuildConfig.APPLICATION_ID)))
             commandsToAttempt.add(Shell.Command("pm", "install-create", "-r", "-i", getShell().makeLiteral(BuildConfig.APPLICATION_ID)))
@@ -168,7 +169,7 @@ abstract class ShellSAIPackageInstaller protected constructor(c: Context) : SAIP
             val sessionIdPattern = Pattern.compile("(\\d+)")
             val sessionIdMatcher = sessionIdPattern.matcher(commandResult)
             sessionIdMatcher.find()
-            return sessionIdMatcher.group(1).toInt()
+            return sessionIdMatcher.group(1)!!.toInt()
         } catch (e: Exception) {
             Log.w(TAG, commandResult, e)
             return null

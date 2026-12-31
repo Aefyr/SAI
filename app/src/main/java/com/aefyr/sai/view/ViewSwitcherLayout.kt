@@ -2,7 +2,6 @@ package com.aefyr.sai.view
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.View
 import android.widget.FrameLayout
 import androidx.annotation.IdRes
 
@@ -17,9 +16,9 @@ class ViewSwitcherLayout @JvmOverloads constructor(
      * Show the view with [viewId] id and hide all others
      */
     fun setShownView(@IdRes viewId: Int) {
-        for (i in 0 until getChildCount()) {
+        for (i in 0 until childCount) {
             val child = getChildAt(i)
-            child.setVisibility(if (child.getId() == viewId) View.VISIBLE else View.GONE)
+            child.visibility = if (child.id == viewId) VISIBLE else GONE
         }
     }
 

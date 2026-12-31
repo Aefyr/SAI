@@ -8,7 +8,7 @@
     android:clickable="false"
     android:focusable="false"
     android:padding="4dp"
-    android:text="Last updated: 08.08.18 22:33"
+    tools:text="Last updated: 08.08.18 22:33"
     android:textAppearance="@style/FeatureChipTextAppearance"
     android:textColor="?colorPrimary"
     app:chipBackgroundColor="?colorAccent"
@@ -16,4 +16,5 @@
     app:chipIconTint="?colorPrimary"
     app:chipMinHeight="1dp"
     app:chipMinTouchTargetSize="1dp"
-    app:iconStartPadding="8dp" />
+    app:iconStartPadding="8dp"
+    xmlns:tools="http://schemas.android.com/tools"/>

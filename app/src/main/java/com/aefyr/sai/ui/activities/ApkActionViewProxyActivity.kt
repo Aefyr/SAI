@@ -10,14 +10,14 @@ class ApkActionViewProxyActivity : ThemedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (!Intent.ACTION_VIEW.equals(getIntent().getAction()) || getIntent().getData() == null) {
+        if (Intent.ACTION_VIEW != intent.action || intent.data == null) {
             finish()
             return
         }
 
         val mainActivityIntent = Intent(this, MainActivity::class.java)
-        mainActivityIntent.setAction(getIntent().getAction())
-        mainActivityIntent.setData(getIntent().getData())
+        mainActivityIntent.setAction(intent.action)
+        mainActivityIntent.setData(intent.data)
         startActivity(mainActivityIntent)
 
         finish()

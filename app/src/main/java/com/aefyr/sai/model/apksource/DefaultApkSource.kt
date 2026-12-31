@@ -11,7 +11,7 @@ class DefaultApkSource(apkFileDescriptors: List<FileDescriptor>) : ApkSource {
     private var mCurrentApk: FileDescriptor? = null
 
     override fun nextApk(): Boolean {
-        if (mApkFileDescriptors.size == 0)
+        if (mApkFileDescriptors.isEmpty())
             return false
 
         mCurrentApk = mApkFileDescriptors.removeAt(0)
@@ -36,7 +36,7 @@ class DefaultApkSource(apkFileDescriptors: List<FileDescriptor>) : ApkSource {
 
     override fun getAppName(): String? {
         return try {
-            if (mApkFileDescriptors.size == 1) mApkFileDescriptors.get(0).name() else null
+            if (mApkFileDescriptors.size == 1) mApkFileDescriptors[0].name() else null
         } catch (e: Exception) {
             Log.w("DefaultApkSource", "Unable to get app name", e)
             null

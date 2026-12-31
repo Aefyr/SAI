@@ -2,8 +2,8 @@ package com.aefyr.sai.installerx.resolver.appmeta.brute
 
 import android.content.Context
 import android.net.Uri
+import androidx.core.content.pm.PackageInfoCompat
 import android.util.Log
-import androidx.annotation.Nullable
 import com.aefyr.sai.installerx.resolver.appmeta.AppMeta
 import com.aefyr.sai.installerx.resolver.appmeta.AppMetaExtractor
 import com.aefyr.sai.installerx.resolver.meta.ApkSourceFile
@@ -18,17 +18,15 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.DigestInputStream
 import java.security.MessageDigest
-import java.util.Objects
 
 /**
  * Extracts AppMeta from an APK directly, currently not very efficient since it copies the APK to a temp file
  */
 //TODO probably make a shared cache for all app meta extractors
 class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
-    private val mContext: Context = c.getApplicationContext()
+    private val mContext: Context = c.applicationContext
 
     //TODO maybe cache meta somehow
-    @Nullable
     override fun extract(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta? {
         try {
             val cachedAppMeta = findCachedMeta(apkSourceFile, baseApkEntry)
@@ -47,7 +45,6 @@ class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
         }
     }
 
-    @Nullable
     private fun findCachedMeta(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta? {
         val apkHash = getStreamHash(apkSourceFile.openEntryInputStream(baseApkEntry))
 
@@ -95,12 +92,13 @@ class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
             }
             val apkHash = Utils.bytesToHex(messageDigest.digest())
 
-            val pm = mContext.getPackageManager()
-            val packageInfo = Objects.requireNonNull(pm.getPackageArchiveInfo(file.getAbsolutePath(), 0))!!
+            val pm = mContext.packageManager
+            val packageInfo =
+                pm.getPackageArchiveInfo(file.absolutePath, 0)!!
 
             val applicationInfo = packageInfo.applicationInfo!!
-            applicationInfo.sourceDir = file.getAbsolutePath()
-            applicationInfo.publicSourceDir = file.getAbsolutePath()
+            applicationInfo.sourceDir = file.absolutePath
+            applicationInfo.publicSourceDir = file.absolutePath
 
             val label = applicationInfo.loadLabel(pm).toString()
 
@@ -121,7 +119,7 @@ class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
 
             val appMeta = AppMeta.Builder()
                 .setPackageName(packageInfo.packageName)
-                .setVersionCode(packageInfo.versionCode.toLong())
+                .setVersionCode(PackageInfoCompat.getLongVersionCode(packageInfo))
                 .setVersionName(packageInfo.versionName)
                 .setAppName(label)
                 .setIconUri(iconUri)
@@ -133,8 +131,7 @@ class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
 
             return appMeta
         } finally {
-            if (apkFile != null)
-                apkFile.delete()
+            apkFile?.delete()
         }
     }
 
@@ -180,7 +177,7 @@ class BruteAppMetaExtractor(c: Context) : AppMetaExtractor {
     }
 
     private fun getCacheDir(): File {
-        val cacheDir = File(mContext.getCacheDir(), "BruteAppMetaExtractor.CachedMeta")
+        val cacheDir = File(mContext.cacheDir, "BruteAppMetaExtractor.CachedMeta")
         if (!cacheDir.exists() && !cacheDir.mkdir())
             throw RuntimeException("Unable to create cache dir")
 

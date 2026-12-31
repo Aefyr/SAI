@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.HandlerThread
-import androidx.documentfile.provider.DocumentFile
 import com.aefyr.sai.backup2.backuptask.config.SingleBackupTaskConfig
 import com.aefyr.sai.backup2.impl.storage.ApksBackupStorage
 import com.aefyr.sai.installer.ApkSourceBuilder
@@ -18,7 +17,7 @@ class LocalBackupStorage internal constructor(
     private val mProvider: LocalBackupStorageProvider,
     context: Context
 ) : ApksBackupStorage(), LocalBackupStorageProvider.OnConfigChangeListener {
-    private val mContext: Context = context.getApplicationContext()
+    private val mContext: Context = context.applicationContext
 
     private val mWorkerHandlerThread: HandlerThread = HandlerThread("LocalBackupStorage.Worker")
     private val mWorkerHandler: Handler
@@ -34,33 +33,32 @@ class LocalBackupStorage internal constructor(
         return mProvider.getId()
     }
 
-    protected override fun getContext(): Context {
+    override fun getContext(): Context {
         return mContext
     }
 
-    protected override fun createFileForTask(config: SingleBackupTaskConfig): Uri {
+    override fun createFileForTask(config: SingleBackupTaskConfig): Uri {
         val backupFileUri = LocalBackupUtils.createBackupFile(mContext, getBackupDirUriOrThrow(), config.packageMeta(), !config.exportMode())
             ?: throw Exception("Unable to create backup file")
 
         return namespaceUri(backupFileUri)
     }
 
-    protected override fun openFileOutputStream(uri: Uri): OutputStream {
-        return mContext.getContentResolver().openOutputStream(deNamespaceUri(uri))!!
+    override fun openFileOutputStream(uri: Uri): OutputStream {
+        return mContext.contentResolver.openOutputStream(deNamespaceUri(uri))!!
     }
 
-    protected override fun openFileInputStream(uri: Uri): InputStream {
-        return mContext.getContentResolver().openInputStream(deNamespaceUri(uri))!!
+    override fun openFileInputStream(uri: Uri): InputStream {
+        return mContext.contentResolver.openInputStream(deNamespaceUri(uri))!!
     }
 
-    protected override fun deleteFile(uri: Uri) {
+    override fun deleteFile(uri: Uri) {
         val realUri = deNamespaceUri(uri)
         val docFile = SafUtils.docFileFromSingleUriOrFileUri(mContext, realUri)
-        if (docFile != null)
-            docFile.delete()
+        docFile?.delete()
     }
 
-    protected override fun getFileSize(uri: Uri): Long {
+    override fun getFileSize(uri: Uri): Long {
         val realUri = deNamespaceUri(uri)
         val docFile = SafUtils.docFileFromSingleUriOrFileUri(mContext, realUri)
         if (docFile != null)
@@ -76,16 +74,16 @@ class LocalBackupStorage internal constructor(
             ?: return uris
 
         for (docFile in backupsDir.listFiles()) {
-            if (docFile.isDirectory())
+            if (docFile.isDirectory)
                 continue
 
-            val docName = docFile.getName() ?: continue
+            val docName = docFile.name ?: continue
 
             val docExt = Utils.getExtension(docName)
             if (docExt == null || docExt.lowercase() != "apks")
                 continue
 
-            uris.add(namespaceUri(docFile.getUri()))
+            uris.add(namespaceUri(docFile.uri))
         }
 
         return uris
@@ -94,7 +92,7 @@ class LocalBackupStorage internal constructor(
     override fun getBackupFileHash(uri: Uri): String {
         val realUri = deNamespaceUri(uri)
         val docFile = SafUtils.docFileFromSingleUriOrFileUri(mContext, realUri)
-            ?: throw RuntimeException("wtf, doc file is null for uri " + realUri)
+            ?: throw RuntimeException("wtf, doc file is null for uri $realUri")
 
         //Low budget hash
         return docFile.lastModified().toString() + "/" + docFile.length()
@@ -123,7 +121,7 @@ class LocalBackupStorage internal constructor(
     }
 
     private fun deNamespaceUri(namespacedUri: Uri): Uri {
-        if (getStorageId() != namespacedUri.getAuthority())
+        if (getStorageId() != namespacedUri.authority)
             throw IllegalArgumentException("Passed uri doesn't belong to this storage")
 
         return Uri.parse(namespacedUri.getQueryParameter("uri"))

@@ -2,23 +2,15 @@ package com.aefyr.sai.viewmodels.factory
 
 import android.content.Context
 
-import androidx.annotation.NonNull
-import androidx.annotation.Nullable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 
-class BatchBackupDialogViewModelFactory(@NonNull applicationContext: Context, @Nullable selectedPackages: ArrayList<String>?) : ViewModelProvider.Factory {
+class BatchBackupDialogViewModelFactory(applicationContext: Context, selectedPackages: ArrayList<String>?) : ViewModelProvider.Factory {
 
-    private var mAppContext: Context
-    private var mSelectedPackages: ArrayList<String>?
+    private var mAppContext: Context = applicationContext.applicationContext
+    private var mSelectedPackages: ArrayList<String>? = selectedPackages
 
-    init {
-        mAppContext = applicationContext.getApplicationContext()
-        mSelectedPackages = selectedPackages
-    }
-
-    @NonNull
-    override fun <T : ViewModel> create(@NonNull modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
         try {
             return modelClass.getConstructor(Context::class.java, ArrayList::class.java).newInstance(mAppContext, mSelectedPackages)
         } catch (e: Exception) {

@@ -1,6 +1,5 @@
 package com.aefyr.sai.installerx.resolver.appmeta
 
-import androidx.annotation.Nullable
 
 import com.aefyr.sai.installerx.resolver.meta.ApkSourceFile
 
@@ -9,7 +8,6 @@ import com.aefyr.sai.installerx.resolver.meta.ApkSourceFile
  */
 interface AppMetaExtractor {
 
-    @Nullable
     fun extract(apkSourceFile: ApkSourceFile, baseApkEntry: ApkSourceFile.Entry): AppMeta?
 
 }

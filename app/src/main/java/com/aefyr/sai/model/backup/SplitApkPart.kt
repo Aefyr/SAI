@@ -1,6 +1,5 @@
 package com.aefyr.sai.model.backup
 
-import androidx.annotation.Nullable
 
 import java.io.File
 
@@ -22,8 +21,8 @@ class SplitApkPart(name: String, path: File) {
         return mSize
     }
 
-    override fun equals(obj: Any?): Boolean {
-        return obj is SplitApkPart && obj.getPath().equals(getPath()) && obj.getName().equals(getName())
+    override fun equals(other: Any?): Boolean {
+        return other is SplitApkPart && other.getPath() == getPath() && other.getName() == getName()
     }
 
     override fun hashCode(): Int {
@@ -31,7 +30,7 @@ class SplitApkPart(name: String, path: File) {
     }
 
     fun toKey(): String {
-        return mPath.getAbsolutePath()
+        return mPath.absolutePath
     }
 
 }

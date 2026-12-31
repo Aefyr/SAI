@@ -1,5 +1,6 @@
 package com.aefyr.sai.ui.dialogs.base
 
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
@@ -25,6 +26,7 @@ open class BaseBottomSheetDialogFragment : BottomSheetDialogFragment() {
     private var mPositiveButton: Button? = null
     private var mNegativeButton: Button? = null
 
+    @SuppressLint("InflateParams")
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = BottomSheetDialog(requireContext(), if (Theme.getInstance(requireContext()).getCurrentTheme().isDark()) R.style.SAIBottomSheetDialog_Backup else R.style.SAIBottomSheetDialog_Backup_Light)
         mDialog = dialog
@@ -52,10 +54,12 @@ open class BaseBottomSheetDialogFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
     }
 
+    @Suppress("unused", "UNUSED_PARAMETER")
     protected open fun onCreateContentView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return null
     }
 
+    @Suppress("unused", "UNUSED_PARAMETER")
     protected open fun onContentViewCreated(view: View, savedInstanceState: Bundle?) {
 
     }
@@ -73,7 +77,7 @@ open class BaseBottomSheetDialogFragment : BottomSheetDialogFragment() {
     }
 
     open fun setTitle(title: CharSequence) {
-        (mDialog!!.findViewById<TextView>(R.id.tv_bottom_sheet_dialog_base_title)!!).setText(title)
+        (mDialog!!.findViewById<TextView>(R.id.tv_bottom_sheet_dialog_base_title)!!).text = title
     }
 
     protected open fun revealBottomSheet() {
@@ -85,7 +89,7 @@ open class BaseBottomSheetDialogFragment : BottomSheetDialogFragment() {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
 
-        val parent: Any? = getParentFragment() ?: requireActivity()
+        val parent: Any = parentFragment ?: requireActivity()
 
         val tag = getTag()
         if (parent is OnDismissListener && tag != null)

@@ -26,10 +26,7 @@ class AndroidUriHost(private val mContext: Context) : UriHost {
     override fun getFileSizeFromUri(uri: Uri): Long {
         val documentFile = SafUtils.docFileFromSingleUriOrFileUri(mContext, uri)
 
-        if (documentFile != null)
-            return documentFile.length()
-        else
-            return -1
+        return documentFile?.length() ?: -1
     }
 
     override fun openUriAsFile(uri: Uri): UriHost.UriAsFile {
@@ -47,16 +44,16 @@ class AndroidUriHost(private val mContext: Context) : UriHost {
     }
 
     override fun openUriInputStream(uri: Uri): InputStream {
-        return mContext.getContentResolver().openInputStream(uri)!!
+        return mContext.contentResolver.openInputStream(uri)!!
     }
 
     private inner class ProcSelfFdUriAsFile(uri: Uri) : UriHost.UriAsFile {
 
-        private var mFd: ParcelFileDescriptor? = mContext.getContentResolver().openFileDescriptor(uri, "r")
+        private var mFd: ParcelFileDescriptor? = mContext.contentResolver.openFileDescriptor(uri, "r")
 
         init {
             if (!file().canRead())
-                throw IOException("Can't read /proc/self/fd/" + mFd!!.getFd())
+                throw IOException("Can't read /proc/self/fd/" + mFd!!.fd)
         }
 
         override fun file(): File {
@@ -80,7 +77,7 @@ class AndroidUriHost(private val mContext: Context) : UriHost {
 
             val tempFile = Utils.createTempFileInCache(mContext, "AndroidUriHost.CopyFileUriAsFile", "tmp")
             mTempFile = tempFile
-            mContext.getContentResolver().openInputStream(uri)!!.use { inputStream ->
+            mContext.contentResolver.openInputStream(uri)!!.use { inputStream ->
                 FileOutputStream(tempFile!!).use { out ->
                     IOUtils.copyStream(inputStream, out)
                 }

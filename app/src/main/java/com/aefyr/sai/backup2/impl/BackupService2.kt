@@ -16,7 +16,6 @@ import android.os.Looper
 import android.util.Log
 
 import androidx.annotation.MainThread
-import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 
@@ -58,14 +57,14 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
         mProgressHandlerThread.start()
         mProgressHandler = Handler(mProgressHandlerThread.getLooper())
 
-        mBackupManager = DefaultBackupManager.getInstance(getApplicationContext())
+        mBackupManager = DefaultBackupManager.getInstance(applicationContext)
         prepareNotificationsStuff()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
         val serviceIntent = intent ?: throw NullPointerException()
-        when (Objects.requireNonNull(serviceIntent.getAction())) {
+        when (Objects.requireNonNull(serviceIntent.action)) {
             ACTION_ENQUEUE_BACKUP -> {
                 val storageId = serviceIntent.getStringExtra(EXTRA_STORAGE_ID)!!
                 val taskToken = serviceIntent.getStringExtra(EXTRA_TASK_TOKEN)!!
@@ -79,10 +78,9 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
         }
 
 
-        return Service.START_NOT_STICKY
+        return START_NOT_STICKY
     }
 
-    @Nullable
     override fun onBind(intent: Intent): IBinder? {
         return null
     }
@@ -105,13 +103,27 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
 
         val config: BackupTaskConfig = storage.getTaskConfig(taskToken) ?: return
 
-        if (config is SingleBackupTaskConfig) {
-            val taskConfig = config
-            mTasks.put(taskToken, BackupTaskInfo(config.getBackupStorageId(), taskConfig.packageMeta(), taskToken, taskToken))
-        } else if (config is BatchBackupTaskConfig) {
-            mBatchTasks.put(taskToken, BatchBackupTaskInfo(config.getBackupStorageId(), taskToken, taskToken))
-        } else {
-            Log.w(TAG, String.format("Got unsupported task config class - %s, task token - %s, ignoring", config.javaClass.canonicalName, taskToken))
+        when (config) {
+            is SingleBackupTaskConfig -> {
+                mTasks[taskToken] =
+                    BackupTaskInfo(config.getBackupStorageId(), config.packageMeta(), taskToken, taskToken)
+            }
+
+            is BatchBackupTaskConfig -> {
+                mBatchTasks[taskToken] =
+                    BatchBackupTaskInfo(config.getBackupStorageId(), taskToken, taskToken)
+            }
+
+            else -> {
+                Log.w(
+                    TAG,
+                    String.format(
+                        "Got unsupported task config class - %s, task token - %s, ignoring",
+                        config.javaClass.canonicalName,
+                        taskToken
+                    )
+                )
+            }
         }
 
         addStorageDependency(storageId)
@@ -144,16 +156,16 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
     }
 
     private fun die() {
-        stopForeground(true)
+        stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     @MainThread
     private fun addStorageDependency(storageId: String) {
-        var dependenciesCount = mStorageDependencies.get(storageId)
+        var dependenciesCount = mStorageDependencies[storageId]
         if (dependenciesCount == null) {
             dependenciesCount = AtomicInteger(0)
-            mStorageDependencies.put(storageId, dependenciesCount)
+            mStorageDependencies[storageId] = dependenciesCount
         }
 
         if (dependenciesCount.incrementAndGet() == 1) {
@@ -163,9 +175,7 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
 
     @MainThread
     private fun removeStorageDependency(storageId: String) {
-        val dependenciesCount = mStorageDependencies.get(storageId)
-        if (dependenciesCount == null)
-            return
+        val dependenciesCount = mStorageDependencies[storageId] ?: return
 
         if (dependenciesCount.decrementAndGet() == 0) {
             mStorageDependencies.remove(storageId)
@@ -201,7 +211,7 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
             .build()
     }
 
-    private fun publishProgress(taskInfo: BackupTaskInfo, current: Int, goal: Int) {
+    private fun publishProgress(taskInfo: BackupTaskInfo, current: Int) {
         if (System.currentTimeMillis() - taskInfo.lastProgressUpdate < PROGRESS_NOTIFICATION_UPDATE_CD)
             return
 
@@ -225,7 +235,7 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
             .setOngoing(true)
             .setSmallIcon(R.drawable.ic_backup)
             .setContentTitle(getString(R.string.backup_backup))
-            .setProgress(goal, current, false)
+            .setProgress(100, current, false)
             .setContentText(getString(R.string.backup_backup_in_progress, taskInfo.packageMeta.label))
             .addAction(NotificationCompat.Action(null, getString(R.string.cancel), cancelTaskPendingIntent))
             .build()
@@ -266,18 +276,18 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
             }
             BackupStorage.BackupTaskState.IN_PROGRESS -> {
                 val progress = (status.currentProgress().toFloat() / (status.progressGoal().toFloat() / 100f)).toInt()
-                publishProgress(mTasks.get(status.token())!!, progress, 100)
+                publishProgress(mTasks[status.token()]!!, progress)
             }
             BackupStorage.BackupTaskState.CANCELLED -> {
-                notifyBackupCancelled(mTasks.get(status.token())!!)
+                notifyBackupCancelled(mTasks[status.token()]!!)
                 mHandler.post { taskFinished(status.token()) }
             }
             BackupStorage.BackupTaskState.SUCCEEDED -> {
-                notifyBackupCompleted(mTasks.get(status.token())!!, true)
+                notifyBackupCompleted(mTasks[status.token()]!!, true)
                 mHandler.post { taskFinished(status.token()) }
             }
             BackupStorage.BackupTaskState.FAILED -> {
-                notifyBackupCompleted(mTasks.get(status.token())!!, false)
+                notifyBackupCompleted(mTasks[status.token()]!!, false)
                 mHandler.post { taskFinished(status.token()) }
             }
         }
@@ -328,15 +338,16 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
             .setStyle(NotificationCompat.BigTextStyle())
 
         val resultSb = StringBuilder()
-        if (!status.succeededBackups().isEmpty()) {
+        if (status.succeededBackups().isNotEmpty()) {
             appendWithNewLine(resultSb, getString(R.string.backup_batch_backup_result_succeeded, status.succeededBackups().size))
         }
 
-        if (!status.failedBackups().isEmpty()) {
+        if (status.failedBackups().isNotEmpty()) {
             appendWithNewLine(resultSb, getString(R.string.backup_batch_backup_result_failed, status.failedBackups().size))
         }
 
-        if ((status.state() == BackupStorage.BackupTaskState.CANCELLED || status.state() == BackupStorage.BackupTaskState.FAILED) && !status.cancelledBackups().isEmpty()) {
+        if ((status.state() == BackupStorage.BackupTaskState.CANCELLED || status.state() == BackupStorage.BackupTaskState.FAILED) && status.cancelledBackups()
+                .isNotEmpty()) {
             appendWithNewLine(resultSb, getString(R.string.backup_batch_backup_result_cancelled, status.cancelledBackups().size))
         }
 
@@ -346,7 +357,7 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
     }
 
     private fun appendWithNewLine(sb: StringBuilder, text: CharSequence) {
-        if (sb.length > 0)
+        if (sb.isNotEmpty())
             sb.append("\n")
 
         sb.append(text)
@@ -358,12 +369,12 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
             BackupStorage.BackupTaskState.QUEUED -> {
             }
             BackupStorage.BackupTaskState.IN_PROGRESS -> {
-                publishBatchProgress(mBatchTasks.get(status.token())!!, status.completedBackupsCount(), status.totalBackupsCount(), status.currentConfig())
+                publishBatchProgress(mBatchTasks[status.token()]!!, status.completedBackupsCount(), status.totalBackupsCount(), status.currentConfig())
             }
             BackupStorage.BackupTaskState.CANCELLED,
             BackupStorage.BackupTaskState.SUCCEEDED,
             BackupStorage.BackupTaskState.FAILED -> {
-                notifyBatchBackupCompleted(mBatchTasks.get(status.token())!!, status)
+                notifyBatchBackupCompleted(mBatchTasks[status.token()]!!, status)
                 mHandler.post { taskFinished(status.token()) }
             }
         }
@@ -404,20 +415,13 @@ class BackupService2 : Service(), BackupStorage.BackupProgressListener {
         const val EXTRA_STORAGE_ID = "storage_id"
         const val EXTRA_TASK_TOKEN = "task_token"
 
-        const val NOTIFICATION_GROUP_BACKUP_ONGOING = BuildConfig.APPLICATION_ID + ".notification_group.BACKUP_ONGOING"
-        const val NOTIFICATION_GROUP_BACKUP_DONE = BuildConfig.APPLICATION_ID + ".notification_group.BACKUP_DONE"
-
         @JvmStatic
         fun enqueueBackup(c: Context, storageId: String, taskToken: String) {
             val intent = Intent(c, BackupService2::class.java)
             intent.setAction(ACTION_ENQUEUE_BACKUP)
             intent.putExtra(EXTRA_STORAGE_ID, storageId)
             intent.putExtra(EXTRA_TASK_TOKEN, taskToken)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                c.startForegroundService(intent)
-            } else {
-                c.startService(intent)
-            }
+            c.startForegroundService(intent)
         }
     }
 }
