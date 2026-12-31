@@ -6,6 +6,7 @@
 
 [![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](/LICENSE)
 [![Upstream release](https://img.shields.io/github/v/release/Aefyr/SAI?label=upstream%20release&style=flat-square)](https://github.com/Aefyr/SAI/releases)
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
      alt="Get it on F-Droid"
@@ -53,7 +54,3 @@ SAI 会在它导出的 .apks 文件中附加一些元信息，具体格式说明
 ### 许可证
 
 SAI 基于 [GPLv3](/LICENSE) 授权。
-
----
-
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
