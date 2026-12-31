@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>NOME_PACOTE_VERSÃO.apks</item>
-        <item>NOME.apks</item>
-        <item>NOME_VERSÃO.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Deixar o sistema decidir</item>
         <item>Apenas interno</item>

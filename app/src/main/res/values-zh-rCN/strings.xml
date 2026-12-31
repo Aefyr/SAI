@@ -26,7 +26,6 @@
     <string name="installer_app_installed">App 已安装</string>
     <string name="installer_open">打开</string>
     <string name="installer_app_installed_full">%s 已安装</string>
-    <string name="installer_no_root">无法获得 Root权限，SAI将继续使用 免Root安装</string>
     <string name="installer_error_generic">安装失败</string>
     <string name="installer_error_aborted">用户取消了安装</string>
     <string name="installer_error_blocked">安装被 %s 阻止了</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">免Root安装模式 错误:\n\n %s</string>
     <string name="installer_error_root_no_root">无法获取 Root权限</string>
     <string name="installer_error_shizuku_unavailable">无法连接Shizuku Serve，请检查Shizuku Manager是否正常。</string>
-    <string name="installer_error_while_extracting">从ZIP中提取APK文件时出错: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP压缩包中没有apk文件</string>
     <string name="installer_error_mixed_extensions">您必须选择单个.zip/.apks 文件或多个.apk 文件</string>
     <string name="installer_error_installer2_mixed_extensions_internal">你已经选择了一个或多个 .apk/.apks/.zip 文件，仅允许使用单一扩展名</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">你已经选择了 一个单.zip/.apks 文件 或 多.apk 文件</string>
     <string name="installer_error_unknown_apk_size">无法从从压缩包获取apk文件大小，请打开“从压缩包中提取APK”选项后再试</string>
     <string name="installer_select_theme">选择主题</string>
     <string name="installer_device">设备</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">备份</string>
     <string name="backup_batch_backup">批量备份</string>
     <string name="backup_backup_export_in_progress_2">备份进行中，还剩 %d 个任务</string>
-    <string name="backup_backup_in_progress">正在备份 %s...</string>
+    <string name="backup_backup_in_progress">正在备份 %s…</string>
     <string name="backup_backup_success">成功备份 %s</string>
     <string name="backup_backup_failed">备份 %s 失败</string>
     <string name="backup_batch_backup_completed">批量备份已完成</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">无法备份 %d 个应用程序</string>
     <string name="backup_batch_backup_result_cancelled">取消了%d个应用的备份</string>
     <string name="backup_search_hint">搜索应用</string>
-    <string name="backup_search_splits_only">仅 Split APK</string>
-    <string name="backup_search_show_system_apps">显示系统应用</string>
     <string name="backup_warning"><b>托管备份目前处于测试阶段，请在SAI的GitHub repo中报告问题(你可以在关于屏幕中找到链接)</b>\n\n<b>备份文件格式</b>\nSAI将应用程序备份为.apks文件(也就是含.apk文件的ZIP压缩包)，并向压缩包中添加一些元信息(比如应用程序名称和图标)。备份的.apks文件仍然可以作为普通的.apks文件安装(因为它们是普通的.apks文件，除了压缩包中一些被安装程序忽略的附加文件)\n\n<b>备份哪些东西</b>\n当前SAI只备份应用程序APK文件(没有data/obb/etc)\n\n<b>备份目录的外部更改</b>\nSAI不会自动跟踪对备份目录中的文件所做的外部更改。所以，如果你在SAI之外更改了它们，请使用备份屏幕右上方3点菜单中的“重新索引”选项来重新扫描备份目录。\n\n<b>你总是可以从备份屏幕右上方的3点菜单中打开这个帮助</b></string>
     <string name="backup_export_all_splits">备份所有拆分 APK</string>
     <string name="backup_export_all_splits_prompt">要备份所有拆分的APK吗？</string>
     <string name="backup_export_selected_apps_prompt">想备份 %d 个选定的应用吗？</string>
-    <string name="backup_preparing">准备应用...</string>
+    <string name="backup_preparing">准备应用…</string>
     <string name="backup_enqueue">备份</string>
     <string name="backup_dialog_title">选择要备份的拆分APK 部分</string>
     <string name="backup_load_splits_error">无法获取部分split APK</string>
-    <string name="backup_splits_loading">加载中...</string>
     <string name="backup_filter">筛选器</string>
     <string name="backup_filter_common_option_doesnt_matter">不筛选</string>
     <string name="backup_filter_common_option_yes">是</string>
-    <string name="backup_filter_common_option_no">否</string>
     <string name="backup_filter_split_apk">分包应用(Split APK)</string>
     <string name="backup_filter_system_app">系统应用</string>
     <string name="backup_filter_sort">排序</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">系统应用</string>
     <string name="backup_app_feature_install_date">首次安装于: %s</string>
     <string name="backup_app_feature_update_date">更新于: %s</string>
-    <string name="backup_selection_cleared_notice">由于应用列表更新，选择已被清除</string>
     <string name="backup_reindex">重新索引备份</string>
-    <string name="backup_indexing">正在索引备份 (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">加载中...</string>
+    <string name="backup_indexing">正在索引备份 (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">加载中…</string>
     <string name="backup_app_details_error">应用加载失败或已被删除</string>
     <string name="backup_app_details_backup">备份</string>
     <string name="backup_app_details_delete">删除</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">本地存储</string>
     <string name="backup_lbs_warning_no_dir">请选择一个目录来存储备份。在选定目录中以SAI 3.10+导出的apks文件将被索引为备份。SAI 4.0版本之前的备份的默认目录是内部存储&gt;SAI</string>
     <string name="backup_lbs_select_dir">选择目录</string>
-    <string name="backup_lbs_current_dir">当前备份目录： %s\n\n注意：SAI 将只显示当前选中目录的备份。</string>
     <string name="backup_settings">备份设置</string>
     <string name="backup_open_app_in_system_settings">在系统设置中打开</string>
     <string name="backup_open_app_in_system_settings_error">无法在系统设置中打开应用</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">选择APK时\n当前: %s</string>
     <string name="settings_main_pick_dir">选择目录</string>
     <string name="settings_main_about">关于</string>
-    <string name="settings_main_use_root">使用 Root</string>
-    <string name="settings_main_use_root_summary">尝试使用 Root安装模式。如果无法获得 Root权限，SAI将使用 免Root安装</string>
     <string name="settings_main_use_root_error">无法获取Root权限</string>
     <string name="settings_main_sign_apks">签名 APK</string>
     <string name="settings_main_sign_apks_summary">安装前对APK进行签名。</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">使用 ZipFile API 读取ZIP 压缩包(包括.apks 文件)可以解决与某些压缩包兼容性问题。除非安装器的错误消息要求您启用否则建议不要启用，因为这增加了其他不必要的开销。</string>
     <string name="settings_main_use_brute_parser">APK解析的后备方法</string>
     <string name="settings_main_use_brute_parser_summary">在Pro模式下，当SAI无法在源（如一个apks文件或一个ZIP压缩包）中找到关于一个应用的元信息（如图标和标题）时，SAI将把基础APK复制到一个临时文件并直接解析它来获取应用的元信息。SAI不会复制和解析大于100MB的APK文件。</string>
-    <string name="settings_main_reset_one_time_warnings">重置所有一次性警告(Reset one-time warnings)</string>
     <string name="settings_main_installer">安装模式</string>
     <string name="settings_main_installer_summary">安装APK的安装模式。\n当前: %s</string>
     <string name="settings_main_installer_error_no_shizuku">您没有安装 Shizuku，请从 Google Play 下载并进行配置</string>
@@ -210,7 +198,7 @@
     <string name="settings_main_backup_file_name_format_summary">备份文件名格式。\n当前： %s</string>
     <string name="settings_main_backup_backup_dir">备份文件目录</string>
     <string name="settings_main_backup_backup_dir_summary">将存储备份的目录。 如果更改它，SAI将自动索引所选目录中的所有有效备份。\n当前：%s</string>
-    <string name="settings_main_backup_backup_dir_dialog">选择...</string>
+    <string name="settings_main_backup_backup_dir_dialog">选择…</string>
     <string name="settings_main_install_location">安装位置</string>
     <string name="settings_main_install_location_summary">安装应用的位置\n当前: %s</string>
     <string name="settings_main_use_old_installer">旧版安装模式</string>
@@ -229,7 +217,7 @@
     <string name="settings_main_auto_theme">自动主题</string>
     <string name="settings_main_auto_theme_summary">根据系统主题，在选定的浅色和深色主题之间自动切换</string>
     <string name="settings_main_auto_theme_picker">选择主题</string>
-    <string name="settings_main_auto_theme_picker_summary">当前浅色主题: %s\n当前深色主题: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">当前浅色主题: %1$s\n当前深色主题: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">请注意，跟随系统主题可能在低于Android 10的版本上无法正常工作</string>
     <string name="settings_main_use_installerx">专业模式</string>
     <string name="settings_main_use_installerx_summary">启用安装程序的专业模式，该模式允许您从.apks文件（或具有多个APK文件的其他压缩文件）中选择要安装的部分。 请注意，专业模式是实验性的并且可能无法正常工作，欢迎反馈</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">帮助翻译SAI</string>
     <string name="about_privacy">隐私政策</string>
     <string name="about_eula">最终用户许可协议</string>
+    <string name="backup_manage_app_back">返回</string>
+    <string name="backup_manage_app_more_options">更多选项</string>
 </resources>

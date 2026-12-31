@@ -26,7 +26,6 @@
     <string name="installer_app_installed">Додаток не встановлено</string>
     <string name="installer_open">Запуск</string>
     <string name="installer_app_installed_full">%s встановлено</string>
-    <string name="installer_no_root">Root-доступ відсутній, буде використано rootless-установник</string>
     <string name="installer_error_generic">Помилка при встановленні</string>
     <string name="installer_error_aborted">Встановлення було відмінено користувачем</string>
     <string name="installer_error_blocked">Встановлення було заблоковано %s</string>
@@ -40,11 +39,9 @@
     <string name="installer_error_rootless">Помилка rootless-установника:\n\n%s</string>
     <string name="installer_error_root_no_root">Неможливо отримати root-доступ, будь ласка вимкніть опцію \"Використовувати root\"</string>
     <string name="installer_error_shizuku_unavailable">Немає доступу до Shizuku Server, переконайтеся, що він запущений і SAI дозволено до нього доступ</string>
-    <string name="installer_error_while_extracting">Помилка при розпакуванні ZIP: %s</string>
     <string name="installer_error_zip_contains_no_apks">ZIP архів не містить .apk файлів</string>
     <string name="installer_error_mixed_extensions">Оберіть один .zip/.apks файл, або кілька .apk файлів</string>
     <string name="installer_error_installer2_mixed_extensions_internal">Оберіть один або більше .apk/.apks/.zip файлів, змішані типи файлів заборонені</string>
-    <string name="installer_error_installer2_mixed_extensions_saf">Оберіть один .zip/.apks файл, або більше .apk файлів</string>
     <string name="installer_error_unknown_apk_size">Не вдається отримати розмір APK з архіву, будь ласка, ввімкніть опцію \"Розархівувати APK файли\" в налаштуваннях і спробуйте ще раз</string>
     <string name="installer_select_theme">Обрати тему</string>
     <string name="installer_device">Пристрій</string>
@@ -118,7 +115,7 @@
     <string name="backup_backup">Backup</string>
     <string name="backup_batch_backup">Пакетне резервне копіювання</string>
     <string name="backup_backup_export_in_progress_2">Backup in progress, %d tasks remaining</string>
-    <string name="backup_backup_in_progress">Резервування %s...</string>
+    <string name="backup_backup_in_progress">Резервування %s…</string>
     <string name="backup_backup_success">Успішно створена резервна копія %s</string>
     <string name="backup_backup_failed">Помилка резервного копіювання %s</string>
     <string name="backup_batch_backup_completed">Пакетне копіювання завершено</string>
@@ -126,21 +123,17 @@
     <string name="backup_batch_backup_result_failed">Помилка резервного копіювання %d додатків</string>
     <string name="backup_batch_backup_result_cancelled">Резервне копіювання %d додатків скасовано</string>
     <string name="backup_search_hint">Пошук додатків</string>
-    <string name="backup_search_splits_only">Тільки split APK</string>
-    <string name="backup_search_show_system_apps">Показувати системні</string>
     <string name="backup_warning"><b>Managed backups are currently in beta, please report issues in SAI\'s GitHub repo (you can find the link on about screen)</b>\n\n<b>Backup files format</b>\nSAI backups apps as .apks files (which are just ZIP archives with .apk files) with some meta information added to the archive (such as app name and icon). Backed up .apks files can still be installed as normal .apks files (because they are normal .apks files, except for some additional files in the archive which are ignored by installer)\n\n<b>What is backed up</b>\nCurrently SAI backups only apps APK files (no data/obb/etc)\n\n<b>External changes to backup directory</b>\nSAI doesn\'t automatically keep track of external changes done to files in the backup directory. So, if you\'ve changed them outside of SAI, use reindex option in 3-dots menu at the top right of backup screen to rescan backups directory.\n\n<b>You can always open this help from the 3-dots menu at the top right of backup screen</b></string>
     <string name="backup_export_all_splits">Резервне копіювання всіх split APK</string>
     <string name="backup_export_all_splits_prompt">Ви хочете зробити резервну копію всіх split APK?</string>
     <string name="backup_export_selected_apps_prompt">Ви хочете зробити резервну копію %d вибраних додатків?</string>
-    <string name="backup_preparing">Підготовка додатків...</string>
+    <string name="backup_preparing">Підготовка додатків…</string>
     <string name="backup_enqueue">Резервне копіювання</string>
     <string name="backup_dialog_title">Виберіть частини split APK для резервного копіювання</string>
     <string name="backup_load_splits_error">Не вдалося отримати частини split APK</string>
-    <string name="backup_splits_loading">Завантаження...</string>
     <string name="backup_filter">Фільтри</string>
     <string name="backup_filter_common_option_doesnt_matter">Не важливо</string>
     <string name="backup_filter_common_option_yes">Так</string>
-    <string name="backup_filter_common_option_no">Ні</string>
     <string name="backup_filter_split_apk">Split APK</string>
     <string name="backup_filter_system_app">Системний додаток</string>
     <string name="backup_filter_sort">Сортування</string>
@@ -157,10 +150,9 @@
     <string name="backup_app_feature_system_app">Системний</string>
     <string name="backup_app_feature_install_date">Встановлено: %s</string>
     <string name="backup_app_feature_update_date">Оновлено: %s</string>
-    <string name="backup_selection_cleared_notice">Вибір було очищено через оновлення списку додатків</string>
     <string name="backup_reindex">Переіндексувати бекапи</string>
-    <string name="backup_indexing">Індексування резервних копій (%1$d/%2$d)...</string>
-    <string name="backup_app_details_loading">Завантаження...</string>
+    <string name="backup_indexing">Індексування резервних копій (%1$d/%2$d)…</string>
+    <string name="backup_app_details_loading">Завантаження…</string>
     <string name="backup_app_details_error">Додаток не вдалося завантажити або був видалений</string>
     <string name="backup_app_details_backup">Створити резервну копію</string>
     <string name="backup_app_details_delete">Видалити</string>
@@ -177,7 +169,6 @@
     <string name="backup_lbs_provider_name">Local storage</string>
     <string name="backup_lbs_warning_no_dir">Please select a directory to store backups. .apks files exported with SAI 3.10+ in the selected directory will be indexed as backups. Default directory for backups prior to SAI 4.0 used to be Internal Storage &gt; SAI</string>
     <string name="backup_lbs_select_dir">Select directory</string>
-    <string name="backup_lbs_current_dir">Current backups directory: %s\n\nNote: SAI will only show backups from the currently selected directory.</string>
     <string name="backup_settings">Backup settings</string>
     <string name="backup_open_app_in_system_settings">Open in system settings</string>
     <string name="backup_open_app_in_system_settings_error">Unable to open app in system settings</string>
@@ -190,8 +181,6 @@
     <string name="settings_main_file_picker_sort_summary">Обрано APK\nЗараз: %s</string>
     <string name="settings_main_pick_dir">Оберіть папку</string>
     <string name="settings_main_about">Про додаток</string>
-    <string name="settings_main_use_root">Використовувати root</string>
-    <string name="settings_main_use_root_summary">Спробувати використовувати root-установник. При відсутності root-доступу SAI все одно використовує rootless-установник</string>
     <string name="settings_main_use_root_error">Не вдалося отримати root-доступ</string>
     <string name="settings_main_sign_apks">Підписувати APK</string>
     <string name="settings_main_sign_apks_summary">Підписувати APK перед встановленням</string>
@@ -201,7 +190,6 @@
     <string name="settings_main_use_zipfile_summary">Використовувати ZipFile API для читання ZIP архівів (включаючи .apks файли), це вирішує проблеми сумістності з деякими архівами. Не рекомендується вмикати, якщо вас не попросили в повідомленні про помилку інсталятора, тому що це використовує зайві ресурси</string>
     <string name="settings_main_use_brute_parser">Аналізатор APK</string>
     <string name="settings_main_use_brute_parser_summary">В режимі Pro, коли SAI не може знайти мета-інформацію (таку як іконку і назву) про програму з джерела (наприклад, на екрані .apks файла або ZIP-архів), він буде копіювати базовий APK в тимчасовий файл і обробляти його безпосередньо, щоб отримати мета-інформацію про додаток. SAI не копіюватиме і не аналізувати APK більше ніж 100 Мб</string>
-    <string name="settings_main_reset_one_time_warnings">Скинути одноразові попередження</string>
     <string name="settings_main_installer">Установник</string>
     <string name="settings_main_installer_summary">Тип установника, що використовується для встановлення APK.\nЗараз: %s</string>
     <string name="settings_main_installer_error_no_shizuku">У вас не встановлено Shizuku, будь ласка встановіть його з Google Play і налаштуйте</string>
@@ -229,7 +217,7 @@
     <string name="settings_main_auto_theme">Автоматична тема</string>
     <string name="settings_main_auto_theme_summary">Автоматично перемикатися між виділеними світлими та темними темами, залежно від системної теми</string>
     <string name="settings_main_auto_theme_picker">Вибрати теми</string>
-    <string name="settings_main_auto_theme_picker_summary">Світла тема: %s\nТемна тема: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Світла тема: %1$s\nТемна тема: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Зверніть увагу, що наступні теми системи можуть не працювати коректно на версіях Android нижче Q</string>
     <string name="settings_main_use_installerx">Професіональний режим</string>
     <string name="settings_main_use_installerx_summary">Увімкніть професіональний режим установки, який дозволяє вибрати частини для встановлення з файлу .apks (або інших архівів з декількома файлами APK). Будь ласка, зверніть увагу, що Pro режим експериментальний і він може працювати некоректно, вітаються ваші відгуки і побажання</string>
@@ -337,4 +325,6 @@
     <string name="about_translate">Допомога в локалізіції SAI</string>
     <string name="about_privacy">Політика конфіденційності</string>
     <string name="about_eula">End User License Agreement</string>
+    <string name="backup_manage_app_back">Назад</string>
+    <string name="backup_manage_app_more_options">Більше параметрів</string>
 </resources>

@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
+    tools:ignore="Overdraw"
     android:clickable="true"
     android:orientation="horizontal"
     android:paddingStart="12dp"
@@ -10,7 +11,8 @@
     android:paddingEnd="12dp"
     android:paddingBottom="8dp"
     android:weightSum="2"
-    android:focusable="true">
+    android:focusable="true"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -23,7 +25,7 @@
             android:id="@+id/tv_split_part_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Beb.apk"
+            tools:text="Beb.apk"
             android:textColor="?android:attr/textColorPrimary"
             android:textSize="16sp" />
 
@@ -31,14 +33,14 @@
             android:id="@+id/tv_split_part_size"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="beb.apk"
+            tools:text="beb.apk"
             android:textColor="?android:attr/textColorSecondary" />
 
         <TextView
             android:id="@+id/tv_split_part_path"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="beb.apk"
+            tools:text="beb.apk"
             android:textColor="?android:attr/textColorSecondary" />
 
     </LinearLayout>

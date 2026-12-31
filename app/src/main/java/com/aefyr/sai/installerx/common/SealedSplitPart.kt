@@ -1,0 +1,59 @@
+package com.aefyr.sai.installerx.common
+
+import com.aefyr.sai.installerx.splitmeta.SplitMeta
+
+class SealedSplitPart(
+    meta: SplitMeta,
+    id: String,
+    localPath: String,
+    name: String,
+    size: Long,
+    description: String?,
+    required: Boolean,
+    recommended: Boolean
+) : SplitPart {
+
+    private var mMeta: SplitMeta = meta
+    private var mId: String = id
+    private var mLocalPath: String = localPath
+    private var mName: String = name
+    private var mSize: Long = size
+    private var mDescription: String? = description
+    private var mRequired: Boolean = required
+    private var mRecommended: Boolean = recommended
+
+    override fun meta(): SplitMeta {
+        return mMeta
+    }
+
+    override fun id(): String {
+        return mId
+    }
+
+    /**
+     * @return the local path of this part in the apk source
+     */
+    override fun localPath(): String {
+        return mLocalPath
+    }
+
+    override fun name(): String {
+        return mName
+    }
+
+    override fun size(): Long {
+        return mSize
+    }
+
+    override fun description(): String? {
+        return mDescription
+    }
+
+    override fun isRequired(): Boolean {
+        return mRequired
+    }
+
+    override fun isRecommended(): Boolean {
+        return mRecommended || mRequired
+    }
+}

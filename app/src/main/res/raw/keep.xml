@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_donation_status_floss,@string/donate_message_floss,@string/donate_non_iap_yandex_title,@string/donate_non_iap_yandex_desc,@string/donate_non_iap_yandex_target,@drawable/ic_donation_status_not_donated,@drawable/ic_donation_status_pending,@drawable/ic_donation_status_unknown,@string/donate_message_donated,@string/donate_message_unknown_or_error,@string/donate_message_pending,@string/donate_billing_not_available" />

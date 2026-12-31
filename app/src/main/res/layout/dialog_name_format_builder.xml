@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_rounded_popup"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_name_builder"
@@ -21,6 +22,6 @@
         android:gravity="center"
         android:padding="8dp"
         android:singleLine="true"
-        android:text="Пример: aaa aa bbbb" />
+        tools:text="Пример: aaa aa bbbb" />
 
 </LinearLayout>

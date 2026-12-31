@@ -6,13 +6,14 @@
     android:paddingStart="16dp"
     android:paddingTop="24dp"
     android:paddingEnd="16dp"
-    android:paddingBottom="24dp">
+    android:paddingBottom="24dp"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <TextView
         android:id="@+id/tv_subject"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        tools:text="TextView"
         android:textAppearance="@style/TextAppearance.AppCompat.Headline"
         android:textColor="?android:attr/textColorPrimary" />
 
@@ -21,5 +22,5 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:autoLink="web"
-        android:text="TextView" />
+        tools:text="TextView" />
 </LinearLayout>

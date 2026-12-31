@@ -1,0 +1,22 @@
+# 统一换行符：仓库内按 LF 存储，检出时按下面的规则转换
+* text=auto eol=lf
+
+# Windows 批处理必须 CRLF，否则 cmd 解析会出错
+*.bat text eol=crlf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.jar binary
+*.aar binary
+*.apk binary
+*.aab binary
+*.jks binary
+*.keystore binary
+*.psd binary
+*.der binary
+*.pk8 binary
+*.zip binary

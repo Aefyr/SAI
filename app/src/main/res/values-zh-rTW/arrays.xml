@@ -21,11 +21,6 @@
         <item>TB</item>
         <item>PB</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>名稱_包名_版本號.apks</item>
-        <item>名稱.apks</item>
-        <item>名稱_版本號.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>由作業系統指定</item>
         <item>僅內部儲存空間</item>

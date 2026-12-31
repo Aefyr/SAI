@@ -21,11 +21,6 @@
         <item>TO</item>
         <item>PO</item>
     </string-array>
-    <string-array name="backup_file_name_formats">
-        <item>NOM_PACKAGE_VERSION.apks</item>
-        <item>NOM.apks</item>
-        <item>NOM_VERSION.apks</item>
-    </string-array>
     <string-array name="install_locations">
         <item>Laisser le système décider</item>
         <item>Uniquement en interne</item>

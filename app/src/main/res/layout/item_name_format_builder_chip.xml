@@ -4,6 +4,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_margin="2dp"
-    android:text="Vzlom beb 3">
+    tools:text="Vzlom beb 3"
+    xmlns:tools="http://schemas.android.com/tools">
 
 </com.google.android.material.chip.Chip>
