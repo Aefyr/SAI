@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Otomatik tema</string>
     <string name="settings_main_auto_theme_summary">Sistem temasına bağlı olarak seçilen açık ve koyu temalar arasında otomatik olarak geçiş yapma</string>
     <string name="settings_main_auto_theme_picker">Tema seç</string>
-    <string name="settings_main_auto_theme_picker_summary">Geçerli açık tema: %s\nGeçerli koyu tema: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Geçerli açık tema: %1$s\nGeçerli koyu tema: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Sistem temasını izlemenin Q\'dan düşük Android sürümlerinde düzgün çalışmayabileceğini lütfen unutmayın</string>
     <string name="settings_main_use_installerx">Pro modu</string>
     <string name="settings_main_use_installerx_summary">Bir .apks dosyasından (veya birden fazla APK dosyasına sahip diğer arşivlerden) yüklenecek parçaları seçmenize olanak tanıyan installer Pro modunu etkinleştirin. Pro modunun deneysel olduğunu ve düzgün çalışmayabileceğini lütfen unutmayın</string>

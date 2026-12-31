@@ -19,10 +19,12 @@ import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.BillingClientStateListener;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.PendingPurchasesParams;
+import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesUpdatedListener;
-import com.android.billingclient.api.SkuDetails;
-import com.android.billingclient.api.SkuDetailsParams;
+import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryPurchasesParams;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailabilityLight;
 
@@ -77,7 +79,7 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
 
     private void setupGooglePlayBilling() {
         mBillingClient = BillingClient.newBuilder(mContext)
-                .enablePendingPurchases()
+                .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
                 .setListener(this)
                 .build();
 
@@ -132,8 +134,12 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
             return;
         }
 
+        ProductDetails productDetails = ((ProductDetailsBillingProduct) product).getProductDetails();
         BillingFlowParams billingFlowParams = BillingFlowParams.newBuilder()
-                .setSkuDetails(((SkuDetailsBillingProduct) product).getSkuDetails())
+                .setProductDetailsParamsList(Collections.singletonList(
+                        BillingFlowParams.ProductDetailsParams.newBuilder()
+                                .setProductDetails(productDetails)
+                                .build()))
                 .build();
 
         mBillingClient.launchBillingFlow(activity, billingFlowParams);
@@ -187,13 +193,18 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
     }
 
     private void loadPurchases() {
-        Purchase.PurchasesResult result = mBillingClient.queryPurchases(BillingClient.SkuType.INAPP);
-        if (result.getBillingResult().getResponseCode() != BillingClient.BillingResponseCode.OK) {
-            Log.w(TAG, String.format("Unable to load purchases, code %d - %s", result.getBillingResult().getResponseCode(), result.getBillingResult().getDebugMessage()));
-            return;
-        }
+        mBillingClient.queryPurchasesAsync(
+                QueryPurchasesParams.newBuilder()
+                        .setProductType(BillingClient.ProductType.INAPP)
+                        .build(),
+                (billingResult, purchases) -> {
+                    if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                        Log.w(TAG, String.format("Unable to load purchases, code %d - %s", billingResult.getResponseCode(), billingResult.getDebugMessage()));
+                        return;
+                    }
 
-        processPurchases(result.getPurchasesList());
+                    processPurchases(purchases);
+                });
     }
 
     private void processPurchases(Collection<Purchase> purchases) {
@@ -211,7 +222,8 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
             if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED && !purchase.isAcknowledged()) {
                 acknowledgePurchase(purchase);
             } else {
-                if (purchase.getSku().equals(SKU_DONATION)) {
+                List<String> products = purchase.getProducts();
+                if (products.contains(SKU_DONATION)) {
                     containsDonationPurchase = true;
                     if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
                         setDonationStatus(DonationStatus.DONATED);
@@ -220,7 +232,7 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
                     }
                 }
 
-                mPurchasedSkus.add(purchase.getSku());
+                mPurchasedSkus.addAll(products);
             }
         }
 
@@ -237,7 +249,7 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
 
         mBillingClient.acknowledgePurchase(acknowledgePurchaseParams, billingResult -> {
             if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
-                Log.d(TAG, String.format("Acknowledged %s", purchase.getSku()));
+                Log.d(TAG, String.format("Acknowledged %s", purchase.getProducts()));
                 loadPurchases();
                 return;
             }
@@ -247,23 +259,24 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
     }
 
     private void loadProducts() {
-        List<String> skuList = new ArrayList<>();
-        skuList.add(SKU_DONATION);
-
-        SkuDetailsParams params = SkuDetailsParams.newBuilder()
-                .setSkusList(skuList)
-                .setType(BillingClient.SkuType.INAPP)
+        QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
+                .setProductList(Collections.singletonList(
+                        QueryProductDetailsParams.Product.newBuilder()
+                                .setProductId(SKU_DONATION)
+                                .setProductType(BillingClient.ProductType.INAPP)
+                                .build()))
                 .build();
 
-        mBillingClient.querySkuDetailsAsync(params, (billingResult, skuDetailsList) -> {
+        mBillingClient.queryProductDetailsAsync(params, (billingResult, queryResult) -> {
             if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
-                Log.d(TAG, String.format("Unable to query sku details: %d - %s", billingResult.getResponseCode(), billingResult.getDebugMessage()));
+                Log.d(TAG, String.format("Unable to query product details: %d - %s", billingResult.getResponseCode(), billingResult.getDebugMessage()));
                 return;
             }
 
-            ArrayList<BillingProduct> products = new ArrayList<>(skuDetailsList.size());
-            for (SkuDetails skuDetails : skuDetailsList)
-                products.add(new SkuDetailsBillingProduct(skuDetails));
+            List<ProductDetails> productDetailsList = queryResult.getProductDetailsList();
+            ArrayList<BillingProduct> products = new ArrayList<>(productDetailsList.size());
+            for (ProductDetails productDetails : productDetailsList)
+                products.add(new ProductDetailsBillingProduct(productDetails));
 
             mAllProducts.setValue(products);
             invalidateProductsPurchaseStatus();
@@ -278,10 +291,10 @@ public class DefaultBillingManager implements BillingManager, PurchasesUpdatedLi
         List<BillingProduct> purchasedProducts = new ArrayList<>();
         List<BillingProduct> purchasableProducts = new ArrayList<>();
         for (BillingProduct product : allProducts) {
-            SkuDetailsBillingProduct skuProduct = (SkuDetailsBillingProduct) product;
+            ProductDetailsBillingProduct detailsProduct = (ProductDetailsBillingProduct) product;
 
-            boolean purchased = mPurchasedSkus.contains(skuProduct.getSkuDetails().getSku());
-            skuProduct.setPurchased(purchased);
+            boolean purchased = mPurchasedSkus.contains(detailsProduct.getId());
+            detailsProduct.setPurchased(purchased);
 
             if (mPurchasedSkus.contains(product.getId()))
                 purchasedProducts.add(product);

@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Automatyczny motyw</string>
     <string name="settings_main_auto_theme_summary">Automatycznie przełączaj pomiędzy wybranymi jasnymi i ciemnymi motywami w zależności od motywu systemu.</string>
     <string name="settings_main_auto_theme_picker">Wybierz motywy</string>
-    <string name="settings_main_auto_theme_picker_summary">Bieżący jasny motyw: %s\nBieżący ciemny motyw: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Bieżący jasny motyw: %1$s\nBieżący ciemny motyw: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Pamiętaj, że następujący motyw może nie działać poprawnie w wersji Androida niższej niż Q</string>
     <string name="settings_main_use_installerx">Tryb Pro</string>
     <string name="settings_main_use_installerx_summary">Włącz tryb instalatora Pro, który pozwala na wybranie części plików do instalacji z pliku .apks (lub innych archiwów z wieloma plikami APK). Tryb Pro jest eksperymentalny i może działać niepoprawnie, raporty błędów są mile widziane.</string>

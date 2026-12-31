@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Thème automatique</string>
     <string name="settings_main_auto_theme_summary">Basculer automatiquement entre les thèmes clairs et sombres sélectionnés selon le thème du système</string>
     <string name="settings_main_auto_theme_picker">Choisir des thèmes</string>
-    <string name="settings_main_auto_theme_picker_summary">Thème lumineux actuel : %s\nThème sombre actuel : %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Thème lumineux actuel : %1$s\nThème sombre actuel : %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Veuillez noter que suivre le thème du système peut ne pas fonctionner correctement sur les versions d\'Android inférieures à Q</string>
     <string name="settings_main_use_installerx">Mode Pro</string>
     <string name="settings_main_use_installerx_summary">Activer le mode installateur Pro qui vous permet de sélectionner des parties à installer à partir d\'un fichier .apks (ou d\'autres archives avec plusieurs fichiers APK). Veuillez noter que le mode Pro est expérimental et peut ne pas fonctionner correctement, les commentaires sont les bienvenus</string>

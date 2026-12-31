@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Avto Mövzu</string>
     <string name="settings_main_auto_theme_summary">Sistem mövzusundan asılı olaraq işıqlı və qaranlıq mövzular arasında avtomatik keçiş et</string>
     <string name="settings_main_auto_theme_picker">Mövzuları seç</string>
-    <string name="settings_main_auto_theme_picker_summary">Hazırkı işıqlı mövzu: %s\nHazırkı qaranlıq mövzu: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Hazırkı işıqlı mövzu: %1$s\nHazırkı qaranlıq mövzu: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Xahiş edirik sistem mövzuları ilə keçiş etmək Android Q versiyasından aşağı olduqda düzgün işləməyə bilər</string>
     <string name="settings_main_use_installerx">Pro mod</string>
     <string name="settings_main_use_installerx_summary">Sizə hər hansı .apks faylından (yaxud digər çoxlu APK faylları arxivlərindən) hissələr seçib qurmağa imkan yaradan qurucu Pro modunu açın. Xahiş olunur Pro modun yoxlama halında olduğunu və düzgün işləməyə biləcəyini nəzərinizdə saxlayın</string>

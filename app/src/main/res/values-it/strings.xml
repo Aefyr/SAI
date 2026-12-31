@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Tema automatico</string>
     <string name="settings_main_auto_theme_summary">Passa automaticamente ai temi chiari o scuri selezionati a seconda del tema di sistema</string>
     <string name="settings_main_auto_theme_picker">Scegli temi</string>
-    <string name="settings_main_auto_theme_picker_summary">Tema chiaro attuale: %s\nTema scuro attuale: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Tema chiaro attuale: %1$s\nTema scuro attuale: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Si prega di notare che l\'automazione del cambio tema in base all\'impostazione di sistema potrebbe non funzionare correttamente su versioni inferiori ad Android 10</string>
     <string name="settings_main_use_installerx">Modalità pro</string>
     <string name="settings_main_use_installerx_summary">La modalità installazione Pro permette la selezione di parti da un file .apks (o altri archivi con APK multipli). Ricorda che la modalità Pro è sperimentale e potrebbe non funzionare correttamente, si accettano suggerimenti</string>

@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Automatisk tema</string>
     <string name="settings_main_auto_theme_summary">Automatically switch between selected light and dark themes depending on system theme</string>
     <string name="settings_main_auto_theme_picker">Välj teman</string>
-    <string name="settings_main_auto_theme_picker_summary">Nuvarande ljust tema: %s\nNuvarande mörkt tema: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Nuvarande ljust tema: %1$s\nNuvarande mörkt tema: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Please note that following the system theme may not work correctly on Android versions lower than Q</string>
     <string name="settings_main_use_installerx">Pro-läge</string>
     <string name="settings_main_use_installerx_summary">Enable installer Pro mode that allows you to select parts to install from a .apks file (or other archives with multiple APK files). Please note that Pro mode is experimental and it may not work properly, feedback is welcome</string>

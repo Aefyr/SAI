@@ -229,7 +229,7 @@
     <string name="settings_main_auto_theme">Автоматична тема</string>
     <string name="settings_main_auto_theme_summary">Автоматично перемикатися між виділеними світлими та темними темами, залежно від системної теми</string>
     <string name="settings_main_auto_theme_picker">Вибрати теми</string>
-    <string name="settings_main_auto_theme_picker_summary">Світла тема: %s\nТемна тема: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Світла тема: %1$s\nТемна тема: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Зверніть увагу, що наступні теми системи можуть не працювати коректно на версіях Android нижче Q</string>
     <string name="settings_main_use_installerx">Професіональний режим</string>
     <string name="settings_main_use_installerx_summary">Увімкніть професіональний режим установки, який дозволяє вибрати частини для встановлення з файлу .apks (або інших архівів з декількома файлами APK). Будь ласка, зверніть увагу, що Pro режим експериментальний і він може працювати некоректно, вітаються ваші відгуки і побажання</string>

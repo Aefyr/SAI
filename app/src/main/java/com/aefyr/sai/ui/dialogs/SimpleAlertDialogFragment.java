@@ -13,7 +13,6 @@ import androidx.fragment.app.DialogFragment;
 
 import com.aefyr.sai.R;
 
-import java.util.Objects;
 
 public class SimpleAlertDialogFragment extends DialogFragment {
     private static final String ARG_TITLE = "title";
@@ -50,7 +49,7 @@ public class SimpleAlertDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        return new AlertDialog.Builder(Objects.requireNonNull(getContext())).setTitle(mTitle).setMessage(mMessage).setPositiveButton(R.string.ok, null).create();
+        return new AlertDialog.Builder(requireContext()).setTitle(mTitle).setMessage(mMessage).setPositiveButton(R.string.ok, null).create();
     }
 
     @Override

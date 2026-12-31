@@ -21,6 +21,7 @@ import com.aefyr.sai.ui.fragments.LegacyInstallerFragment;
 import com.aefyr.sai.ui.fragments.PreferencesFragment;
 import com.aefyr.sai.utils.FragmentNavigator;
 import com.aefyr.sai.utils.MiuiUtils;
+import com.aefyr.sai.utils.PermissionsUtils;
 import com.aefyr.sai.utils.PreferencesHelper;
 import com.aefyr.sai.utils.PreferencesKeys;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -41,6 +42,8 @@ public class MainActivity extends ThemedActivity implements BottomNavigationView
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        PermissionsUtils.checkAndRequestNotificationPermission(this);
 
         mBillingManager = DefaultBillingManager.getInstance(this);
 
@@ -104,16 +107,13 @@ public class MainActivity extends ThemedActivity implements BottomNavigationView
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.menu_installer:
-                mFragmentNavigator.switchTo("installer");
-                break;
-            case R.id.menu_backup:
-                mFragmentNavigator.switchTo("backup");
-                break;
-            case R.id.menu_settings:
-                mFragmentNavigator.switchTo("settings");
-                break;
+        int itemId = item.getItemId();
+        if (itemId == R.id.menu_installer) {
+            mFragmentNavigator.switchTo("installer");
+        } else if (itemId == R.id.menu_backup) {
+            mFragmentNavigator.switchTo("backup");
+        } else if (itemId == R.id.menu_settings) {
+            mFragmentNavigator.switchTo("settings");
         }
 
         return true;

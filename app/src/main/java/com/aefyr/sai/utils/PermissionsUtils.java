@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 
 public class PermissionsUtils {
     public static final int REQUEST_CODE_STORAGE_PERMISSIONS = 322;
+    public static final int REQUEST_CODE_POST_NOTIFICATIONS = 323;
     public static final int REQUEST_CODE_SHIZUKU = 1337;
 
     public static boolean checkAndRequestStoragePermissions(Activity a) {
@@ -26,6 +27,13 @@ public class PermissionsUtils {
 
     public static boolean checkAndRequestShizukuPermissions(Fragment f) {
         return checkAndRequestPermissions(f, new String[]{"moe.shizuku.manager.permission.API_V23"}, REQUEST_CODE_SHIZUKU);
+    }
+
+    public static boolean checkAndRequestNotificationPermission(Activity a) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
+            return true;
+
+        return checkAndRequestPermissions(a, new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_CODE_POST_NOTIFICATIONS);
     }
 
     private static boolean checkAndRequestPermissions(Activity a, String[] permissions, int requestCode) {

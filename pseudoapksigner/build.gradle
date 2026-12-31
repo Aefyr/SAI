@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.aefyr.pseudoapksigner'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 24
+        versionCode 7
+        versionName "1.6"
+        buildConfigField "String", "VERSION_NAME", "\"1.6\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

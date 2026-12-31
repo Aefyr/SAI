@@ -1,7 +1,10 @@
 package com.aefyr.sai.utils;
 
+import android.Manifest;
 import android.app.Notification;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -17,6 +20,7 @@ public class NotificationHelper {
 
     private static NotificationHelper sInstance;
 
+    private Context mContext;
     private NotificationManagerCompat mNotificationManager;
     private Handler mHandler = new Handler(Looper.getMainLooper());
 
@@ -29,7 +33,8 @@ public class NotificationHelper {
     }
 
     private NotificationHelper(Context c) {
-        mNotificationManager = NotificationManagerCompat.from(c.getApplicationContext());
+        mContext = c.getApplicationContext();
+        mNotificationManager = NotificationManagerCompat.from(mContext);
         sInstance = this;
     }
 
@@ -57,13 +62,22 @@ public class NotificationHelper {
 
         if (timeSinceLastNotification < NOTIFICATION_CD) {
             if (!skipable) {
-                mHandler.postAtTime(() -> mNotificationManager.notify(tag, id, notification), mLastNotificationTime + NOTIFICATION_CD);
+                mHandler.postAtTime(() -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                            && mContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                        return;
+                    mNotificationManager.notify(tag, id, notification);
+                }, mLastNotificationTime + NOTIFICATION_CD);
                 mLastNotificationTime = mLastNotificationTime + NOTIFICATION_CD;
             }
             return;
         }
 
         mLastNotificationTime = SystemClock.uptimeMillis();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && mContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            return;
+
         mNotificationManager.notify(tag, id, notification);
     }
 

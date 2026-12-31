@@ -230,7 +230,7 @@
     <string name="settings_main_auto_theme">オートテーマ</string>
     <string name="settings_main_auto_theme_summary">端末のテーマ設定によって、選択されたライトテーマとダークテーマを自動的に切り替えます</string>
     <string name="settings_main_auto_theme_picker">テーマを選択してください</string>
-    <string name="settings_main_auto_theme_picker_summary">現在の設定 \nライトテーマ: %s\nダークテーマ: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">現在の設定 \nライトテーマ: %1$s\nダークテーマ: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">端末のテーマ設定による切り替えはAndroid 10より前のバージョンのOSではうまく動かない場合があります</string>
     <string name="settings_main_use_installerx">Proモード</string>
     <string name="settings_main_use_installerx_summary">Proモードを有効にして、.apksファイル(または複数のAPKファイルをアーカイブしたその他のファイル)からインストールする部分を選択できるようにします。Proモードは試験的な機能で、適切に動かないことがある点に注意してください。フィードバックは歓迎します。</string>

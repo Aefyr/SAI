@@ -12,7 +12,6 @@ import androidx.fragment.app.DialogFragment;
 import com.aefyr.sai.R;
 import com.aefyr.sai.utils.Utils;
 
-import java.util.Objects;
 
 public class ErrorLogDialogFragment extends DialogFragment {
     private static final String ARG_TITLE = "title";
@@ -45,7 +44,7 @@ public class ErrorLogDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        return new AlertDialog.Builder(Objects.requireNonNull(getContext()))
+        return new AlertDialog.Builder(requireContext())
                 .setTitle(mTitle)
                 .setMessage(mLog)
                 .setPositiveButton(R.string.ok, null)

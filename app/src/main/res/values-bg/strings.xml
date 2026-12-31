@@ -247,7 +247,7 @@ SAI (Split APKs Installer) е инсталатор на приложения, с
     <string name="settings_main_auto_theme">Автоматична тема</string>
     <string name="settings_main_auto_theme_summary">Автоматично превключване между избрани светла и тъмна теми в зависимост от тема на системата</string>
     <string name="settings_main_auto_theme_picker">Изберете теми</string>
-    <string name="settings_main_auto_theme_picker_summary">Текуща светла тема: %s\nТекуща тъмна тема: %s</string>
+    <string name="settings_main_auto_theme_picker_summary">Текуща светла тема: %1$s\nТекуща тъмна тема: %2$s</string>
     <string name="settings_main_auto_theme_pre_q_warning">Имайте предвид, че следвайки темата на системата може да не работи правилно на версии на Android по-ниски от Q</string>
     <string name="settings_main_use_installerx">Pro режим</string>
     <string name="settings_main_use_installerx_summary">Активирайте инсталационния Pro режим, който ви позволява да изберете части, които да инсталирате от .apks файл (или други архиви с множество APK файлове). Моля, обърнете внимание, че Pro режимът е експериментален и може да не работи правилно, обратната връзка е очаквана</string>
