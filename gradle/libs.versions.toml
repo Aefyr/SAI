@@ -29,9 +29,8 @@ firebaseAnalytics = "24.0.0"
 firebaseCrashlytics = "21.1.1"
 billing = "9.2.1"
 
-# 13.1.4 起 Shizuku.newProcess 变为 private；SAI 的 Shell 实现仍依赖它，
-# 先停在最后一个仍公开该方法的 13.1.0，后续再迁移到 UserService。
-shizuku = "13.1.0"
+# 13.1.4+ 不再公开 Shizuku.newProcess；ShizukuShell 通过 IShizukuService binder 直接创建远程进程
+shizuku = "13.1.5"
 leakcanary = "2.14"
 
 [libraries]
@@ -64,6 +63,7 @@ firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", ve
 billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
 
 shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
+shizuku-aidl = { module = "dev.rikka.shizuku:aidl", version.ref = "shizuku" }
 shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 
 leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }

@@ -1,12 +1,14 @@
 package com.aefyr.sai.shell
 
+import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.aefyr.sai.utils.IOUtils
 import com.aefyr.sai.utils.Utils
 import java.io.InputStream
 import java.io.OutputStream
+import moe.shizuku.server.IRemoteProcess
+import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
-import rikka.shizuku.ShizukuRemoteProcess
 
 class ShizukuShell private constructor() : Shell {
 
@@ -39,8 +41,6 @@ class ShizukuShell private constructor() : Shell {
         return "'" + arg.replace("'", "'\\''") + "'"
     }
 
-    // Shizuku 13.1.0 is pinned intentionally; newProcess is deprecated but still available
-    @Suppress("DEPRECATION")
     private fun execInternal(command: Shell.Command, inputPipe: InputStream?): Shell.Result {
         val stdOutSb = StringBuilder()
         val stdErrSb = StringBuilder()
@@ -48,7 +48,12 @@ class ShizukuShell private constructor() : Shell {
         try {
             val shCommand = Shell.Command.Builder("sh", "-c", command.toString())
 
-            val process: ShizukuRemoteProcess = Shizuku.newProcess(shCommand.build().toStringArray(), null, null)
+            // Shizuku 13.1.4+ made Shizuku.newProcess private. Use the public IShizukuService
+            // binder API that Shizuku itself delegates to, and wrap IRemoteProcess locally.
+            // TODO: migrate to Shizuku.bindUserService before Shizuku removes newProcess in API 14.
+            val binder = Shizuku.getBinder() ?: throw IllegalStateException("Shizuku service is not bound")
+            val service = IShizukuService.Stub.asInterface(binder)
+            val process: Process = ShizukuServiceProcess(service.newProcess(shCommand.build().toStringArray(), null, null))
 
             val stdOutD = IOUtils.writeStreamToStringBuilder(stdOutSb, process.inputStream)
             val stdErrD = IOUtils.writeStreamToStringBuilder(stdErrSb, process.errorStream)
@@ -92,6 +97,46 @@ class ShizukuShell private constructor() : Shell {
             synchronized(ShizukuShell::class.java) {
                 return sInstance ?: ShizukuShell()
             }
+        }
+    }
+
+    private class ShizukuServiceProcess(private val mRemote: IRemoteProcess) : Process() {
+
+        private var mOutput: OutputStream? = null
+        private var mInput: InputStream? = null
+
+        override fun getOutputStream(): OutputStream {
+            var output = mOutput
+            if (output == null) {
+                output = ParcelFileDescriptor.AutoCloseOutputStream(mRemote.outputStream)
+                mOutput = output
+            }
+            return output
+        }
+
+        override fun getInputStream(): InputStream {
+            var input = mInput
+            if (input == null) {
+                input = ParcelFileDescriptor.AutoCloseInputStream(mRemote.inputStream)
+                mInput = input
+            }
+            return input
+        }
+
+        override fun getErrorStream(): InputStream {
+            return ParcelFileDescriptor.AutoCloseInputStream(mRemote.errorStream)
+        }
+
+        override fun waitFor(): Int {
+            return mRemote.waitFor()
+        }
+
+        override fun exitValue(): Int {
+            return mRemote.exitValue()
+        }
+
+        override fun destroy() {
+            mRemote.destroy()
         }
     }
 }

@@ -55,7 +55,7 @@ android {
 
     lint {
         disable += setOf(
-            // Shizuku 13.1.4+ 将 Shizuku.newProcess 改为 private；在迁移到 UserService 前保持在 13.1.0
+            // 依赖版本升级统一评估，不逐项提示新版本
             "NewerVersionAvailable",
             "GradleDependency",
             // 遗留代码保留平台 API 风格，暂不强制迁移到 core-ktx 扩展
@@ -115,6 +115,7 @@ dependencies {
 
     // Shizuku/Sui
     implementation(libs.shizuku.api)
+    implementation(libs.shizuku.aidl)
     implementation(libs.shizuku.provider)
 
     debugImplementation(libs.leakcanary.android)
