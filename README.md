@@ -4,6 +4,9 @@
 
 **SAI:** [![Crowdin](https://badges.crowdin.net/e/41f9a3ccbf8465a9e00d072a3d94c8ff/localized.svg)](https://polychromaticfox.crowdin.com/split-apks-installer) **Filepicker lib:** [![Crowdin](https://badges.crowdin.net/e/65d554d61414e716f8e846f8f5b9342b/localized.svg)](https://polychromaticfox.crowdin.com/sai-filepicker)
 
+[![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](/LICENSE)
+[![Upstream release](https://img.shields.io/github/v/release/Aefyr/SAI?label=upstream%20release&style=flat-square)](https://github.com/Aefyr/SAI/releases)
+
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
      alt="Get it on F-Droid"
      height="80">](https://f-droid.org/packages/com.aefyr.sai.fdroid/)
@@ -50,3 +53,7 @@ SAI 会在它导出的 .apks 文件中附加一些元信息，具体格式说明
 ### 许可证
 
 SAI 基于 [GPLv3](/LICENSE) 授权。
+
+---
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
