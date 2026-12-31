@@ -1,0 +1,72 @@
+# 依赖与插件版本集中在这里，模块的 build.gradle 只通过 libs.* 引用。
+
+[versions]
+agp = "9.5.3"
+room = "2.8.5"
+googleServices = "4.4.4"
+firebaseCrashlyticsGradle = "3.0.6"
+
+androidxCore = "1.19.1"
+androidxAppcompat = "1.8.0"
+androidxDocumentfile = "1.1.0"
+androidxLifecycle = "2.11.1"
+androidxPreference = "1.2.1"
+androidxRecyclerview = "1.4.0"
+material = "1.14.0"
+
+glide = "5.0.10"
+flexbox = "3.0.0"
+tooltips = "1.1.1"
+gson = "2.15.0"
+shimmer = "0.5.0"
+flexfilter = "0.9-alpha"
+apksig = "9.5.3"
+
+firebaseAnalytics = "24.0.0"
+firebaseCrashlytics = "21.1.1"
+billing = "9.2.1"
+
+# 13.1.4 起 Shizuku.newProcess 变为 private；SAI 的 Shell 实现仍依赖它，
+# 先停在最后一个仍公开该方法的 13.1.0，后续再迁移到 UserService。
+shizuku = "13.1.0"
+leakcanary = "2.14"
+
+[libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppcompat" }
+androidx-core = { module = "androidx.core:core", version.ref = "androidxCore" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "androidxDocumentfile" }
+
+androidx-lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "androidxLifecycle" }
+androidx-lifecycle-livedata = { module = "androidx.lifecycle:lifecycle-livedata", version.ref = "androidxLifecycle" }
+androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel", version.ref = "androidxLifecycle" }
+androidx-lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "androidxLifecycle" }
+
+androidx-preference = { module = "androidx.preference:preference", version.ref = "androidxPreference" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "androidxRecyclerview" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
+tooltips = { module = "com.tomergoldst.android:tooltips", version.ref = "tooltips" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }
+flexfilter = { module = "com.github.aefyr.flexfilter:flexfilter", version.ref = "flexfilter" }
+apksig = { module = "com.android.tools.build:apksig", version.ref = "apksig" }
+
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+
+firebase-analytics = { module = "com.google.firebase:firebase-analytics", version.ref = "firebaseAnalytics" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", version.ref = "firebaseCrashlytics" }
+billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
+
+shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
+shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
+
+leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+androidx-room = { id = "androidx.room", version.ref = "room" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsGradle" }
